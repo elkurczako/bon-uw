@@ -1,0 +1,487 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Clean-Sirta\n"
+"POT-Creation-Date: 2022-02-20 22:21+0100\n"
+"PO-Revision-Date: 2022-02-20 22:25+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: pl_PL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 "
+"|| n%100>14) ? 1 : 2);\n"
+"X-Generator: Poedit 3.0.1\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
+"X-Poedit-WPHeader: style.css\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
+"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
+"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.min.js\n"
+
+#: 404.php:21
+msgid "Error 404!"
+msgstr "Błąd 404!"
+
+#: 404.php:21
+msgid "Oops! That page can&rsquo;t be found."
+msgstr "Lelum polelum! Strona której szukasz, nie została znaleziona."
+
+#: 404.php:30
+msgid ""
+"It looks like nothing was found at this location. Maybe try one of the links "
+"below or a search?"
+msgstr ""
+"Żadna strona nie znajduje się pod tym adresem. Sprawdź, czy wpisany adres "
+"jest poprawny, lub skorzystaj z wyszukiwarki."
+
+#: archive.php:31
+msgid "List view"
+msgstr "Widok listy"
+
+#: archive.php:32
+msgid "Grid view"
+msgstr "Widok siatki"
+
+#. translators: 1: title.
+#: comments.php:35
+#, php-format
+msgid "One thought on &ldquo;%1$s&rdquo;"
+msgstr "Jedna komentarz do &ldquo;%1$s&rdquo;"
+
+#. translators: 1: comment count number, 2: title.
+#: comments.php:41
+#, php-format
+msgctxt "comments title"
+msgid "%1$s thought on &ldquo;%2$s&rdquo;"
+msgid_plural "%1$s thoughts on &ldquo;%2$s&rdquo;"
+msgstr[0] "%1$s komentarz do &ldquo;%2$s&rdquo;"
+msgstr[1] "%1$s komentarze do &ldquo;%2$s&rdquo;"
+msgstr[2] "%1$s komentarzy do &ldquo;%2$s&rdquo;"
+
+#: comments.php:68
+msgid "Comments are closed."
+msgstr "Komentarze są wyłączone."
+
+#: functions.php:53
+msgid "Primary"
+msgstr "Podstawowy"
+
+#: functions.php:54
+msgid "Bottom"
+msgstr "Dolny"
+
+#: functions.php:128
+msgid "Sidebar"
+msgstr "Pasek boczny"
+
+#: functions.php:130 functions.php:141
+msgid "Add widgets here."
+msgstr "Tutaj dodaj widgety."
+
+#: functions.php:139
+msgid "Footer"
+msgstr "Stopka"
+
+#: functions.php:219
+msgid "Read More"
+msgstr "Czytaj dalej"
+
+#: functions.php:340
+msgid "Breadcrumbs navigation"
+msgstr "Nawigacja okruszkowa"
+
+#: functions.php:343
+msgid "Home Page"
+msgstr "Strona główna"
+
+#: functions.php:353 functions.php:357 functions.php:361
+#, php-format
+msgid "%s"
+msgstr "%s"
+
+#: functions.php:357
+msgctxt "monthly archives date format"
+msgid "F Y"
+msgstr "Y M"
+
+#: functions.php:361
+msgctxt "yearly archives date format"
+msgid "Y"
+msgstr "Y"
+
+#: functions.php:451
+msgid "Finalize Submit"
+msgstr "Potwierdzenie wysłania formularza"
+
+#: functions.php:467
+msgid ""
+"Front end login page with <strong>logowanie</strong> slug is already created!"
+msgstr ""
+"Strona logowania front-end z odnośnikiem bezpośrednim <strong>logowanie</"
+"strong> jest już utworzona!"
+
+#: functions.php:488
+msgid ""
+"Attention! For Clean-sirta theme to work properly you have to create page "
+"with <strong>logowanie/strong> slug! If the page does not exist, you will "
+"not be able to login to your site!"
+msgstr ""
+"Uwaga! Aby motyw Clean-sirta działał poprawnie, musisz utworzyć stronę z "
+"odnośnikiem bezpośrednim <strong>logowanie </strong>! Jeśli strona nie "
+"istnieje, nie będziesz mógł zalogować się do swojej witryny!"
+
+#: functions.php:489
+msgid "Create page now"
+msgstr "Utwórz stronę logowania"
+
+#: functions.php:499
+msgctxt "WP post status"
+msgid "publish"
+msgstr "opublikowany"
+
+#: functions.php:502
+msgctxt "WP post status"
+msgid "draft"
+msgstr "szkic"
+
+#: functions.php:505
+msgctxt "WP post status"
+msgid "future"
+msgstr "zaplanowany"
+
+#: functions.php:508
+msgctxt "WP post status"
+msgid "pending"
+msgstr "oczekujący na przegląd"
+
+#: functions.php:511
+msgctxt "WP post status"
+msgid "private"
+msgstr "prywatny"
+
+#: functions.php:514
+msgctxt "WP post status"
+msgid "trash"
+msgstr "przeniesiony do kosza"
+
+#: functions.php:517
+msgctxt "WP post status"
+msgid "auto-draft"
+msgstr "automatycznie zapisany szkic"
+
+#: functions.php:520
+msgctxt "WP post status"
+msgid "inherit"
+msgstr "dziedziczony"
+
+#: functions.php:524
+#, php-format
+msgid ""
+"Attention! For Clean-sirta theme to work properly the front-end login page "
+"with <strong>logowanie</strong> slug must be <strong>published</strong>. "
+"This page exists but has %s status."
+msgstr ""
+"Uwaga! Aby motyw Clean-sirta działał poprawnie, strona logowania front-end z "
+"odnośnikiem bezpośrednim <strong>logowanie</strong> musi zostać "
+"<strong>opublikowana</strong>. Ta strona istnieje, ale ma stan %s."
+
+#: header.php:28
+msgid "Skip to content"
+msgstr "Skocz do treści"
+
+#: header.php:29
+msgid "Skip to main menu"
+msgstr "Skocz do menu"
+
+#: header.php:39 header.php:43
+msgid " Home page"
+msgstr " Strona główna"
+
+#: header.php:68
+msgid "Dark mode"
+msgstr "Tryb ciemny"
+
+#: header.php:73
+msgid "Increase font size"
+msgstr "Powiększ czcionkę"
+
+#: header.php:78
+msgid "Default font size"
+msgstr "Domyślny rozmiar czcionki"
+
+#: header.php:83
+msgid "decrease font size"
+msgstr "zmniejsz czcionkę"
+
+#: header.php:93 header.php:98 sidebar-menu.php:20 sidebar-menu.php:25
+msgid "Primary Menu"
+msgstr "Menu Główne"
+
+#: home.php:22
+msgid "All posts"
+msgstr "Wszystkie wpisy"
+
+#: inc/customizer.php:25
+msgid "Main Menu Position:"
+msgstr "Pozycja menu głównego:"
+
+#: inc/customizer.php:26
+msgid "Defines where your main menu for the site will be displayed. "
+msgstr "Określa, gdzie będzie wyświetlane menu główne witryny. "
+
+#: inc/customizer.php:29
+msgid "Horizontal - on bottom of header"
+msgstr "Poziomo - na dole nagłówka"
+
+#: inc/customizer.php:29
+msgid "Vertical - on the left sidebar"
+msgstr "Pionowo - na lewym pasku bocznym"
+
+#: inc/customizer.php:32
+msgid "Sirta Clean theme settings"
+msgstr "Ustawienia motywu Sirta Clean"
+
+#: inc/customizer.php:33
+msgid "Additional visual customization for the theme. "
+msgstr "Dodatkowe dostosowanie wizualne motywu. "
+
+#: inc/customizer.php:49
+msgid "Image for 404 error page:"
+msgstr "Obraz strony błędu 404:"
+
+#: inc/customizer.php:50
+msgid "Adds custom image to 404 page content header. "
+msgstr "Dodaje własny obrazek do nagłówka treści strony 404. "
+
+#: inc/customizer.php:62
+msgid "Default Archives display mode:"
+msgstr "Domyślny tryb wyświetlania archiwów wpisów:"
+
+#: inc/customizer.php:63
+msgid "Defines how to display archives to new users. "
+msgstr "Określa sposób wyświetlania wpisy w archiwum nowym użytkownikom. "
+
+#: inc/customizer.php:66
+msgid "List of posts"
+msgstr "Lista wpisów"
+
+#: inc/customizer.php:66
+msgid "Grid of posts"
+msgstr "Siatka wpisów"
+
+#. translators: %s: post date.
+#: inc/template-tags.php:42
+#, php-format
+msgctxt "post date"
+msgid "Posted on %s"
+msgstr "Opublikowano %s"
+
+#. translators: %s: post author.
+#: inc/template-tags.php:58
+#, php-format
+msgctxt "post author"
+msgid "by %s"
+msgstr "przez %s"
+
+#. translators: used between list items, there is a space after the comma
+#: inc/template-tags.php:75
+msgid ", "
+msgstr ", "
+
+#. translators: 1: list of categories.
+#: inc/template-tags.php:78
+#, php-format
+msgid "Posted in %1$s"
+msgstr "Opublikowano w %1$s"
+
+#. translators: used between list items, there is a space after the comma
+#: inc/template-tags.php:82
+msgctxt "list item separator"
+msgid ", "
+msgstr ", "
+
+#. translators: 1: list of tags.
+#: inc/template-tags.php:85
+#, php-format
+msgid "Tagged %1$s"
+msgstr "Tagi: %1$s"
+
+#. translators: %s: Name of current post. Only visible to screen readers
+#: inc/template-tags.php:112 template-parts/content-page.php:44
+#: template-parts/content-restricted.php:44
+#, php-format
+msgid "Edit <span class=\"screen-reader-text\">%s</span>"
+msgstr "Edytuj <span class=\"screen-reader-text\">%s</span>"
+
+#: page-logowanie.php:29
+msgid "Log in"
+msgstr "Zaloguj się"
+
+#: page-logowanie.php:37
+msgid "Wrong username or password."
+msgstr "Niepoprawny użytkownik lub hasło."
+
+#: page-logowanie.php:41
+msgid "Link for password reset sent."
+msgstr "Wysłano link do resetowania hasła."
+
+#: page-logowanie.php:61
+msgid "Enter your account details to log in"
+msgstr "Wprowadź dane swojego konta, aby się zalogować"
+
+#: page-logowanie.php:81
+msgid "Username"
+msgstr "Nazwa użytkownika"
+
+#: page-logowanie.php:82
+msgid "Password"
+msgstr "Hasło"
+
+#: page-logowanie.php:83
+msgid "Remember Me"
+msgstr "Zapamiętaj mnie"
+
+#: page-logowanie.php:84
+msgid "Log In"
+msgstr "Zaloguj się"
+
+#: page-logowanie.php:100
+msgid "Forgotten password?"
+msgstr "Zapomniałeś hasła?"
+
+#: page-logowanie.php:100
+msgid "Click here to reset your password."
+msgstr "Kliknij tutaj, aby zresetować hasło."
+
+#: page-logowanie.php:106
+msgid "You are logged in as:"
+msgstr "Jesteś zalogowany jako:"
+
+#: page-logowanie.php:109
+msgid "Log out"
+msgstr "Wyloguj się"
+
+#. Template Name of the plugin/theme
+#: page_two_cols.php:5
+msgid "Left Sidebar"
+msgstr "Lewy pasek boczny"
+
+#. translators: %s: search query.
+#: search.php:23
+#, php-format
+msgid "Search Results for: &quot;%s&quot;"
+msgstr "Wyniki wyszukiwania dla: &quot;%s&quot;"
+
+#: search.php:28
+#, php-format
+msgid " &mdash; %s result found"
+msgid_plural " &mdash; %s results found"
+msgstr[0] " &mdash; znaleziono %s wynik"
+msgstr[1] " &mdash; znaleziono %s wyniki"
+msgstr[2] " &mdash; znaleziono %s wyników"
+
+#: single.php:24
+msgid "Previous:"
+msgstr "Poprzedni:"
+
+#: single.php:25
+msgid "Next:"
+msgstr "Następny:"
+
+#. translators: %s: Name of current post. Only visible to screen readers
+#: template-parts/content-archive.php:40 template-parts/content.php:47
+#, php-format
+msgid "Continue reading<span class=\"screen-reader-text\"> \"%s\"</span>"
+msgstr "Czytaj dalej<span class=\"screen-reader-text\"> \"%s\"</span>"
+
+#: template-parts/content-archive.php:53 template-parts/content-page.php:30
+#: template-parts/content-restricted.php:30 template-parts/content.php:60
+msgid "Pages:"
+msgstr "Strony:"
+
+#: template-parts/content-none.php:14
+msgid "Nothing Found"
+msgstr "Niczego nie znaleziono"
+
+#. translators: 1: link to WP admin new post page.
+#: template-parts/content-none.php:24
+#, php-format
+msgid ""
+"Ready to publish your first post? <a href=\"%1$s\">Get started here</a>."
+msgstr ""
+"Chcesz opublikować swój pierwszy wpis? <a href=\"%1$s\"> Zacznij tutaj </a>."
+
+#: template-parts/content-none.php:37
+msgid ""
+"Sorry, but nothing matched your search terms. Please try again with some "
+"different keywords."
+msgstr ""
+"Niestety, nic nie pasuje do wyszukiwanych haseł. Spróbuj ponownie z kilkoma "
+"innymi słowami kluczowymi."
+
+#: template-parts/content-none.php:44
+msgid ""
+"It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps "
+"searching can help."
+msgstr ""
+"Wygląda na to, że nie możemy znaleźć tego, czego szukasz. Spróbuj skorzystać "
+"z wyszukiwarki."
+
+#. Theme Name of the plugin/theme
+msgid "Clean-Sirta"
+msgstr "Clean-Sirta"
+
+#. Theme URI of the plugin/theme
+msgid "http://bon.uw.edu.pl/"
+msgstr "http://bon.uw.edu.pl/"
+
+#. Description of the plugin/theme
+msgid ""
+"Clean, lightweight and accessible theme. This theme is a background for "
+"further themes building"
+msgstr ""
+"Lekki i dostępny motyw. Ten motyw jest podstawą dla budowania kolejnych "
+"motywów"
+
+#. Author of the plugin/theme
+msgid "BON UW"
+msgstr "BON UW"
+
+#. Author URI of the plugin/theme
+msgid "https://bon.uw.edu.pl"
+msgstr "https://bon.uw.edu.pl"
+
+#, php-format
+#~ msgid "Leave a Comment<span class=\"screen-reader-text\"> on %s</span>"
+#~ msgstr "Dodaj komentarz <span class=\"screen-reader-text\"> dla %s</span>"
+
+#~ msgid "Left Sidebar */"
+#~ msgstr "Lewy pasek boczny */"
+
+#~ msgid "ERROR!"
+#~ msgstr "BŁĄD!"
+
+#~ msgid "You can not log in using this account."
+#~ msgstr "Nie możesz zalogować się za pomocą tego konta."
+
+#~ msgid "Invalid email address."
+#~ msgstr "Nieprawidłowy adres email."
+
+#~ msgid "High contrast mode"
+#~ msgstr "Tryb wysokiego kontrastu"
+
+#~ msgid "BŁĄD!"
+#~ msgstr "BŁĄD!"
+
+#~ msgid "Nie możesz się zalogować przy użyciu tego konta."
+#~ msgstr "Nie możesz się zalogować przy użyciu tego konta."
+
+#~ msgid "Adres email jest niepoprawny."
+#~ msgstr "Adres email jest niepoprawny."
+
+#~ msgid "http://underscores.me/"
+#~ msgstr "http://underscores.me/"
