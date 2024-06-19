@@ -1,0 +1,245 @@
+/*
+* Stylesheet for BON-UW Theme Admin components
+*/
+
+
+.screen-reader-text,
+.sr-only {
+    border: 0;
+    clip: rect(1px, 1px, 1px, 1px);
+    clip-path: inset(50%);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute !important;
+    width: 1px;
+    word-wrap: normal !important;
+}
+
+/*
+* Smart-Box composer
+ */
+#smart-boxes-composer {
+    padding-top: 3em;
+}
+#composer-tools {
+    margin-bottom: 3em;
+    display: none;
+    position: absolute;
+    top: -5.7em;
+    left: 0;
+    flex-wrap: nowrap;
+    gap: 1em;
+    background-color: #f0f0f1;
+    align-items: center;
+    border: 1px solid #c3c4c7;
+    padding: 5px;
+    border-radius: 3px;
+    box-shadow: -1px 4px 4px gray;
+    z-index: 100;
+}
+.smart-box-container.active .smart-box {
+    filter: drop-shadow(-1px 4px 4px gray);
+}
+#composer-tools label {
+    display: flex;
+    width: 25em;
+    align-items: baseline;
+}
+#box-url:invalid {
+    border-color: red;
+}
+.empty-slot {
+    height: 15em;
+    width: 15em;
+    border: 3px dashed #2271b1;
+    border-radius: 10px;
+    text-align: center;
+    padding-top: 4em;
+    box-sizing: border-box;
+    border-left-width: 0.5em;
+}
+
+.smart-box {
+    border: 1px solid var(--accent);
+    width: 15em;
+    height: 15em;
+    border-radius: 0.5em;
+    border-left-width: 0.5em;
+    background: var(--light);
+}
+.smart-box-container, .smart-box, .empty-slot {
+    display: inline-block;
+    vertical-align: middle;
+    position: relative;
+}
+.smart-box-container, .empty-slot {
+    margin: 4em 0;
+}
+.smart-box-remove, .smart-box-edit {
+    position: absolute;
+    top: -2em;
+}
+.smart-box-remove {
+    right: 0;
+    transform: translateX(-80%);
+}
+.smart-box-edit {
+    left: 0;
+}
+.smart-box-right {
+    width: 5em;
+    height: 2em;
+    vertical-align: middle;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+.smart-box-right svg {
+    height: 100%;
+    width: auto;
+}
+.smart-box:not([data-box-url=""])::before {
+    content: '🔗';
+    position: absolute;
+    bottom: 3px;
+    left: 0;
+    z-index: 100;
+    font-size: 2em;
+}
+.smart-box-image {
+    width: 100%;
+    height: 8em;
+    background-color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+.smart-box-image img, .smart-box-image svg {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    left: 50%;
+}
+.smart-box-image img {
+    height: 100%;
+}
+.smart-box-image svg {
+    height: 80%;
+    width: auto;
+}
+.smart-box-label {
+    margin: 1em;
+    width: calc(100% - 2em);
+    font-weight: 700;
+    border-style: dotted;
+    text-align: center;
+}
+
+.smart-box-label:disabled {
+    background-color: transparent;
+    border: none;
+}
+.smart-box-label::placeholder {
+    font-weight: 700;
+}
+.image-error {
+    color: red;
+    text-align: center;
+    font-weight: 700;
+}
+#composer-spinner {
+    width: 50px;
+    height: 50px;
+    position: absolute;
+    border: 5px solid lightgray;
+    border-radius: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(0deg);
+    left: 50%;
+    border-left-color: transparent;
+    animation: linear infinite 2s spinner;
+}
+
+@keyframes spinner {
+    from {
+        transform:rotate(0deg);
+    }
+    to {
+        transform:rotate(360deg);
+    }
+
+}
+
+/*
+*  Tablist composer
+ */
+.smart-panel {
+    position: relative;
+    height: 55em;
+}
+.tab-list {
+    margin: 0;
+}
+.tab {
+    border: 1px solid #c3c4c7;
+    display: inline-block;
+    max-width: 20em;
+    height: 3em;
+    border-radius: 0.5em 0.5em 0 0;
+    border-bottom-color: white;
+    position: relative;
+    text-align: center;
+    padding-top: 0.5em;
+    margin: 0 0 0 10px;
+    outline: 2px solid white;
+    border-top-width: 5px;
+    top: -5px;
+    background-color: #f0f0f1;
+}
+#tab-list .tab:first-child {
+    margin-left: 0;
+}
+.tab[aria-selected="true"] {
+    z-index: 30;
+    border-top-color: #2271b1;
+    background-color: #fff;
+    box-shadow: 0 -2px 3px 0px gray;
+    outline: none;
+}
+.tab [type="text"] {
+    width: calc(100% - 1em);
+}
+.tab:not([aria-selected="true"]) [type="text"] {
+    background-color: #f0f0f1;
+    pointer-events: none;
+    border-color: transparent;
+}
+#tab-tool {
+    margin-bottom: 2em;
+}
+#tab-tool button {
+    padding: 0.3em 0 0;
+    width: 3.5em;
+}
+#tab-tool button svg {
+    height: 2em;
+    width: auto;
+}
+.tabpanel {
+    border-top: 1px solid #c3c4c7;
+    position: absolute;
+    width: 100%;
+    top: 3.5em;
+    padding-top: 3px;
+    border-left: 1px solid #c3c4c7;
+}
+.tabpanel.active {
+    z-index: 20;
+    box-shadow: 0 2px 3px 0px lightgray;
+}
+.tabpanel-title {
+    text-align: center;
+    font-weight: 700;
+    background-color: #fff;
+}

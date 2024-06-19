@@ -1,0 +1,51 @@
+.site-wireframe, .main-wireframe-slot {
+    padding: 3px;
+    border: 1px solid #ddd;
+    text-align: center;
+    min-height: 56px;
+}
+.section-frame, .static-wireframe {
+    height: 56px;
+    background-size: auto 56px;
+    background-repeat: no-repeat;
+    background-position: center top;
+    font-weight: 700;
+    color: transparent;
+    text-shadow: none;
+    background-color: #ddd;
+    font-size: 16px;
+    transition: all 0.2s ease-out;
+    position: relative;
+}
+.section-frame:hover, .section-frame:focus-visible {
+    background-color: #939393;
+    color: #fff;
+    text-shadow: 1px 1px 0 #000, -1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000;
+}
+#section-frame-latest {
+    height: 75px;
+    background-size: auto 75px;
+}
+#pseudo-dropzone {
+    height: 50px;
+    border: 3px dotted #2271b1;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: calc(100% - 6px);
+    pointer-events: none;
+    background-color: #fff;
+}
+.section-frame.dragover {
+    height: 112px;
+}
+.section-frame.dragover.first-slot {
+    background-position: center bottom;
+}
+.section-frame.dragover.first-slot #pseudo-dropzone {
+    bottom: unset;
+    top: 0;
+}
+#section-frame-latest.dragover {
+    height: 131px;
+}

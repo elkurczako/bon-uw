@@ -7,55 +7,53 @@
  * @package bon
  */
 
-$menupos = get_theme_mod('menu_layout', 'menu-horizontal');
 get_header();
-the_breadcrumb(); 
-	if ($menupos === 'menu-vertical') get_sidebar('menu');
-	 ?>
-	<main id="primary" class="site-main <?php if ($menupos === 'menu-vertical') echo 'has-sidebar-menu';?>" >
-	<?php
+the_breadcrumb();
+$content_width = (! is_active_sidebar('sidebar-1')) ? 'full-width' : '';
+echo '<div id="primary" class="container site-main ">';
+echo '<main id="content" tabindex="-1" class="' . $content_width . '">';
 		if ( have_posts() ) : ?>
 
-			<header class="page-header">
+            <header class="archive-header no-thumbnail">
 				<h1 class="page-title">
 					<?php
 					/* translators: %s: search query. */
 					printf( esc_html__( 'Search Results for: &quot;%s&quot;', 'bon' ), '<span>' . get_search_query() . '</span>' );
 					?>
-					<?php /* Search Count */ 
-						$allsearch = new WP_Query("s=$s&showposts=-1"); 
-						$count = $allsearch->post_count; 
+					<?php /* Search Count */
+					$paged = ( get_query_var( 'paged' ) ) ? get_query_var( 'paged' ) : 1;
+						$search_results = new WP_Query(array(
+                                's' => $s,
+                                'posts_per_page' => -1,
+                                'paged' => $paged,
+                                ));
+						$count = $search_results->post_count;
+                        $per_page = get_option('posts_per_page');
+                        $total_pages = ceil( $count / $per_page);
 						printf(esc_html(_n(' &mdash; %s result found', ' &mdash; %s results found', $count, 'bon')), $count);
+                        printf(esc_html__(' &mdash; page %1$d of %2$d', 'bon'), $paged, $total_pages);
 					wp_reset_query(); 
 					?>
 				</h1>
 			</header><!-- .page-header -->
-
 			<?php
-			/* Start the Loop */
-			while ( have_posts() ) :
-				the_post();
+			$archive_layout = get_archive_layout();
+			archive_control(); ?>
+            <div id="post-list" class="<?php echo esc_attr($archive_layout); ?>">
+				<?php
+				/* Start the Loop */
+				while ( have_posts() ) :
+					the_post();
+					get_template_part( 'template-parts/content', 'search' );
+				endwhile; ?>
+            </div>
+			<?php
 
-				/**
-				 * Run the loop for the search to output the results.
-				 * If you want to overload this in a child theme then include a file
-				 * called content-search.php and that will be used instead.
-				 */
-				get_template_part( 'template-parts/content', 'search' );
-
-			endwhile;
-
-			//the_posts_navigation();
 			the_posts_pagination();
-
 		else :
-
 			get_template_part( 'template-parts/content', 'none' );
-
 		endif;
-		?>
-
-	</main><!-- #main -->
-
-<?php
+echo '</main><!-- #main -->';
+get_sidebar();
+echo '</div>';
 get_footer();

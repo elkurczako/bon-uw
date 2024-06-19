@@ -9,56 +9,29 @@
 
 if ( ! defined( '_S_VERSION' ) ) {
 	// Replace the version number of the theme on each release.
-	define( '_S_VERSION', '1.0.0' );
+	define( '_S_VERSION', '1.0.3' );
 }
 
 if ( ! function_exists( 'bon_setup' ) ) :
 	/**
 	 * Sets up theme defaults and registers support for various WordPress features.
-	 *
-	 * Note that this function is hooked into the after_setup_theme hook, which
-	 * runs before the init hook. The init hook is too late for some features, such
-	 * as indicating support for post thumbnails.
 	 */
 	function bon_setup() {
-		/*
-		 * Make theme available for translation.
-		 * Translations can be filed in the /languages/ directory.
-		 * If you're building a theme based on bon, use a find and replace
-		 * to change 'bon' to the name of your theme in all the template files.
-		 */
 		load_theme_textdomain( 'bon', get_template_directory() . '/languages' );
 
-		// Add default posts and comments RSS feed links to head.
 		add_theme_support( 'automatic-feed-links' );
 
-		/*
-		 * Let WordPress manage the document title.
-		 * By adding theme support, we declare that this theme does not use a
-		 * hard-coded <title> tag in the document head, and expect WordPress to
-		 * provide it for us.
-		 */
 		add_theme_support( 'title-tag' );
 
-		/*
-		 * Enable support for Post Thumbnails on posts and pages.
-		 *
-		 * @link https://developer.wordpress.org/themes/functionality/featured-images-post-thumbnails/
-		 */
 		add_theme_support( 'post-thumbnails' );
 
-		// Dwa wp_nav_menu() w header i footer.
-		register_nav_menus(
+		register_nav_menus( // Dwa wp_nav_menu() w header i footer.
 			array(
 				'menu-glowne' => esc_html__( 'Primary', 'bon' ),
 				'menu-dolne'  => esc_html__( 'Bottom' , 'bon'),
 			)
 		);
 
-		/*
-		 * Switch default core markup for search form, comment form, and comments
-		 * to output valid HTML5.
-		 */
 		add_theme_support(
 			'html5',
 			array(
@@ -72,7 +45,6 @@ if ( ! function_exists( 'bon_setup' ) ) :
 			)
 		);
 
-		// Set up the WordPress core custom background feature.
 		add_theme_support(
 			'custom-background',
 			apply_filters(
@@ -84,7 +56,6 @@ if ( ! function_exists( 'bon_setup' ) ) :
 			)
 		);
 
-		// Add theme support for selective refresh for widgets.
 		add_theme_support( 'customize-selective-refresh-widgets' );
 
 		/**
@@ -95,7 +66,7 @@ if ( ! function_exists( 'bon_setup' ) ) :
 		add_theme_support(
 			'custom-logo',
 			array(
-				'height'      => 500,
+				'height'      => 100,
 				'width'       => 500,
 				'flex-width'  => true,
 				'flex-height' => true,
@@ -107,9 +78,7 @@ add_action( 'after_setup_theme', 'bon_setup' );
 
 /**
  * Set the content width in pixels, based on the theme's design and stylesheet.
- *
  * Priority 0 to make it available to lower priority callbacks.
- *
  * @global int $content_width
  */
 function bon_content_width() {
@@ -118,9 +87,7 @@ function bon_content_width() {
 add_action( 'after_setup_theme', 'bon_content_width', 0 );
 
 /**
- * Register widget area.
- *
- * @link https://developer.wordpress.org/themes/functionality/sidebars/#registering-a-sidebar
+ * Register widget areas.
  */
 function bon_widgets_init() {
 	register_sidebar(
@@ -136,8 +103,41 @@ function bon_widgets_init() {
 	);
 	register_sidebar(
 		array(
-			'name'          => esc_html__( 'Footer', 'bon' ),
+			'name'          => esc_html__( 'Footer address', 'bon' ),
+			'id'            => 'footer-address',
+			'description'   => esc_html__( 'Add widgets here.', 'bon' ),
+			'before_widget' => '<section id="%1$s" class="widget %2$s">',
+			'after_widget'  => '</section>',
+			'before_title'  => '<h2 class="widget-title">',
+			'after_title'   => '</h2>',
+		)
+	);
+	register_sidebar(
+		array(
+			'name'          => esc_html__( 'Footer left', 'bon' ),
 			'id'            => 'footer-1',
+			'description'   => esc_html__( 'Add widgets here.', 'bon' ),
+			'before_widget' => '<section id="%1$s" class="widget %2$s">',
+			'after_widget'  => '</section>',
+			'before_title'  => '<h2 class="widget-title">',
+			'after_title'   => '</h2>',
+		)
+	);
+    register_sidebar(
+		array(
+			'name'          => esc_html__( 'Footer center', 'bon' ),
+			'id'            => 'footer-2',
+			'description'   => esc_html__( 'Add widgets here.', 'bon' ),
+			'before_widget' => '<section id="%1$s" class="widget %2$s">',
+			'after_widget'  => '</section>',
+			'before_title'  => '<h2 class="widget-title">',
+			'after_title'   => '</h2>',
+		)
+	);
+	register_sidebar(
+		array(
+			'name'          => esc_html__( 'Footer right', 'bon' ),
+			'id'            => 'footer-3',
 			'description'   => esc_html__( 'Add widgets here.', 'bon' ),
 			'before_widget' => '<section id="%1$s" class="widget %2$s">',
 			'after_widget'  => '</section>',
@@ -152,28 +152,62 @@ add_action( 'widgets_init', 'bon_widgets_init' );
  * Enqueue scripts and styles.
  */
 function bon_scripts() {
+	$translation_array = array(
+            'templateUrl' => get_stylesheet_directory_uri(),
+            'wcagopened' => esc_html__('Close Accessibility Tools', 'bon'),
+            'wcagclosed' => esc_html__('Open Accessibility Tools', 'bon'),
+            'btnActive' => esc_html__('active', 'niewi'),
+    );
+
 	wp_enqueue_style( 'bon-style', get_stylesheet_uri(), array(), _S_VERSION );
+	wp_enqueue_style( 'color-schemes', get_template_directory_uri(). '/css/color-schemes.css', array(), _S_VERSION );
 	wp_style_add_data( 'bon-style', 'rtl', 'replace' );
 	
 	
 	wp_enqueue_script( 'bon-navigation', get_template_directory_uri() . '/js/navigation.js', array(), _S_VERSION, true );
-	wp_enqueue_script( 'bon-main', get_template_directory_uri() . '/js/bon.js', array(), _S_VERSION, true );
-	$translation_array = array( 'templateUrl' => get_stylesheet_directory_uri() );
-	wp_localize_script( 'bon-main', 'object_name', $translation_array );
+	wp_enqueue_script( 'bon-main', get_template_directory_uri() . '/js/main.js', array(), _S_VERSION, true );
+	 wp_enqueue_script('accessibility', get_template_directory_uri() . '/js/accessibility.js', ['jquery'], _S_VERSION, true);
 
-	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
-		wp_enqueue_script( 'comment-reply' );
-	}
-	$ndCookies = ["ndScheme1", "ndContrast"]; // ładowanie stylu dla trybu ciemnego
-	$ndLinkIds = ["nd-colr-1", "nd-dark"];
-	$ndLinkHrefs = [ "scheme1.css" , "scheme-dark.css"];
-	if (isset($_COOKIE['ndContrast'])) {
-		wp_enqueue_style('nd-dark', get_template_directory_uri() . '/css/scheme-dark.css',array(), null);
-	} else {
-		if (wp_style_is('nd-dark')) wp_dequeue_style('nd-dark');
-	}				
+	wp_localize_script( 'bon-main', 'phpStrings', $translation_array );
+	wp_localize_script('accessibility', 'phpStrings', $translation_array);
 }
 add_action( 'wp_enqueue_scripts', 'bon_scripts' );
+
+function google_fonts() {
+	wp_enqueue_style('google-fonts', 'https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap', false);
+}
+add_action('wp_enqueue_scripts', 'google_fonts');
+
+
+function bon_admin_scripts() {
+	$translation_array = array(
+		'templateUrl'   => get_stylesheet_directory_uri(),
+		'moveLeft'      => esc_html__( 'Move Box to left', 'bon' ),
+		'moveRight'     => esc_html__( 'Move Box to right', 'bon' ),
+		'removeBox'     => esc_html__( 'Remove Box', 'bon' ),
+		'editBox'       => esc_html__( 'Edit Box', 'bon' ),
+		'addImage'      => esc_html__( 'Add Image', 'bon' ),
+		'removeImage'   => esc_html__( 'Remove Image', 'bon' ),
+		'addText'       => esc_html__( 'Add text here', 'bon' ),
+		'colorStyles'   => bon_get_theme_colors_css(),
+		'ajaxUrl'       => admin_url( 'admin-ajax.php' ),
+		'imageNotFound' => esc_html__( 'Image not found', 'bon' ),
+	);
+	wp_register_script( 'smartbox-js', get_template_directory_uri() . '/js/smart-box-composer.js', array('jquery'), _S_VERSION, true);
+	wp_enqueue_script('smartbox-js');
+	wp_register_script( 'smartpanel-js', get_template_directory_uri() . '/js/smart-panel-composer.js', array('jquery'), _S_VERSION, true);
+	wp_enqueue_script('smartpanel-js');
+	wp_enqueue_style( 'bon-admin-css', get_template_directory_uri() . '/css/bon-admin.css', array(), _S_VERSION);
+	wp_localize_script('smartbox-js', 'phpStrings', $translation_array);
+	wp_enqueue_media();
+	wp_enqueue_editor();
+}
+add_action('admin_enqueue_scripts', 'bon_admin_scripts');
+
+/**
+ *  Add custom functions to wp-ajax
+ */
+add_action('wp_ajax_bon_get_attachment_link', 'bon_get_attachment_link');
 
 /**
  * Implement the Custom Header feature.
@@ -193,7 +227,12 @@ require get_template_directory() . '/inc/template-functions.php';
 /**
  * Customizer additions.
  */
-require get_template_directory() . '/inc/customizer.php';
+ require get_template_directory() . '/inc/customizer.php';
+
+/**
+ * Custom menu
+ */
+require get_template_directory() . '/inc/custom-menu.php';
 
 /**
  * Load Jetpack compatibility file.
@@ -201,12 +240,40 @@ require get_template_directory() . '/inc/customizer.php';
 if ( defined( 'JETPACK__VERSION' ) ) {
 	require get_template_directory() . '/inc/jetpack.php';
 }
-/* nie pokazuję admin_bar subskrybentom */
-add_action('after_setup_theme', 'remove_admin_bar');
-function remove_admin_bar() {
-	if (!current_user_can('administrator') && !is_admin()) {
-		show_admin_bar(false);
-	}
+
+/**
+ *********************************************
+ * Custom theme functions
+ */
+require get_template_directory() . '/inc/accessibility.php'; // accessibility panel
+require get_template_directory() . '/inc/bon_widgets.php'; // theme widgets
+require get_template_directory() . '/inc/bon_projects_post_type.php'; // project logotypes and texts to insert into pages and posts
+require get_template_directory() . '/inc/bon_promo_post_type.php'; //promo sections TODO:make dynamic section creation in customizer
+require get_template_directory() . '/inc/bon_smart_panel_post_type.php'; //promo sections TODO:make dynamic section creation in customizer
+require get_template_directory() . '/inc/bon_smart_box_section_post_type.php'; //promo sections TODO:make dynamic section creation in customizer
+
+/**
+ * Admin theme functions
+ */
+if ( is_admin() ) require get_template_directory() . '/inc/bon_theme_functions.php';
+
+/**
+ *  Contact Form 7 fix for enum validation in CF7 version over 5.9
+ */
+remove_action( 'wpcf7_swv_create_schema', 'wpcf7_swv_add_select_enum_rules', 20, 2 );
+
+/**
+ * Polylang - enabling translations for non public Custom Post Types
+ */
+
+add_filter( 'pll_get_post_types', 'init_polylang_support', 10, 2 );
+
+function init_polylang_support( $post_types, $is_settings ) {
+		$post_types['promo_section'] = 'promo_section';
+		$post_types['dodatek'] = 'dodatek';
+		$post_types['smartbox_section'] = 'smartbox_section';
+		$post_types['smart_panel'] = 'smart_panel';
+	return $post_types;
 }
 
 /**
@@ -222,131 +289,44 @@ function bon_excerpt_more( $more ) {
 }
 add_filter( 'excerpt_more', 'bon_excerpt_more' );
 
-/* Własne logo i takie inne w standardowym wp-login *****************************/
-function bon_login_logo() { ?>
-    <style type="text/css">
-        #login h1 a, .login h1 a {
-			background-image: none;
-			font-size: 1.9em;
-			font-weight: 700;
-			width: auto;
-			text-indent: initial;
-			color: #093d66;
-			background: -webkit-gradient(linear, left top, right top, from(#4287bd), to(#093d66));
-			background: linear-gradient(to right, #4287bd, #093d66);
-			background-clip: border-box;
-			-webkit-background-clip: text;
-			-webkit-text-fill-color: transparent;
-		}
-    </style>
-<?php }
-add_action( 'login_enqueue_scripts', 'bon_login_logo' );
 
-
-/*logo link wp-login */
-function bon_login_logo_url() {
-    return home_url();
-}
-add_filter( 'login_headerurl', 'bon_login_logo_url' );
-
-function bon_login_logo_url_title() {
-    return get_bloginfo( 'name' ); //nazwa witryny
-}
-add_filter( 'login_headertext', 'bon_login_logo_url_title' );
-
-/* Własny URL logowania zwracany przez get_login_url */
-function bon_custom_login_url( $login_url, $redirect, $force_reauth ){
-    $login_url = site_url( '/logowanie/', 'login' );
-    if ( ! empty( $redirect ) ) {
-        $login_url = add_query_arg( 'redirect_to', urlencode( $redirect ), $login_url );
-    }
-    if ( $force_reauth ) {
-        $login_url = add_query_arg( 'reauth', '1', $login_url );
-    }
-    return $login_url;
-}
-add_filter( 'login_url', 'bon_custom_login_url', 10, 3 );
-
-/*przekierowanie po pomyślnym zalogowaniu 
-* Admin do backendu, reszta do Home 
-*/
-function bon_login_redirect( $redirect_to, $request, $user ) {
-
-    if ( isset( $user->roles ) && is_array( $user->roles ) ) {
-        if ( in_array( 'administrator', $user->roles ) ) {
-            return $redirect_to;
-        } else {
-            return home_url();
-        }
-    } else {
-        return $redirect_to;
-    }
-}
-add_filter( 'login_redirect', 'bon_login_redirect', 10, 3 );
-
-/* przekierowanie po błędzie logowania na frontendzie */
-add_action( 'wp_login_failed', 'bon_front_end_login_fail' );  // hook failed login
-function bon_front_end_login_fail( $username ) {
-   $referrer = $_SERVER['HTTP_REFERER'];  // where did the post submission come from?
-
-   if ( !empty($referrer) && !strstr($referrer,'wp-login') && !strstr($referrer,'wp-admin') ) {   // if there's a valid referrer, and it's not the default log-in screen
-	   wp_redirect( add_query_arg('login', 'failed', $referrer) ); // let's append some information (login=failed) to the URL for the theme to use
-      exit;
-   }
-}
-
-add_filter( 'authenticate', function( $user, $username, $password ) {
-    // forcefully capture login failed to forcefully open wp_login_failed action, 
-    // so that this event can be captured
-    if ( empty( $username ) || empty( $password ) ) {
-        do_action( 'wp_login_failed', $user );
-    }
-    return $user;
-}, 99, 3 );
-
-
-/*  przekierowanie po resecie hasła */
-function bon_lost_password_redirect() {
-	
-    $confirm = ( isset($_GET['checkemail'] ) ? $_GET['checkemail'] : '' );
-    if( $confirm ) {
-		$konto_url = esc_url(home_url()) . "/logowanie";
-        wp_redirect( add_query_arg('reset-link-sent','true', $konto_url ) ); // dodaję "reset-link-sent=true" do adresu
-        exit;
-    }
-}
-add_action('login_headerurl', 'bon_lost_password_redirect');
-
-/* przekierowanie po ustawieniau nowego hasła */
-function bon_new_password_redirect() {
-	if (!is_admin()) {
-	$konto_url = esc_url(home_url()) . "/logowanie";
-    wp_redirect( add_query_arg('akcja','pwdreset',$konto_url )); 
-    exit;
-	}
-}
-add_action('after_password_reset', 'bon_new_password_redirect');
-
-
-/*=============================================
+/**=============================================
 =            BREADCRUMBS			            =
-=============================================*/
-
-//  to include in functions.php
+================================================
+ * @return void
+ */
 function the_breadcrumb() {
+	$homeIcon = '<svg width="520" height="520" version="1.1" viewBox="0 0 137.58 137.58" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-27.089 -42.23)"><path style="fill:var(--main);" d="m51.459 164.59c-1.455-0.32491-3.317-2.1073-3.7209-3.5618-0.18968-0.68313-0.28343-7.8242-0.28441-21.666l-1e-3 -20.647 24.062-19.834c13.234-10.909 24.195-19.834 24.357-19.834s11.122 8.9254 24.357 19.834l24.062 19.834-1e-3 20.647c-9.9e-4 13.842-0.0947 20.983-0.28442 21.666-0.43618 1.5709-2.2443 3.2212-3.9237 3.5814-0.92208 0.19775-6.6232 0.2944-17.367 0.2944h-15.995v-32.279h-21.696v32.279l-16.206-0.0283c-9.42-0.0165-16.688-0.1361-17.358-0.28571zm-16.519-44.32c-0.73685-0.19142-6.5072-7.2292-6.6846-8.1527-0.0841-0.43807-0.0328-1.1126 0.11415-1.499 0.34113-0.89725 60.849-51.378 62.81-52.402 2.5943-1.3541 6.3182-1.4424 9.0915-0.21564 0.60312 0.26679 5.9021 4.5023 11.776 9.4123l10.679 8.9272 0.0698-8.6495c0.0779-9.6518 0.0856-9.6942 1.8776-10.223 0.62707-0.18517 3.9375-0.25504 9.4902-0.20031l8.5272 0.08405 1.4665 1.467 0.0716 17.725 0.0716 17.725 9.4063 7.834c5.7534 4.7918 9.5085 8.1027 9.6694 8.5259 0.49665 1.3063 0.0356 2.1912-3.0792 5.9103-2.552 3.0471-3.181 3.6525-3.9427 3.7954-0.49845 0.0935-1.1574 0.0903-1.4642-7e-3 -0.30688-0.0974-13.675-11.122-29.707-24.499-16.032-13.377-29.223-24.322-29.312-24.322-0.0896 0-13.269 10.936-29.288 24.302-16.019 13.366-29.327 24.379-29.573 24.474-0.48721 0.18696-1.3213 0.18197-2.0694-0.0124z"/></g></svg>';
 
-    if (!is_front_page()) {
+	if (!is_front_page()) {
 	// It is a navigation so setting proper region
-		echo '<nav id="crumbs" aria-label="' . __('Breadcrumbs navigation', 'bon') . '">';
+		echo '<nav id="crumbs" class="container" aria-label="' . esc_html__('Breadcrumbs', 'bon') . '">';
 		echo '<div class="breadcrumbs"><ul class="breadcrumb">';
 	// Start the breadcrumb with a link to your homepage
-        echo '<li><a href="' . esc_url(home_url()) . '">' . esc_html(__('Home Page', 'bon')) . '</a></li>';
+        echo '<li><a href="' . esc_url(home_url()) . '">'.$homeIcon.'<span class="sr-only">' . esc_html(__('Home Page', 'bon')) . '</span></a></li>';
 	
 	// Check if the current page is a category, an archive or a single page. If so show the category or archive name.
         if (is_category() || is_single() ){
-			echo '<li>';
-          the_category();
-			echo '</li>';
+			$category = get_queried_object();
+			$category_crumb = array($category->name => $category->slug);
+			if ( $category->parent > 0 ) {
+				while ( $category->parent > 0 ) {
+					$category = get_category( $category->parent );
+					$category_crumb[ $category->name ] = $category->slug;
+				}
+				$category_crumb = array_reverse( $category_crumb );
+			}
+			$last = end($category_crumb);
+			foreach ($category_crumb as $catname => $catslug) {
+				echo '<li>';
+				if ( $catslug    !== $last ) {
+					echo '<a href="' . home_url( get_option( 'category_base') . '/' . $catslug . '/' ) . '">' . $catname . '</a>';
+				} else {
+					echo '<span class="breadcrumb-current">' . $catname . '</span>';
+				}
+				echo '</li>';
+			}
+
         } elseif (is_archive() || is_single()){
             if ( is_day() ) {
 				echo '<li>';
@@ -369,30 +349,32 @@ function the_breadcrumb() {
 	
 	// If the current page is a single post, show its title with the separator
         if (is_single()) {
-			$type = get_post_type();
-			$post_type_obj = get_post_type_object( $type );
-			
-            $link = get_post_type_archive_link($type);
-			echo '<li><a href="' . $link . '">'	. $post_type_obj->labels->name . '</a></li>';
-			echo '<li><a href="#">';
+			echo '<li class="breadcrumb-current">';
             the_title();
-			echo '</a></li>';
+			echo '</li>';
+        }
+
+		// If the current page is a single post, show its title with the separator
+        if (is_search()) {
+			echo '<li class="breadcrumb-current">';
+            esc_html_e( 'Search results', 'bon');
+			echo '</li>';
         }
 	
 	// If the current page is a static page, show its title.
         if (is_page()) {
 			global $post;
-			if ($post->post_parent > 0) {
-				$parentid = $post->post_parent;
+			$current = $post;
+			$html = array('<li class="breadcrumb-current">' . get_the_title(). '</li>');
+			while ($current->post_parent > 0) {
+				$parentid = $current->post_parent;
 				$parent_title = get_the_title($parentid);
 				$parent_url = get_permalink($parentid);
-				echo '<li><a href="' . $parent_url . '">';
-				echo esc_html($parent_title);
-				echo '</a></li>';
+				$html[] = '<li><a href="' . $parent_url . '">' . esc_html($parent_title) . '</a></li>';
+				$current = get_post($parentid);
 			}
-			echo '<li><a href="#">';
-            echo the_title();
-			echo '</a></li>';
+	        $html = array_reverse($html);
+			echo implode('', $html);
         }
 	
 	// if you have a static page assigned to be you posts list page. It will find the title of the static page and display it. i.e Home >> Blog
@@ -408,118 +390,188 @@ function the_breadcrumb() {
                 rewind_posts();
             }
         }
-
         echo '</ul></div></nav>';
     }
 }
-/* Check if mandatory confirmation page with slug "logowanie" exists
-*/
-function bon_page_exists() {
-	global $wpdb;
-	$bon_page_exist = $wpdb->get_row( "SELECT post_name FROM {$wpdb->prefix}posts WHERE post_name = 'logowanie'", 'ARRAY_A' );
-	// Check if the page already exists
-	if(null !== $bon_page_exist) {
-		$bonpage = get_page_by_path($bon_page_exist['post_name'], OBJECT, 'page');
-		$page_status = $bonpage->post_status;
-		if($page_status !== 'publish') {
-			add_action( 'admin_notices', function () use ($page_status) {bon_not_publish_bon_page_notice($page_status);} );
+
+/**
+ *  MAIN NAVIGATION custiomized for WCAG
+ */
+require get_template_directory(). '/inc/BON_Nav_Walker.php';
+
+
+
+/**
+ * Replaces standard wp_trim_words which seems to be unreliable at the moment
+ * adds additional trim logic if maximum allowed characters provided
+ * strips all tags
+ *
+ * @param $string - string to trim
+ * @param $maxword - int, max output words
+ * @param $more - (optional) string to add at the end if input is trimmed
+ * @param $maxchar - (optional) max output characters
+ * @return string
+ */
+function bon_trim_words($string, $maxword, $more = '...' ,  $maxchar = -1)
+{
+	$more = htmlspecialchars($more);
+	if ($string === '') return $string;
+	//stripping tags and non breakable spaces
+	$cstring = strip_tags($string);
+	$clean_string = str_replace("\xc2\xa0", ' ', $cstring);
+	$is_trimmed = false;
+	$trimmed = '';
+
+	if ($maxword !== '') {
+		//counting words and characters including polish
+		$words = str_word_count($clean_string, 0, 'ąćżźńłóśę.:,;');
+		$chars = strlen($clean_string);
+
+		// first checking if trimming is necessary
+		if ($words > $maxword) {
+			if ($maxchar === -1 || ($maxchar >= 0 && $chars > $maxchar)) {
+				$is_trimmed = true;
+				$strarr = preg_split('/\s+/', $clean_string);
+
+				if (!$strarr) return $string;
+				$trimmed = '';
+				foreach ($strarr as $index => $word) {
+
+					if ($index < $maxword) {
+						$wrlen = strlen($word);
+						// in case the last word is too short - skip it
+						if ($index === ($maxword - 1) && $wrlen < 4) {
+							$maxword = $index;
+						} else {
+							if ($maxchar === -1 || $maxchar >= 0 && (strlen($trimmed) + strlen($word) + 1) < $maxchar) {
+								if ($index > 0) {
+									$trimmed .= ' ';
+								}
+								$trimmed .= $word;
+							} else {
+								$maxword = $index;
+							}
+						}
+					}
+				}
+				//in case maxchar ended over maxword. Check if last word isn't too short and remove it when necessary
+				$trimlen = strlen($trimmed);
+				$last_space = strrpos($trimmed, " ");
+				$last_wrd_len = $trimlen - 1 - $last_space;
+
+
+
+				if ($last_wrd_len < 4) {
+					$cutlast = $trimlen - $last_space;
+					$strlen = $trimlen - $cutlast;
+					$trimmed = substr($trimmed, 0, $strlen);
+				}
+			}
 		} else {
-			return true;
+			$trimmed = $string;
 		}
 	} else {
-		add_action( 'admin_notices', 'bon_no_bon_page_notice' );
+		$trimmed = $string;
 	}
-}
-add_action('admin_init', 'bon_page_exists');
 
-/* 
-	Fires page creation if current admin page uri contains creation parameters
-*/
-function bon_check_page_create() {
-	if (is_admin() && isset($_GET['bonpage']) && $_GET['bonpage'] === '1') bon_create_bon_page();
-}
-add_action( 'admin_init', 'bon_check_page_create');
+	//inserting non breaking spaces
+	$pattern = '/([ ]\w{1,3})[ ]/';
+	$trimmed = preg_replace($pattern, '$1'."\xc2\xa0",$trimmed );
 
-/* Create front-end login  page 
-   Only when page doesn't exist or its name was changed
-   Required slug is "logowanie"
-*/
-function bon_create_bon_page() {
-	$pagecheck = bon_page_exists(); //checking if still does not exist
-	
-	if (!$pagecheck) {
-		$bon_page_title = __('Finalize Submit','bon');
-		$bon_page = array (
-			'post_title'	=> $bon_page_title,
-			'post_name'		=> 'logowanie',
-			'post_status'	=> 'publish',
-			'post_author'	=> 1,
-			'post_content'	=> '',
-			'post_type'		=> 'page'
-		   );
-		   
-		$bon_page_id = wp_insert_post($bon_page, true, true);
-		$redirect_url = bon_get_current_admin_url();
-		wp_redirect($redirect_url);
-		exit;
-		
-	} else {
-		add_action( 'admin_notices', function() {echo '<div class="error"><p>' . __('Front end login page with <strong>logowanie</strong> slug is already created!', 'bon') . '</p></div>';} ); 
+	if ($is_trimmed) $trimmed .= $more;
+
+
+	return $trimmed;
+}
+
+/**
+ *  AJAX Retrieving WP attachemnt link
+ */
+function bon_get_attachment_link() {
+	if ( isset( $_POST['attachmentID']) ) {
+		$data = array();
+		$attachment_link = wp_get_attachment_image_url( intval(sanitize_text_field( $_POST['attachmentID'] )), 'full'  );
+		$data['link'] = $attachment_link;
+		wp_send_json_success( $data , 200 );
 	}
 }
 
-/* Returns current admin url without gazyllion of parameters - thanks to WooCommerce team
-*/
-function bon_get_current_admin_url() {
-	$uri = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
-	$uri = preg_replace( '|^.*/wp-admin/|i', '', $uri );
-	if ( ! $uri ) {
-		return '';
+/** Replaces canonical URL with the one stored in post meta if applicable
+ * @param $original_url
+ * @param $post
+ *
+ * @return mixed
+ */
+function replace_canonical_url( $original_url, $post ) {
+	$override_url = get_post_meta( $post->ID, 'custom_canonical_url', true );
+	if ( empty( $override_url ) ) {
+		return $original_url;
 	}
-	return remove_query_arg( array( 'bonpage' ), admin_url( $uri ) ); // removing of page creation param
+	return $override_url;
 }
-/* Admin notice when no opt-in page exists
-*/
-function bon_no_bon_page_notice(){
-	global $wp;
-	$bon_current_url = bon_get_current_admin_url();
-	$actionurl = add_query_arg('bonpage', '1', $bon_current_url);
-    ?><div class="error">
-		<p><?php _e('Attention! For Clean-sirta theme to work properly you have to create page with <strong>logowanie/strong> slug! If the page does not exist, you will not be able to login to your site!', 'bon'); ?>
-		<a class="page-title-action" href="<?php echo esc_url($actionurl); ?>"><?php _e('Create page now', 'bon'); ?></a></p>
-	</div><?php
+add_filter( 'get_canonical_url', 'replace_canonical_url', 10, 2 );
+
+/**
+ *  Format pagination of post
+ *  visible hides "Pages" string
+ */
+add_filter('wp_link_pages_args', 'bon_link_pages_args');
+
+function bon_link_pages_args() {
+	$args = array(
+		'before' => '<nav class="page-links" aria-label="'.esc_html__('Pages:', 'bon').'">',
+		'after' => '</nav>',
+		'link_before' => '<span class="sr-only">'.esc_html__('Page ', 'bon').'</span>',
+		'link_after' => '',
+		'aria_current' => 'page',
+		'next_or_number' => 'number',
+		'separator' => ' ',
+		'nextpagelink' => esc_html__('Next Page', 'bon'),
+		'previouspagelink' => esc_html__('Previous Page', 'bon'),
+		'pagelink' => '%',
+		'echo' => 1,
+	);
+	return $args;
+}
+add_filter('the_posts_pagination_args', 'bon_posts_pagination_args');
+
+function bon_posts_pagination_args() {
+	$args = array(
+		'screen_reader_text' => false,
+		'aria_label' => esc_html__('Pages', 'bon'),
+		'class' => 'page-links',
+		'type' => 'list',
+		'end_size' => 2,
+		'mid_size' => 2,
+		'prev_next' => false,
+		'add_args' => false,
+		'add_fragment' => '',
+		'before_page_number' => '<span class="sr-only">' . __('Page', 'bon') . ' </span>'
+	);
+	return $args;
+
 }
 
-/* Admin notice when opt-in page exists but not published
-*/
-function bon_not_publish_bon_page_notice($status) {
-	$bon_status = $status; //in case there is custom status
-	switch($status) {
-		case 'publish':
-			$bon_status = _x('publish', 'WP post status', 'bon');
-			break;
-			case 'draft':
-			$bon_status = _x('draft', 'WP post status', 'bon');
-			break;
-			case 'future':
-			$bon_status = _x('future', 'WP post status', 'bon');
-			break;
-			case 'pending':
-			$bon_status = _x('pending', 'WP post status', 'bon');
-			break;
-			case 'private':
-			$bon_status = _x('private', 'WP post status', 'bon');
-			break;
-			case 'trash':
-			$bon_status = _x('trash', 'WP post status', 'bon');
-			break;
-			case 'auto-draft':
-			$bon_status = _x('auto-draft', 'WP post status', 'bon');
-			break;
-			case 'inherit':
-			$bon_status = _x('inherit', 'WP post status', 'bon');
-			break;
+
+
+
+
+
+
+//DEBUG - TODO  - Remove before publish
+//			ob_start();
+//			var_dump($k);
+//			$msg = ob_get_contents();
+//			ob_get_clean();
+//		    write_log($msg);
+
+if (!function_exists('write_log')) {
+	function write_log($log)
+	{
+		if (is_array($log) || is_object($log)) {
+			error_log(print_r($log, true));
+		} else {
+			error_log($log);
+		}
 	}
-	
-	?><div class="error"><p><?php printf(__('Attention! For Clean-sirta theme to work properly the front-end login page with <strong>logowanie</strong> slug must be <strong>published</strong>. This page exists but has %s status.', 'bon'), $bon_status); ?></p></div><?php
 }

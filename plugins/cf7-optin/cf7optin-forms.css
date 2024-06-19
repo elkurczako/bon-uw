@@ -1,0 +1,463 @@
+/*!* Example of additional Stylesheet for admin Double opt-in for CF7 plugin*/
+/**  custom styles for CF7 forms*/
+/**  copy to /Your-theme-directory/plugins/cf7-optin*/
+/**  version: 1.0*/
+/**!*/
+
+
+.form-separator-2 {
+    height: 0.5em;
+}
+.form-separator-3 {
+    height: 1em;
+}
+.wpcf7-form div.full-form {
+    margin: 0;
+}
+.wpcf7-form.sent div.full-form {
+    display: none;
+}
+.wpcf7-form div.sent-fom {
+    display: none;
+}
+.wpcf7-form.sent div.sent-fom {
+    display: block;
+    text-align: center;
+    margin: 0  auto;
+}
+.wpcf7-form.sent .cf7mls-btns {
+    display: none;
+}
+.wpcf7-form {
+    max-width: calc(100vw - 2em);
+}
+.wpcf7 [type="text"], .wpcf7 [type="number"], .wpcf7 [type="email"], .wpcf7 [type="date"], .wpcf7 [type="tel"] {
+    padding: 0.3em;
+    max-width: min(calc(100vw - 7em), 100%);
+    margin-top: 0.4em;
+}
+.wpcf7-form fieldset {
+    margin-bottom: 3em;
+    /*margin-top: 3em;*/
+}
+.wpcf7-form .form-section fieldset {
+    border: 1px solid gainsboro;
+    margin-top: 0.5em;
+    margin-bottom: 0;
+    background-color: #eff2f4;
+}
+fieldset.form-section {
+    /*margin-bottom: 4em;*/
+    background-color: #f8f8f8;
+    max-width: calc(100vw - 2em);
+}
+.wpcf7-form p {
+    margin-bottom: 0.5em;
+}
+.wpcf7-form fieldset p {
+    max-width: calc(100vw - 7em);
+}
+.wpcf7 hr {
+    margin: 0;
+}
+.wpcf7-form label {
+    display: block;
+    min-width: 10em;
+    margin-right: 1em;
+    line-height: 1.35;
+    font-weight: initial;
+}
+.wpcf7-form .wpcf7-checkbox label {
+    width: 100%;
+    display: flex;
+    gap: 0.5em;
+    align-items: baseline;
+}
+
+.wpcf7-form legend {
+    font-weight: 700;
+    margin-bottom:1em;
+    float: left;
+    width: 100%;
+
+}
+/*.wpcf7-form textarea {*/
+/*    display:block;*/
+/*    width:80%*/
+/*}*/
+.wpcf7-form .form-tip {
+    font-weight: 400;
+    font-size: 0.9em;
+}
+.wpcf7-form .wpcf7-list-item {
+    /*display: block;*/
+    margin: 0 0 1em 1em;
+}
+.wpcf7-list-item.first.last {
+    margin: 0;
+}
+.wpcf7-form .wpcf7-acceptance .wpcf7-list-item:nth-child(odd) {
+    background-color: transparent;
+}
+.wpcf7-form div {
+    margin-bottom: 2.5em;
+}
+.serviceForm > .row {
+    display: flex;
+    margin-bottom: 1em;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.wpcf7-form li {
+    padding-bottom:0.5em;
+    padding-top:0.5em;
+    max-width: calc(100vw - 7em);
+}
+
+
+.wpcf7-form .wpcf7-submit, .file-upload, a.button.btn-primary {
+    display: inline-block;
+    padding: 10px 10px;
+    background: #093d66;
+    color: #fff;
+    border: 3px solid #093d66;
+    margin: 30px 0;
+    margin-right: 0px;
+    font-weight: 700;
+    font-size: 0.9em;
+    letter-spacing: 2px;
+    max-width: 300px;
+    white-space: normal;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s ease-out;
+    -webkit-transition: all 0.3s ease-out;
+}
+.file-upload {
+    float: left;
+}
+.nofileselected {
+    background: top;
+    border: none;
+    font-size: 1em;
+    font-weight: 700;
+    font-family: inherit;
+    color: #666;
+}
+.wpcf7 form .wpcf7-response-output, form .wpcf7-response-output.wpcf7-validation-errors {
+  font-size: 2em;
+  line-height: 2em;
+  text-align: center;
+  border-width: 1em;
+}
+.flex-list .wpcf7-checkbox .wpcf7-list-item-label {
+    display: inline-block;
+    width: calc(100% - 3em);
+    vertical-align: top;
+    margin-left: 0.5em;
+}
+.red {
+    font-weight:700;
+    font-size:1.5em;
+}
+.content  .fieldset-cf7mls-wrapper div.wpcf7-validation-errors {
+    border: solid;
+    display: block;
+    color: #f00;
+    padding-left: inherit;
+    margin-left: inherit;
+    font-size: 2em;
+    line-height: 2em;
+    text-align: center;
+    border-width: 1em;
+    border-color: #ffb900;
+
+}
+.fieldset-cf7mls .cf7mls-btns .cf7mls_next.action-button {
+    display: block;
+    margin: 0 auto;
+    font-size: 1.2em;
+    float:none;
+}
+.content .fieldset-cf7mls-wrapper .fieldset-cf7mls {
+    width:auto;
+}
+.vertical-radios .wpcf7-form-control.wpcf7-radio, .vertical-radios .wpcf7-form-control.wpcf7-checkbox {
+    display: flex;
+    flex-wrap: wrap;
+    position: relative;
+}
+[readonly="readonly"] {
+    color: #757474;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+.wpcf7-not-valid-tip {
+    border: 5px solid orange;
+    padding: 0.3em;
+    width: max-content;
+    max-width: 100%;
+}
+.chbox-group-btn {
+    padding: 10px 10px;
+    background: #093d66;
+    color: #fff;
+    border: 3px solid #093d66;
+    font-weight: 700;
+    font-size: 0.9em;
+    letter-spacing: 2px;
+    max-width: 300px;
+    white-space: normal;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s ease-out;
+}
+.wpcf7-list-item-label.radio-disabled {
+    color: rgb(128, 128, 128);
+}
+.flex-link {
+    padding: 0 1em;
+    min-width: 8em;
+    border: 1px solid lightgray;
+}
+.flex-link::before {
+    content: '';
+    display: block;
+    position: relative;
+    width: 2em;
+    height: 2em;
+    float: right;
+    background-image: url(../../images/external_link.svg);
+    filter: opacity(0.6);
+}
+.flex-link:hover::before {
+    filter: opacity(0.6) invert(100%);
+}
+.condensed-form-list li {
+    margin: 0;
+    padding-bottom: 0;
+}
+.vertical-radios p {
+    margin-bottom: 0;
+}
+.vertical-radios label {
+    max-width: 10em;
+    margin: 0;
+}
+.fieldset-cf7mls.cf7mls_current_fs {
+    margin-top: 0;
+}
+.fieldset-cf7mls .cf7mls-btns .cf7mls_next.action-button  img {
+    margin: 0;
+    padding: 0;
+}
+.fieldset-cf7mls .cf7mls-btns .cf7mls_next.action-button {
+    height: 100%;
+}
+.narrow-fields.add-light label, .narrow-fields.add-light .wpcf7-form-control-wrap {
+    margin-bottom: 0.5em;
+}
+.narrow-fields.adresy div {
+    padding: 0.35em 0;
+    margin-bottom: 0;
+}
+
+.form-list.long-labels li {
+    display: inline-block;
+    vertical-align: top;
+    margin-right: 1em;
+    width: max(16rem, 40vw);
+}
+/*.form-list.long-labels li p, .narrow-fields p {*/
+/*    display: flex;*/
+/*    flex-direction: column;*/
+/*}*/
+.form-list.long-labels fieldset {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+.wpcf7-form-control.wpcf7-select {
+    margin-bottom: 1em;
+}
+.form-list.long-labels .form-tip {
+    width: 100%;
+    max-width: 20em;
+}
+.wpcf7-form-control.wpcf7-select {
+    margin-bottom: 1em;
+    padding: 0.4em;
+    background-color: #fff;
+    border-style: solid;
+    border-width: 1px;
+    border-radius: 3px;
+    border-color: #757575;
+    box-shadow: 3px 3px 7px 1px rgba(66, 68, 90, 0.36);
+    margin-top: 0.3em;
+    width: 100%;
+}
+#contrast-1 fieldset.form-section {
+    background-color: #262626;
+}
+#contrast-2 fieldset.form-section {
+    background-color: #00134a;
+}
+#contrast-1 .form-section > legend:first-child {
+    background-color: #000;
+}
+#contrast-2 .form-section > legend:first-child {
+    background-color: #001657;
+}
+.fieldset-cf7mls .cf7mls-btns .cf7mls_next.action-button, .fieldset-cf7mls .cf7mls-btns .cf7mls_back.action-button {
+    position: relative;
+    background-color: var(--main);
+    background-image: linear-gradient(to right, var(--accent), var(--accent));
+    background-size: 0.5em 100%;
+    background-repeat: no-repeat;
+    background-position: top left;
+    transition: all 0.2s ease-out;
+    font-size: 1em;
+    padding: 0.5em 1em;
+    color: #fff;
+    max-width: 40%;
+    margin-top: 0;
+}
+.fieldset-cf7mls .cf7mls-btns .cf7mls_next.action-button img, .fieldset-cf7mls .cf7mls-btns .cf7mls_back.action-button img {
+    margin-left: 0.5em;
+}
+.form-list.row-list {
+    padding: 0;
+}
+.form-list.row-list li p {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    justify-content: space-between;
+}
+.form-list.row-list.col-3 li p span, .form-list.row-list.col-3 li p label {
+    width: calc(100% / 3 - 1em);
+    min-width: 10em;
+    margin: 0;
+}
+.form-list.row-list.col-2 li p span, .form-list.row-list.col-2 li p label {
+    width: calc(100% / 2 - 1.5em);
+}
+.form-list.row-list li:nth-child(2n) {
+    background-color: #eee;
+}
+.form-list.row-list textarea {
+    width: 100%;
+    height: 3em;
+}
+.wpcf7-form .form-list.row-list input[type="checkbox"], .wpcf7-form .form-list.row-list input[type="radio"] {
+    margin-bottom: 0;
+}
+.form-list.row-list li p > span:first-child label {
+    font-weight: 700;
+}
+form input.wpcf7-form-control.wpcf7-submit {
+    font-size: 1.5em;
+    border-left: .5em solid var(--accent);
+    position: relative;
+    /*top: 1.2em;*/
+    margin-top: 0;
+}
+.form-section legend + ul,
+.vertical-radios legend + p,
+.form-section legend + fieldset {
+    float: left;
+}
+.form-section.short-section {
+    margin-top: 0;
+    margin-bottom: 3em;
+}
+.form-section.short-section legend {
+    display: block;
+    font-size: inherit;
+    background-color: inherit;
+    border-bottom: none;
+}
+.form-section.short-section p {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    float: left;
+    gap: 0.5em;
+    margin: 0;
+}
+.form-section.short-section p label {
+    width: calc(100% /2 - 0.6em);
+    max-width: 100%;
+    margin: 0;
+}
+.form-section.short-section textarea {
+    width: 100%;
+    height: 4em;
+}
+.entry-content .wpcf7 h4 {
+    margin: 0.5em 0;
+}
+.wpcf7-free-text {
+    position: relative;
+    top: -0.5em;
+}
+
+.grouped-form .form-section {
+    margin: 1em 0;
+}
+/*.wpcf7-form .grouped-form .wpcf7-list-item:not(.has-free-text) {*/
+/*    display: inline-block;*/
+/*}*/
+.grouped-form .wpcf7-form-control.wpcf7-checkbox label {
+    display: block;
+    width: 100%;
+}
+/*.wpcf7-list-item-label {*/
+/*    display: inline-block;*/
+/*    width: calc(100% - 2em);*/
+/*    vertical-align: text-top;*/
+/*    margin-left: 0.5em;*/
+/*}*/
+.entry-content .wpcf7-form.cf7mls, .entry-content .fieldset-cf7mls-wrapper {
+    overflow: unset;
+}
+.wpcf7-list-item.last.has-free-text {
+    display: flex;
+}
+.wpcf7-list-item.last.has-free-text label {
+    width: unset;
+}
+.wpcf7-form-control.wpcf7-checkbox.long-label .wpcf7-list-item-label {
+    width: unset;
+}
+.cols-2 p {
+    display: flex;
+    flex-wrap: wrap;
+}
+.cols-2 .wpcf7-form-control-wrap, .cols-2 .col {
+    max-width: 50%;
+    box-sizing: border-box;
+}
+form .wpcf7-response-output.wpcf7-validation-errors { /* due to CF7 conflict */
+    font-size: 1.5em;
+    color: green;
+    border: 2px solid #46b450;
+    border-radius: 0.3em;
+}
+@media screen and (max-width: 530px) {
+    .form-section.short-section p label {
+        width: unset;
+    }
+    .form-list.row-list.col-3 li p span, .form-list.row-list.col-3 li p label {
+        width: 100%;
+    }
+    .form-list.row-list.col-2 li p span, .form-list.row-list.col-2 li p label {
+        width: 100%;
+    }
+    .fieldset-cf7mls .cf7mls-btns .cf7mls_next.action-button, .fieldset-cf7mls .cf7mls-btns .cf7mls_back.action-button {
+        max-width: 8em;
+    }
+
+}

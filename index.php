@@ -12,12 +12,12 @@
  * @package bon
  */
 
-$menupos = get_theme_mod('menu_layout', 'menu-horizontal');
+
 get_header();
 the_breadcrumb(); 
-	if ($menupos === 'menu-vertical') get_sidebar('menu');
+	
 	 ?>
-	<main id="primary" class="site-main <?php if ($menupos === 'menu-vertical') echo 'has-sidebar-menu';?>" >
+	<main id="content" class="container site-main " >
 	<?php
 		if ( have_posts() ) :
 

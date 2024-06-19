@@ -1,7 +1,6 @@
 <?php
 /**
  * Functions which enhance the theme by hooking into WordPress
- *
  * @package bon
  */
 
@@ -35,3 +34,22 @@ function bon_pingback_header() {
 	}
 }
 add_action( 'wp_head', 'bon_pingback_header' );
+
+function bon_get_theme_colors_css(): string {
+	$text_color = get_theme_mod('normal_text_color', '#24292d');
+	$main_color = get_theme_mod('normal_main_color', '#103a60');
+	$accent_color = get_theme_mod('normal_accent_color', '#1f71b1');
+	$light_color = get_theme_mod('normal_light_color', '#f2f2f2');
+	$background_color = get_theme_mod('background_color', 'transparent');
+
+	return '<style>
+    body {
+    --text: ' . $text_color .';
+    --main: ' . $main_color .';
+    --accent: ' . $accent_color .';
+    --light: ' . $light_color .';
+    --bgr: #'. $background_color . ';
+    }
+</style>';
+
+}

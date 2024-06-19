@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg width="126.91mm" height="23.242mm" version="1.1" viewBox="0 0 126.91 23.242" xmlns="http://www.w3.org/2000/svg">
+ <g transform="translate(-33.264 -53.303)">
+  <g fill="#2271b1">
+   <path d="m33.264 53.303v23.242h126.91v-23.242zm0.52917 0.52917h125.85v22.184h-125.85z"/>
+   <path d="m49.343 58.364v17.352h94.749v-17.352zm0.39508 0.39507h93.959v16.562h-93.959z"/>
+   <rect x="55.232" y="62.281" width="53.309" height=".70144"/>
+   <rect x="55.232" y="68.278" width="53.309" height=".70144"/>
+   <rect x="55.232" y="65.28" width="53.309" height=".70144"/>
+   <rect x="55.232" y="71.277" width="53.309" height=".70144"/>
+   <rect x="49.738" y="53.832" width="20.482" height="4.9274"/>
+   <path d="m70.749 53.832v4.9273h20.482v-4.9273zm0.78806 0.59531h18.906v3.8359h-18.906z"/>
+   <path d="m91.767 53.832v4.9273h20.482v-4.9273zm0.78806 0.59531h18.906v3.8359h-18.906z"/>
+   <rect x="118.48" y="61.688" width="20.482" height="10.258"/>
+  </g>
+ </g>
+</svg>

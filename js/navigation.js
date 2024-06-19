@@ -60,53 +60,48 @@
 	
 	// Toggle focus each time a menu link is focused or blurred.
 	for ( const link of links ) {
-		link.addEventListener( 'focus', toggleFocus, true );
-		link.addEventListener( 'blur', toggleFocus, true );
+		link.addEventListener( 'focus', (evt) => {toggleFocus(evt)}, true );
+		link.addEventListener( 'blur', (evt) => {toggleFocus(evt)}, true );
 	}
-
-	// obserwuje scrolla i nadaję klasę "showme"
-		
-		LasElems = document.getElementsByClassName('sub-menu'); //obiekty
-		
-		var intersectionOptions = { //pcje obserwatora
-			root: null,  // cały viewport
-			rootMargin: '0px',
-			threshold: 0.1
-		}
-		
-		let callback = (entries, observer) => { //działanie po wyzwoleniu - entries to obiekty
+	// handle Srolling and toggle of class "showme" for sub menus
+	const subMenus = document.getElementsByClassName('sub-menu'); //obiekty
+	const intersectionOptions = {
+		root: null,  // whole viewport
+		rootMargin: '0px',
+		threshold: 0.1
+	};
+	let observerCallback = (entries, observer) => {
 			entries.forEach( entry => {
 				if(entry.target.classList.contains('sub-menu') && entry.intersectionRatio > 0){
-					//entry.target.classList.add('showme');
-					var elemtoShow = entry.target;
-					var delay = setTimeout( addShowMe, 20, elemtoShow);
-					//observer.unobserve(entry.target); //pokazałem i nie muszę już obserwować
+					let elemToShow = entry.target;
+					setTimeout(addShowMe, 20, elemToShow);
 				} else {
-					if(entry.target.classList.contains('showme') && entry.intersectionRatio == 0){
-						var elemToHide = entry.target;
-						var delay = setTimeout( removeShowMe, 20, elemToHide);
+					if(entry.target.classList.contains('sub-menu') && entry.target.classList.contains('showme') && entry.intersectionRatio === 0){
+						const elemToHide = entry.target;
+						setTimeout(removeShowMe, 20, elemToHide);
 					}
 				}
 			});
 		}
 		
-		observer = new IntersectionObserver(callback, intersectionOptions); //obserwator
-		
-		for (var i = 0; i < LasElems.length; i++) {
-			observer.observe(LasElems[i]); //targety obserwatora
-		}
-		
-
-
-
+	let observer = new IntersectionObserver(observerCallback, intersectionOptions);
+	for (let i = 0; i < subMenus.length; i++) {
+		observer.observe(subMenus[i]);
+	}
+	function addShowMe(elem) {
+		elem.classList.add('showme');
+	}
+	function removeShowMe(elem) {
+		elem.classList.remove('showme');
+	}
 
 	// Toggle focus each time a menu link with children receive a touch event.
 	// Toggle opened class when menu link with children is activated by keyboard ENTER or SPACE
 	// Add aria-haspopup to links with children
 	for ( const link of linksWithChildren ) {
-		link.addEventListener( 'touchstart', toggleFocus, false );
-		link.addEventListener( 'keydown', SubmenuOpenHandle, true);
-		link.addEventListener( 'click', SubmenuOpenHandle, true);
+		link.addEventListener( 'touchstart', (evt) => {console.log(`TOUCHSTART FIRED`); toggleFocus(evt);}, false );
+		link.addEventListener( 'keydown', (evt) => {submenuOpenHandle(evt);}, true);
+		link.addEventListener( 'click', (evt) => {submenuOpenHandle(evt);}, true);
 		link.setAttribute('aria-haspopup', 'true');
 		link.setAttribute('aria-expanded', 'false'); //initial setting
 	}
@@ -114,73 +109,86 @@
 	/**
 	 * Sets or removes .focus class on an element.
 	 */
-	function toggleFocus() {
-		if ( event.type === 'focus' || event.type === 'blur' ) {
-			let self = this;
-			console.log(event.type);
+	function toggleFocus(evt) {
+		const thisElem = evt.target;
+		let action;
+		if (evt.type === 'focus' || evt.type === 'blur') {
+			let self = thisElem;
 			// Move up through the ancestors of the current link until we hit .nav-menu.
-			while ( ! self.classList.contains( 'nav-menu' ) ) {
+			while (!self.classList.contains('nav-menu')) {
 				// On li elements toggle the class .focus.
-				if ( 'li' === self.tagName.toLowerCase() ) {
+				if ('li' === self.tagName.toLowerCase()) {
 					let text1 = self.querySelector('a').innerHTML;
-					//console.log(text1);
-					corobie = self.classList.toggle( 'focus' );	
-					//console.log(corobie);
-					if (self.classList.contains('menu-item-has-children') && corobie === false) {
-						var checkIfStillOpen = setTimeout( IsFocusOnExpandedElem, 200);
+					action = self.classList.toggle('focus');
+					if (self.classList.contains('menu-item-has-children') && action === false) {
+						setTimeout(IsFocusOnExpandedElem, 200);
 					}
 				}
 				self = self.parentNode;
 			}
 		}
 
-		if ( event.type === 'touchstart' ) {
-			const menuItem = this.parentNode;
-			event.preventDefault();
+		if ( evt.type === 'touchstart' ) {
+			const menuItem = thisElem.parentNode;
+			 evt.preventDefault();
+			 console.log(`preventing touchstart`);
 			for ( const link of menuItem.parentNode.children ) {
 				if ( menuItem !== link ) {
 					link.classList.remove( 'focus' );
 				}
 			}
 			menuItem.classList.toggle( 'focus' );
+			submenuOpenHandle(evt);
 		}
 	}
 	
-	/* Adds or removes "opened" class to list item with children based on key code  
-	*  Key selection complies with WAI specification */
-	function SubmenuOpenHandle() {
-		
-		eventkey = event.code;
-		let redflag = false;
-		if (!this.parentNode.classList.contains('opened')){
-			switch (eventkey) { // handle event when screenreader is off
+	/** Adds or removes "opened" class to list item with children based on key code
+	*  Key selection complies with WAI specification
+	 *
+	 * @param evt - event
+	 */
+	function submenuOpenHandle(evt) {
+		const thisElem = evt.target;
+		console.log(`event `, evt);
+		if ( evt.type === 'click' && ( thisElem.hash === '' || thisElem.hash === undefined ) ) {
+			if ( thisElem.href  === window.location.href + "#" )	{
+				console.log(`Preventing anchor follow`);
+				evt.preventDefault();
+			}
+		}
+		let eventKey = evt.code;
+		let redFlag = false;
+		if (! thisElem.parentNode.classList.contains('opened')) {
+			switch (eventKey) { // handle event when screenreader is off
 				case 'Space':
 				case 'ArrowDown':
-				this.parentNode.classList.add('opened');
-				changeOpenState(this, 'true');
-				redflag = true;
+					thisElem.parentNode.classList.add('opened');
+					changeOpenState(thisElem, 'true');
+					redFlag = true;
 				break;	
 			}
-			if (event.type === 'click' && event.code === undefined && redflag === false) { // handle event when screenreader is on
-				this.parentNode.classList.add('opened');
-					changeOpenState(this, 'true');
+			if ( (evt.type === 'click' || evt.type === 'touchstart') && evt.code === undefined && redFlag === false) { // handle event when screenreader is on
+				thisElem.parentNode.classList.add('opened');
+				changeOpenState(thisElem, 'true');
 			}
 		} else {
-			switch (eventkey) {// handle event when screenreader is off
+			switch (eventKey) {// handle event when screenreader is off
 				case 'Space':
 				case 'ArrowUp':
-				this.parentNode.classList.remove('opened');
-				changeOpenState(this, 'false');
-				redflag = true;
+					thisElem.parentNode.classList.remove('opened');
+					changeOpenState(thisElem, 'false');
+					redFlag = true;
 				break;
 			}
-			if (event.type === 'click' && event.code === undefined && redflag === false) { // handle event when screenreader is on
-				this.parentNode.classList.remove('opened');
-				changeOpenState(this, 'false');
+			if ((evt.type === 'click' || evt.type === 'touchstart') && evt.code === undefined && redFlag === false) { // handle event when screenreader is on
+				thisElem.parentNode.classList.remove('opened');
+				changeOpenState(thisElem, 'false');
 			}	
 		}
 	}
-	
+
+	/**
+	 */
 	function IsFocusOnExpandedElem() {
 		const openElements = menu.querySelectorAll( '.opened' );
 		for (const menuItem of openElements) {
@@ -190,20 +198,17 @@
 			}
 		}
 	}
-	
-	// Just toggles aria-expanded attribute
-	function changeOpenState(elem ,isopen) {
+
+	/** Just toggles aria-expanded attribute
+	 *
+	 * @param elem
+	 * @param isExpanded
+	 */
+	function changeOpenState(elem, isExpanded) {
 		if (elem.hasAttribute('aria-expanded')) {
-			elem.setAttribute('aria-expanded', isopen);
+			elem.setAttribute('aria-expanded', isExpanded);
 		}
 	}
-	
 
-	function addShowMe(elem) {
-		elem.classList.add('showme');
-	}
-	function removeShowMe(elem) {
-		elem.classList.remove('showme');
-	}
 		
 }() );

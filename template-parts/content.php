@@ -10,17 +10,18 @@
 ?>
 
 <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
-	<header class="entry-header">
-		<?php
-		
+	<header class="entry-header <?php if (!has_post_thumbnail()) echo 'no-thumbnail'; ?>">
+        <div class="post-thumbnail">
+			<?php the_post_thumbnail(); ?>
+        </div><!-- .post-thumbnail -->
+        <?php
 		if ( is_singular() ) :
-			the_title( '<h1 class="entry-title">', '</h1>' );
+			the_title( '<div class="entry-title  accent"><h1>', '</h1></div>' );
 		else :
-			the_title( '<h2 class="entry-title"><a href="' . esc_url( get_permalink() ) . '" rel="bookmark">', '</a></h2>' );
+			the_title( '<div class="entry-title accent"><h2><a href="' . esc_url( get_permalink() ) . '" rel="bookmark">', '</a></h2></div>' );
 		endif; ?>
 		<div class="thumb-meta">
 			<?php
-			bon_post_thumbnail();
 			if ( 'post' === get_post_type() ) :
 					?>
 					<div class="entry-meta">
@@ -31,7 +32,7 @@
 							<?php //bon_posted_by(); ?>
 						</div>
 						<div class="post-info header-meta">
-						<?php bon_entry_footer(); ?>
+						<?php bon_entry_header_meta(); ?>
 						</div>
 					</div><!-- .entry-meta -->
 				<?php endif; ?>
@@ -54,7 +55,7 @@
 				wp_kses_post( get_the_title() )
 			)
 		);
-
+		bon_entry_footer();
 		wp_link_pages(
 			array(
 				'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'bon' ),

@@ -10,38 +10,22 @@
 ?>
 
 <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
-	<div class="entry-header">
-		<?php
-			the_title( '<h2 class="entry-title"><a href="' . esc_url( get_permalink() ) . '" rel="bookmark">', '</a></h2>' );
-		?>
-		<div class="thumb-meta">
-			<div class="archive-entry-image">
-				<?php bon_post_thumbnail(); ?>
-			</div>
-		</div>
-		<?php if ( 'post' === get_post_type() ) {	?>			
-			<div class="entry-meta archive-meta">
-				<div class="post-date-container header-meta">
-					<?php bon_posted_on(); ?>
-				</div>
-				<div class="post-info header-meta">
-				<?php bon_entry_footer(); ?>
-				</div>
-			</div><!-- .entry-meta -->
-		<?php } else  {	?>			
-			<div class="entry-meta archive-meta">
-				<div class="post-date-container header-meta">
-					<?php echo get_post_type_object( get_post_type() )->labels->singular_name; ?>
-				</div>
-			</div><!-- .entry-meta -->
-		<?php } ?>
-	</div><!-- .entry-header -->
-
-	<div class="entry-summary">
-
-	</div><!-- .entry-summary -->
-
-	<footer class="entry-footer">
-		<?php //bon_entry_footer(); ?>
-	</footer><!-- .entry-footer -->
+    <div class="archive-entry <?php if (!has_post_thumbnail()) echo 'no-thumbnail'; ?>">
+        <div class="archive-post-thumbnail">
+            <div class="post-thumbnail-overlay"><span class="thumbnail-overlay-text">
+                     <?php if ( !is_page() && !is_front_page() && 0 < count(get_the_category())) echo get_the_category()[0]->name ; ?>
+                 </span></div>
+			<?php if (!has_post_thumbnail()) {
+				$default_thumbnail_id = get_theme_mod('default_thumbnail', 0);
+				echo wp_get_attachment_image( $default_thumbnail_id, 'large' );
+			} ?>
+			<?php the_post_thumbnail(); ?>
+        </div><!-- .post-thumbnail -->
+        <div class="archive-entry-content">
+			<?php
+			the_title( '<a href="' . esc_url( get_permalink() ) . '" rel="bookmark"><h2 class="archive-entry-title">', '</h2></a>' );
+			echo  bon_trim_words(get_the_excerpt(), 15); ?>
+        </div><!-- .archive-entry-content -->
+    </div><!-- .archive-entry -->
 </article><!-- #post-<?php the_ID(); ?> -->
+

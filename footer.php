@@ -11,20 +11,29 @@
 
 ?>
 
-	<footer id="colophon" class="site-footer">
-		<div id="footer-widgets" class="widget-area">
+	<footer id="colophon" class="site-footer full-width">
+        <div id="footer-top">
+        <div class="footer-menu-wrap container">
+            <nav id="bottom-navigation" aria-label="menu dolne">
+                <?php
+                wp_nav_menu(
+                    array(
+                        'theme_location' => 'menu-dolne',
+                        'menu_id'        => 'footer-menu',
+                    )
+                );
+                ?>
+            </nav><!-- #bottom-navigation -->
+            <div id="footer-address-wrap">
+	            <?php dynamic_sidebar( 'footer-address' ); ?>
+            </div>
+        </div>
+        </div>
+		<div id="footer-bottom" class="widget-area container">
 			<?php dynamic_sidebar( 'footer-1' ); ?>
+			<?php dynamic_sidebar( 'footer-2' ); ?>
+			<?php dynamic_sidebar( 'footer-3' ); ?>
 		</div><!-- #footer-widgets -->
-		<nav id="bottom-navigation" aria-label="menu dolne">
-			<?php
-				wp_nav_menu(
-					array(
-						'theme_location' => 'menu-dolne',
-						'menu_id'        => 'footer-menu',
-					)
-				); 
-			?>
-		</nav><!-- #bottom-navigation -->
 	</footer><!-- #colophon -->
 </div><!-- #page -->
 

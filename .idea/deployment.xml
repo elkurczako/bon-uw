@@ -33,7 +33,7 @@
       <paths name="elkurczako.atthost24.pl">
         <serverdata>
           <mappings>
-            <mapping local="$PROJECT_DIR$" web="/" />
+            <mapping deploy="/home/elkurczako/websites/bon/wp-content/themes/bon-uw" local="$PROJECT_DIR$" web="/" />
           </mappings>
         </serverdata>
       </paths>

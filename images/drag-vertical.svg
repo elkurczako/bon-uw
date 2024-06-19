@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg width="80.592mm" height="34.673mm" version="1.1" viewBox="0 0 80.592 34.673" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <style>.cls-1{fill:none;}</style>
+ </defs>
+ <g transform="matrix(.63503 0 0 .63503 -21.124 -23.892)" fill="#2271b1">
+  <path d="m33.264 53.303v23.242h126.91v-23.242zm0.52916 0.52917h125.85v22.184h-125.85z"/>
+  <g opacity=".62656">
+   <polygon transform="matrix(1.95,0,0,1.95,65.517,33.723)" points="17 26.17 17 20 28 20 28 18 4 18 4 20 15 20 15 26.17 12.41 23.59 11 25 16 30 21 25 19.59 23.59"/>
+   <polygon transform="matrix(1.95,0,0,1.95,65.517,33.723)" points="17 12 17 5.83 19.59 8.41 21 7 16 2 11 7 12.41 8.41 15 5.83 15 12 4 12 4 14 28 14 28 12"/>
+  </g>
+ </g>
+</svg>

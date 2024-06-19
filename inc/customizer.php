@@ -5,6 +5,7 @@
  * @package bon
  */
 
+
 /**
  * Add postMessage support for site title and description for the Theme Customizer.
  *
@@ -13,60 +14,7 @@
 function bon_customize_register( $wp_customize ) {
 	$wp_customize->get_setting( 'blogname' )->transport         = 'postMessage';
 	$wp_customize->get_setting( 'blogdescription' )->transport  = 'postMessage';
-	$wp_customize->get_setting( 'header_textcolor' )->transport = 'postMessage';
-	
-	//menu layout
-	$wp_customize->add_setting( 'menu_layout' , array(
-		'type'		=> 'theme_mod',
-		'default'	=> 'menu-horizontal',
-		'transport'	=> 'refresh',
-	) );
-	$wp_customize->add_control( 'menu_layout', array(
-        'label'		=> __( 'Main Menu Position:', 'bon' ),
-		'description'	=> __( 'Defines where your main menu for the site will be displayed. ', 'bon' ),
-        'section'	=> 'sirta_theme',
-		'type'		=> 'radio',
-		'choices'	=> array('menu-horizontal' => __('Horizontal - on bottom of header', 'bon'), 'menu-vertical' => __('Vertical - on the left sidebar', 'bon')),
-    ) );
-	$wp_customize->add_section( 'sirta_theme' , array(
-		'title'			=> __( 'Sirta Clean theme settings', 'bon' ),
-		'description'	=> __( 'Additional visual customization for the theme. ', 'bon' ),
-		'priority'		=> 10,
-		'capability' => 'edit_theme_options',
-	) );
-	//end menu layout
-	//404 image
-	$wp_customize->add_setting( '404_image' , array(
-		'type'		=> 'theme_mod',
-		'default'	=> '',
-		'transport'	=> 'refresh',
-	) );
 
-	$wp_customize->add_control(new WP_Customize_Media_Control(
-	$wp_customize,
-	'404_image',
-	array(
-        'label'		=> __( 'Image for 404 error page:', 'bon' ),
-		'description'	=> __( 'Adds custom image to 404 page content header. ', 'bon' ),
-        'section'	=> 'sirta_theme',
-		'mime_type' => 'image',
-    ) ) );
-	//end 404 image
-	//archive view
-	$wp_customize->add_setting( 'archive_view' , array(
-		'type'		=> 'theme_mod',
-		'default'	=> 'list-view',
-		'transport'	=> 'refresh',
-	) );
-	$wp_customize->add_control( 'archive_view', array(
-        'label'		=> __( 'Default Archives display mode:', 'bon' ),
-		'description'	=> __( 'Defines how to display archives to new users. ', 'bon' ),
-        'section'	=> 'sirta_theme',
-		'type'		=> 'radio',
-		'choices'	=> array('list-view' => __('List of posts', 'bon'), 'grid-view' => __('Grid of posts', 'bon')),
-    ) );
-
-	//end archive view
 	if ( isset( $wp_customize->selective_refresh ) ) {
 		$wp_customize->selective_refresh->add_partial(
 			'blogname',
@@ -82,10 +30,176 @@ function bon_customize_register( $wp_customize ) {
 				'render_callback' => 'bon_customize_partial_blogdescription',
 			)
 		);
-	}	
+	}
+	/**
+	 *  Custom customizer classes
+	 */
+
+	require_once get_template_directory() . '/inc/bon_customizer_controls.php';
+
+	/**
+	 *  Theme colors section
+	 */
+	require_once get_template_directory() . '/inc/bon_customizer_colors.php';
+
+	/**
+	 *  Theme custom settings section
+	 */
+    require_once get_template_directory() . '/inc/bon_customizer_theme_settings.php';
+
+	/**
+	 *  Theme components panel
+	 */
+    require_once get_template_directory() . '/inc/bon_customizer_theme_components.php';
+
+	/**
+	 *  Controls in Title/tagline section
+	 * ****************************************************************
+	 */
+	//custom logo image for dark color schemes
+	$wp_customize->add_setting( 'custom_logo_inv' , array(
+		'type'		=> 'theme_mod',
+		'default'	=> '',
+		'transport'	=> 'refresh',
+	) );
+
+	$wp_customize->add_control(new WP_Customize_Media_Control(
+		$wp_customize,
+		'custom_logo_inv_ext',
+		array(
+			'label'		=> __( 'Logo for dark color schemes:', 'bon' ),
+			'description'	=> __( 'Optional. Should be an image prepared for dark background.', 'bon' ),
+			'section'	=> 'title_tagline',
+			'settings'  => 'custom_logo_inv',
+			'mime_type' => 'image',
+			'priority'  => 9,
+		) ) );
+	//end additional logo image
+
+	// organization
+	$wp_customize->add_setting('schema_organization', array(
+		'type'       => 'theme_mod',
+		'default'    => '',
+		'transport' => 'refresh',
+		'sanitize_callback' => ''
+	));
+	$wp_customize->add_control(new WP_Customize_Control(
+		$wp_customize,
+		'schema_organization',
+		array(
+			'label'      => __('Organization Name', 'bon'),
+			'description'	=> __( 'Used for schema markup. ', 'bon' ),
+			'section'    => 'title_tagline',
+			'settings'   => 'schema_organization',
+			'type'       => 'text',
+			'priority'   => 11,
+		)
+	));
+	// end organization
+
+	//additional logo image
+	$wp_customize->add_setting( 'custom_logo_additional' , array(
+		'type'		=> 'theme_mod',
+		'default'	=> '',
+		'transport'	=> 'refresh',
+	) );
+
+	$wp_customize->add_control(new WP_Customize_Media_Control(
+		$wp_customize,
+		'custom_logo_additional_ext',
+		array(
+			'label'		=> __( 'Additional header logo:', 'bon' ),
+			'description'	=> __( 'Adds custom image near main logo in the header. ', 'bon' ),
+			'section'	=> 'title_tagline',
+			'settings'  => 'custom_logo_additional',
+			'mime_type' => 'image',
+		) ) );
+	//end additional logo image
+//custom logo image for dark color schemes
+	$wp_customize->add_setting( 'custom_logo_additional_inv' , array(
+		'type'		=> 'theme_mod',
+		'default'	=> '',
+		'transport'	=> 'refresh',
+	) );
+
+	$wp_customize->add_control(new WP_Customize_Media_Control(
+		$wp_customize,
+		'custom_logo_additional_inv_ext',
+		array(
+			'label'		=> __( 'Additional logo for dark color schemes:', 'bon' ),
+			'description'	=> __( 'Optional. Should be an image prepared for dark background.', 'bon' ),
+			'section'	=> 'title_tagline',
+			'settings'  => 'custom_logo_additional_inv',
+			'mime_type' => 'image',
+		) ) );
+	//end additional logo image
+	// additional image link
+	$wp_customize->add_setting('custom_logo_additional_link', array(
+		'type'       => 'theme_mod',
+		'default'    => '',
+		'transport' => 'refresh',
+		'sanitize_callback' => ''
+	));
+	$wp_customize->add_control(new WP_Customize_Control(
+		$wp_customize,
+		'custom_logo_additional_link',
+		array(
+			'label'      => __('Additional logo link:', 'bon'),
+			'description'	=> __( 'You can leave this empty. Requires logo to be didplayed ', 'bon' ),
+			'section'    => 'title_tagline',
+			'settings'   => 'custom_logo_additional_link',
+			'type'       => 'url',
+		)
+	));
+	// end additional image link
+
+	/**
+	 *  GOOGLE tags section
+	 * ******************************************************
+	 */
+	// Google Tags in HEAD
+	$wp_customize->add_section( 'gtag_inserter' , array(
+		'title'    => __('Code to be inserted in head/body','bon'),
+		'capability' => 'edit_theme_options',
+		'priority' => 40
+	) );
+	$wp_customize->add_setting( 'gtag_block', array(
+		'default'           => '',
+		'sanitize_callback' => 'clean_sanitize_code'
+	) );
+	$wp_customize->add_control( new WP_Customize_Control(
+			$wp_customize,
+			'gtag_text',
+			array(
+				'label'    => __( 'Custom Google code in HEAD', 'bon' ),
+				'section'  => 'gtag_inserter',
+				'settings' => 'gtag_block',
+				'type'     => 'textarea'
+			)
+		)
+	);
+	// Google Tags in BODY
+	$wp_customize->add_setting( 'gtag_body_block', array(
+		'default'           => '',
+		'sanitize_callback' => 'clean_sanitize_code'
+	) );
+	$wp_customize->add_control( new WP_Customize_Control(
+			$wp_customize,
+			'gtag_body_text',
+			array(
+				'label'    => __( 'Custom Google code in BODY', 'bon' ),
+				'section'  => 'gtag_inserter',
+				'settings' => 'gtag_body_block',
+				'type'     => 'textarea'
+			)
+		)
+	);
 }
 add_action( 'customize_register', 'bon_customize_register' );
-
+// Sanitize text
+function clean_sanitize_code( $text ) {
+	return $text;
+}
 /**
  * Render the site title for the selective refresh partial.
  *
@@ -111,3 +225,4 @@ function bon_customize_preview_js() {
 	wp_enqueue_script( 'bon-customizer', get_template_directory_uri() . '/js/customizer.js', array( 'customize-preview' ), _S_VERSION, true );
 }
 add_action( 'customize_preview_init', 'bon_customize_preview_js' );
+

@@ -11,15 +11,19 @@
 
 <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
 	<?php if (!is_front_page()) : ?>
-	<header class="page-header">
-		<?php  
-		bon_post_thumbnail();
-		the_title( '<h1 class="entry-title">', '</h1>' );
+	<header class="page-header <?php if (!has_post_thumbnail()) echo 'no-thumbnail'; ?>">
+        <div class="post-thumbnail">
+			<?php the_post_thumbnail(); ?>
+        </div><!-- .post-thumbnail -->
+        <?php
+		the_title( '<div class="page-title  accent"><h1>', '</h1></div>' );
 		?>
 	</header><!-- .entry-header -->
 	<?php 
 	 
-	endif; ?>
+	endif;
+	page_children_list();
+    ?>
 
 	<div class="entry-content">
 		<?php

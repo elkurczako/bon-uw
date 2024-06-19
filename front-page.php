@@ -1,30 +1,31 @@
 <?php
 /**
- * The template for displaying all pages
- *
- * This is the template that displays all pages by default.
- * Please note that this is the WordPress construct of pages
- * and that other 'pages' on your WordPress site may use a
- * different template.
+ * The template for displaying front page
  *
  * @link https://developer.wordpress.org/themes/basics/template-hierarchy/
  *
  * @package bon
  */
 
-$menupos = get_theme_mod('menu_layout', 'menu-horizontal');
+$current_layout = get_theme_mod('home_layout', '["content","smart-boxes","promo","latest","smart-panel"]');
+$layout = json_decode($current_layout);
+
 get_header();
-the_breadcrumb(); 
-	if ($menupos === 'menu-vertical') get_sidebar('menu');
+the_breadcrumb();
 	 ?>
-	<main id="primary" class="site-main <?php if ($menupos === 'menu-vertical') echo 'has-sidebar-menu';?>" tabindex="-1">
+	<main id="content" class="site-main frontpage-content" tabindex="-1">
 	<?php
-		while ( have_posts() ) :
-			the_post();
+	foreach ($layout as $section) {
 
-			get_template_part( 'template-parts/content', 'front' );
-
-		endwhile; // End of the loop.
+		if ('content' === $section) {
+			while ( have_posts() ) :
+				the_post();
+				get_template_part( 'template-parts/content', 'front' );
+			endwhile; // End of the loop.
+		} else {
+            get_template_part('template-parts/section', $section);
+        }
+	}
 		?>
 	</main><!-- #main -->
 <?php

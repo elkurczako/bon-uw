@@ -7,12 +7,12 @@
  * @package bon
  */
 
-$menupos = get_theme_mod('menu_layout', 'menu-horizontal');
 get_header();
-the_breadcrumb(); 
-	if ($menupos === 'menu-vertical') get_sidebar('menu');
-	 ?>
-	<main id="primary" class="site-main <?php if ($menupos === 'menu-vertical') echo 'has-sidebar-menu';?>" >
+the_breadcrumb();
+$content_width = (! is_active_sidebar('sidebar-1')) ? 'full-width' : '';
+echo '<div id="primary" class="container site-main ">';
+?>
+    <main id="content" tabindex="-1" class="<?php echo $content_width; ?>">
 	<?php
 		while ( have_posts() ) :
 			the_post();
@@ -23,18 +23,15 @@ the_breadcrumb();
 				array(
 					'prev_text' => '<span class="nav-subtitle">' . esc_html__( 'Previous:', 'bon' ) . '</span> <span class="nav-title">%title</span>',
 					'next_text' => '<span class="nav-subtitle">' . esc_html__( 'Next:', 'bon' ) . '</span> <span class="nav-title">%title</span>',
+                    'in_same_term' => true,
 				)
 			);
-
-			// If comments are open or we have at least one comment, load up the comment template.
-			if ( comments_open() || get_comments_number() ) :
-				comments_template();
-			endif;
 
 		endwhile; // End of the loop.
 		?>
 
 	</main><!-- #main -->
-
 <?php
+get_sidebar();
+echo '</div>';
 get_footer();

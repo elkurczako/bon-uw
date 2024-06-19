@@ -1,13 +1,9 @@
 <?php
 /**
  * Sample implementation of the Custom Header feature
- *
  * You can add an optional custom header image to header.php like so ...
- *
 	<?php the_header_image_tag(); ?>
- *
  * @link https://developer.wordpress.org/themes/functionality/custom-headers/
- *
  * @package bon
  */
 
@@ -53,7 +49,7 @@ if ( ! function_exists( 'bon_header_style' ) ) :
 
 		// If we get this far, we have custom styles. Let's do this.
 		?>
-		<style type="text/css">
+		<style>
 		<?php
 		// Has the text been hidden?
 		if ( ! display_header_text() ) :
@@ -76,3 +72,22 @@ if ( ! function_exists( 'bon_header_style' ) ) :
 		<?php
 	}
 endif;
+
+function bon_render_language_switcher() {
+
+    if (function_exists('pll_the_languages')) {
+        $langs = pll_the_languages(  array( 'raw' => 1 ) );
+        $switcher_html = '';
+        foreach ($langs as $lang) {
+            if (!$lang['current_lang'] && !$lang['no_translation'] ) {
+                $url = $lang['url'];
+                $slug = $lang['slug'];
+                $name = sprintf( esc_html__('%s language', 'bon'), $lang['name'] );
+                $switcher_html .= '<a href="' . $url . '" class="button lang-item" target="_self">' . $slug . '<span class="sr-only">' . $name . '</span>' . '</a>';
+            }
+        }
+        echo '<div class="lang-top">';
+        echo $switcher_html;
+        echo '</div>';
+    }
+}

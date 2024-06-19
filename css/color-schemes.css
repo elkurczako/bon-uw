@@ -1,0 +1,130 @@
+/* COLOR SCHEME MODES
+ */
+
+/* AUTO - switches automatically according to system color preference */
+@media (prefers-color-scheme: dark) {
+    body.nd-auto {
+        --accent: #42698c;
+        --text: #eee;
+        --light: #1b2028;
+        --bgr: #0d121a;
+        --gray: #a4cce8;
+        --white: #000;
+    }
+}
+
+/* DARK - just like system dark mode, color contrast softer. Easy for eyes. */
+body.nd-dark {
+    --accent: #42698c;
+    --text: #eee;
+    --light: #1b2028;
+    --bgr: #0d121a;
+    --gray: #a4cce8;
+    --white: #000;
+}
+
+/* HIGH CONTRAST - For people with specific impairments. Not recommended for normal use. */
+body.nd-contrast {
+    --main: #031635;
+    --accent: #b50000;
+    --text: #FFEF00;
+    --light: #012949;
+    --bgr: #001a2f;
+    --gray: #fff;
+    --white: #00111f;
+}
+
+/* Changing Styles that won't look well when colors inverted
+_________________________________________________________________ */
+.nd-contrast, .nd-dark {
+    /* text colors __________________*/
+    a,
+    .tab,
+    a.lang-item {
+        color: var(--gray);
+    }
+
+    .main-navigation a,
+    #footer-bottom a,
+    .button.button-primary,
+    .button.button-secondary,
+    .comment-navigation .nav-links a,
+    .posts-navigation .nav-links a,
+    .post-navigation .nav-links a,
+    .bon-widget-list a,
+    .wp-block-categories-list a,
+    button.wcag-btn,
+    .entry-content a:hover,
+    .entry-content a:focus-visible,
+    .entry-content a:active,
+    footer a:hover,
+    footer a:focus-visible,
+    footer a:active {
+        color: var(--text);
+    }
+
+    .bon-widget-list ul a:hover,
+    .bon-widget-list ul a:focus-visible {
+        color: var(--main);
+    }
+
+    /* borders, outlines __________________*/
+    .button.lang-item, button.wcag-btn, button.search-submit {
+        border-color: var(--text);
+    }
+    .search-field {
+        outline: 2px solid var(--text);
+        outline-offset: -3px;
+    }
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+        outline-color: var(--gray);
+    }
+
+
+    /* backgrounds __________________*/
+    .main-navigation svg path,
+    .breadcrumb a svg path,
+    #top-tools button:not([aria-pressed="true"]) svg path,
+    #top-tools .button svg path,
+    .search-form svg path {
+        fill: var(--gray) !important;
+    }
+    #niewi-accessibility .wcag-btn[aria-pressed="true"] svg path {
+        fill: var(--text);
+    }
+
+    .smart-box-image {
+        background: var(--gray);
+    }
+
+    #footer-top {
+        background-image: linear-gradient(to top ,
+        var(--bgr),var(--bgr));
+    }
+    .site-footer {
+        background-color: var(--bgr);
+    }
+
+
+    /* other __________________*/
+    .footer-menu-wrap, #primary {
+        box-shadow: 0 1em 0.8em -0.5em var(--white);
+    }
+    .tab {
+        border: 1px solid var(--light);
+        border-bottom-color: var(--white);
+        background-image: linear-gradient(90deg, var(--main), var(--main));
+    }
+    .tab[aria-selected="true"] {
+        background-color: var(--bgr);
+        border-color: var(--gray);
+        border-bottom-color: var(--white);
+        box-shadow: 2px -2px 2px 0px var(--accent);
+        background-image: linear-gradient(90deg, var(--gray), var(--gray));
+    }
+}
+
+
+/* END COLOR SCHEMES */
