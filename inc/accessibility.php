@@ -65,7 +65,7 @@ if (!function_exists( 'render_accessibility_panel')) {
 		<?php
 	}
 }
-function niewi_get_color_scheme() {
+function bon_get_color_scheme() {
 	$scheme_data = new stdClass();
 
 	$scheme_data->iconfill = '--var(accent)';

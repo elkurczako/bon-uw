@@ -1,46 +1,37 @@
 <?php
 /**
- * Template part for displaying page content in page.php
+ * Template part for displaying page content in home page
  *
  * @link https://developer.wordpress.org/themes/basics/template-hierarchy/
  *
  * @package bon
  */
 
-?>
 
-<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
-	<?php if (!is_front_page()) : ?>
-	<header class="page-header <?php if (!has_post_thumbnail()) echo 'no-thumbnail'; ?>">
-        <div class="post-thumbnail">
-			<?php the_post_thumbnail(); ?>
-        </div><!-- .post-thumbnail -->
-        <?php
+echo '<article id="post-' . get_the_ID() . '" class="';
+post_class();
+echo '">';
+	if (!is_front_page()) :
+		$thumb = (!has_post_thumbnail()) ? 'no-thumbnail' : '';
+	echo '<header class="page-header ' . $thumb . '">';
+        echo '<div class="post-thumbnail">';
+			the_post_thumbnail();
+        echo '</div><!-- .post-thumbnail -->';
 		the_title( '<div class="page-title  accent"><h1>', '</h1></div>' );
-		?>
-	</header><!-- .entry-header -->
-	<?php 
-	 
+	echo '</header><!-- .entry-header -->';
 	endif;
 	page_children_list();
-    ?>
-
-	<div class="entry-content">
-		<?php
+	echo '<div class="entry-content">';
 		the_content();
-
 		wp_link_pages(
 			array(
 				'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'bon' ),
 				'after'  => '</div>',
 			)
 		);
-		?>
-	</div><!-- .entry-content -->
-
-	<?php if ( get_edit_post_link() ) : ?>
-		<footer class="entry-footer">
-			<?php
+	echo '</div><!-- .entry-content -->';
+	if ( get_edit_post_link() ) :
+		echo '<footer class="entry-footer">';
 			edit_post_link(
 				sprintf(
 					wp_kses(
@@ -57,7 +48,6 @@
 				'<span class="edit-link">',
 				'</span>'
 			);
-			?>
-		</footer><!-- .entry-footer -->
-	<?php endif; ?>
-</article><!-- #post-<?php the_ID(); ?> -->
+		echo '</footer><!-- .entry-footer -->';
+	endif;
+echo '</article><!-- #post-' . get_the_ID() . '-->';

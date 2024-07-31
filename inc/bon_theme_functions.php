@@ -42,6 +42,17 @@ function bon_add_meta_boxes() {
 			'high'
 		);
 	}
+    /* Posts as Events functionality
+     *
+     */
+	add_meta_box(
+		'event_post',
+		'<span></span><span style="font-size:1.5em; font-weight: 700;"><span style="color:darkred;">&#128970;&#128970;&#128970; </span>' .esc_html__( 'Event - schedule displaying', 'bon'). '<span style="color:darkred;"> &#128970;&#128970;&#128970; </span></span><span></span>',
+		'bon_post_event_metabox_html',
+		'post',
+		'advanced', // change to something other then normal, advanced or side
+		'high'
+	);
 }
 
 /**
@@ -52,7 +63,7 @@ function child_pages_html( $post ) {
 	$show = get_post_meta($post->ID, 'display_children', true);
 	$checked = ($show === '1') ? ' checked' : '';
 	?>
-	<label for="display_children"><?php _e('Display the list of child pages under the page header?','bon'); ?></label>
+	<label for="display_children"><?php _e('Display the list of child pages under the page header?','bon'); ?>
 	<input type="checkbox" name="display_children" id="display_children" value="1" <?php echo $checked;?> >
 	</label>
 	<?php
@@ -72,11 +83,65 @@ function nocache_box_html($post) {
 	echo '<p id="bon_no_cache_help">'.esc_html__('Adds no cache headers for this post', 'bon').'</p>';
 }
 
+/** Renders metabox for posts Event functionality
+ * @param $post
+ *
+ * @return void
+ */
+function bon_post_event_metabox_html($post) {
+    $is_event = get_post_meta($post->ID, 'event_post', true);
+	$e_days = '<strong>' . get_option('event_days', 14) . '</strong>';
+	$draft_expired = ( get_option( 'event_expiring', '0' ) === '1' );   
+    $trash_expired = get_post_meta($post->ID, 'trash_expired_event', true);
+    $expire_checked = ( (!$draft_expired && $trash_expired  === '') || $trash_expired === '1') ? 'checked' : '';
+    $option_link = '<a href="' . admin_url('/options-writing.php') . '"><strong>' . esc_html__( 'global option "Days to display Event..."', 'bon' ) . '</strong></a>';
+    $checked =  '';
+    $open = '';
+    $required = '';
+    $e_date = '';
+    $e_start = '';
+    if ( $is_event === '1' ) {
+        $checked = 'checked';
+        $open = 'open';
+        $required = 'required';
+        $e_date = get_post_meta($post->ID, 'e_date', true);
+        if ( '' === $e_date ) {
+            $checked = '';
+        }
+        $e_start = get_post_meta($post->ID, 'e_start', true);
+    }
+    echo '<details><summary style="font-size: 1.2em;"><strong>' . esc_html__( 'Information about Events functionality', 'bon') . '</strong> – ' . esc_html__( 'Click to learn more', 'bon') . '</summary>';
+	echo '<p>' . esc_html__( 'Events are just normal WordPress posts, but their behavior differs from other posts. They are displayed for a chosen number of days and then automatically trashed at the end of the day set as the "Event Date".', 'bon');
+    echo '<p>' . sprintf(esc_html__( 'To set up an Event properly, one must set the "Event\' Date". It has to be today, or in the future. The post will be displayed like other "normal" posts until that date. If the "Event\' Date" is set further from now than the number of displaying days (which is now %s) the post will be scheduled and published on the calculated date, so it will be visible in your site only for chosen number of days. You can change %s, or you can set the start date for selected post. Just remember, that changing global setting doesn\'t affect already saved posts. To change their display dates, you have to edit and save them again (even without changing anything).' , 'bon') ,  $e_days , $option_link);
+    echo '</details>';
+	echo '<p><input type="checkbox" name="bon_event_enabled" id="bon_event_enabled" value="1" ' . $checked . '><label for="bon_event_enabled" class="components-checkbox-control__label"><strong>'.esc_html__( 'Make this post an Event', 'bon').'</strong></label></p>';
+	echo '<details id="bon-sub-options" ' . $open . '><summary>' . esc_html__( 'Event Dates', 'bon' ) . '</summary>';
+    echo '<table style="text-align: left;"><tbody>';
+	echo '<tr><th scope="row"><label for="bon_event_end" class="bon-opt-label">'.esc_html__( 'Event\'s Date (end date): ', 'bon').'<span style="color:darkred;">* ' . esc_html__( 'Required', 'bon' ) . '</span></label>';
+    echo '<br><i style="font-weight: 400;">' . esc_html__( 'Date earlier than now will be saved as today.', 'bon' ) . '</i></th>';
+    echo '<td><input type="date" name="bon_event_end" id="bon_event_end" value="' . $e_date . '" ' . $required . '></td></tr>';
+	echo '<tr><th scope="row"><label for="bon_event_start" class="bon-opt-label">'.esc_html__( 'Start displaying on: ', 'bon').'</label></th>';
+    echo '<td><input type="date" name="bon_event_start" id="bon_event_start" value="' . $e_start .'"></td></tr>';
+    echo '<tr><th scope="row"><label for="bon_event_expire_action" class="bon-opt-label">'.esc_html__( 'Move to trash when expires', 'bon').'</label></th>';
+    echo '<td><input type="checkbox" name="bon_event_expire_action" id="bon_event_expire_action" value="1" '.$expire_checked.'></td></tr>';
+	echo '</tbody></table></details>';
+    echo "<script>document.getElementById('bon_event_enabled').addEventListener('click', (e)=>{const sub = document.getElementById('bon-sub-options'); const eDate= document.getElementById('bon_event_end'); sub.open = (e.target.checked); eDate.required = (e.target.checked); if ('' === eDate.value) eDate.valueAsDate = new Date();})</script>";
+}
 
 
 add_action( 'save_post', 'bon_save_post', 10, 2 );
-function bon_save_post( $post_id , $post ) {
 
+/** Saving custom post metadata
+ * @param $post_id
+ * @param $post
+ *
+ * @return void
+ * @throws Exception
+ */
+function bon_save_post( $post_id , $post ) {
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+		return;
+	}
 	if ('page' === $post->post_type) {
         if (isset( $_POST['display_children'])) {
             update_post_meta( $post_id, 'display_children', sanitize_text_field( $_POST['display_children'] ));
@@ -95,4 +160,123 @@ function bon_save_post( $post_id , $post ) {
 	} else {
 		update_post_meta( $post_id, 'bon_no_cache', '' );
 	}
+
+    if ( 'post' === $post->post_type ) {
+        if ( isset( $_POST['bon_event_enabled'] ) ) {
+	        $global_start_time = true;
+            update_post_meta( $post_id, 'event_post', sanitize_text_field( $_POST['bon_event_enabled'] ) ) ;
+            if ( isset( $_POST['bon_event_end'] ) &&  $_POST['bon_event_end'] !== '' ) {
+                $today = time();
+                $e_date = sanitize_text_field( $_POST['bon_event_end'] );
+                $e_date_ob = strtotime($e_date);
+                if ( $e_date_ob < $today ) $e_date = date('Y-m-d');
+	            update_post_meta( $post_id, 'e_date', $e_date ) ;
+            } else {
+	            $date = new DateTimeImmutable($post->post_date);
+	            $val = $date->format('Y-m-d');
+	            update_post_meta( $post_id, 'e_date', $val );
+            }
+            if ( isset( $_POST['bon_event_start'] ) &&  $_POST['bon_event_start'] !== '' ) {
+                $end = get_post_meta( $post_id, 'e_date', true );
+                $end = new DateTimeImmutable($end);
+                $start = sanitize_text_field( $_POST['bon_event_start'] );
+                $start_date = new DateTimeImmutable($start);
+                if ($start_date > $end ) $start = $end->format('Y-m-d');
+	            update_post_meta( $post_id, 'e_start', $start ) ;
+                $global_start_time = false;
+            } else {
+	            update_post_meta( $post_id, 'e_start', '' );
+            }
+
+            bon_set_event_start( $post, $global_start_time);
+
+        } else {
+	        update_post_meta( $post_id, 'event_post', '' );
+	        update_post_meta( $post_id, 'e_date', '' );
+	        update_post_meta( $post_id, 'e_start', '' );
+        }
+        if (isset($_POST['bon_event_expire_action'])) {
+            update_post_meta($post_id, 'trash_expired_event', sanitize_text_field($_POST['bon_event_expire_action']));
+        } else {
+	        update_post_meta($post_id, 'trash_expired_event', '0');
+        }
+    }
+}
+
+/** Setting Event publish date
+ * @param $post
+ * @param $global_setting
+ *
+ * @return void
+ */
+function bon_set_event_start( $post, $global_setting = true ) {
+	/* unhooking action temporary to avoid infinite loop */
+	remove_action('save_post', 'bon_save_post');
+    $stop = strtotime( get_post_meta( $post->ID, 'e_date', true ) );
+    if ( $global_setting ) {
+	    $e_days = get_option( 'event_days', 14 ) * 24 * 60 * 60;
+        $start = date('Y-m-d', $stop - $e_days );
+    } else {
+        $start = get_post_meta( $post->ID, 'e_start', true );
+    }
+    $status = ( $start > time() ) ? 'future' : 'publish';
+	wp_update_post( array( 'ID' => $post->ID, 'post_status' => $status, 'post_date' => $start, 'post_date_gmt' => $start ) );
+	add_action( 'save_post', 'bon_save_post', 10, 2 );
+}
+
+
+
+/** Theme settings
+ *
+ */
+add_action( 'admin_init', 'bon_writing_setting');
+function bon_writing_setting() {
+	register_setting(
+            'writing',
+            'event_days',
+            array(
+	            'type' => 'integer',
+                'show_in_rest' => true,
+	            'sanitize_callback' => 'sanitize_text_field',
+	            'default' => 14,
+            )
+    );
+    add_settings_field(
+            'bon_event_display_start',
+        esc_html__( 'Days to display Event posts before event\'s end date', 'bon'),
+        'event_display_start_html',
+        'writing',
+    );
+	register_setting(
+		'writing',
+		'event_expiring',
+		array(
+			'type' => 'text',
+			'show_in_rest' => true,
+			'sanitize_callback' => 'sanitize_text_field',
+			'default' => 0,
+		)
+	);
+    add_settings_field(
+            'bon_event_expire_type',
+        esc_html__( 'Set expired Events as Drafts.', 'bon'),
+        'bon_event_expire_type_html',
+        'writing',
+    );
+}
+
+/*  Rendering theme option fields
+ */
+function event_display_start_html() {
+    $e_days = get_option( 'event_days', 14 );
+	echo '<input type="number" name="event_days" id="event_days" size="4" min="1" max="365" step="1" value="' . $e_days . '">';
+    echo  '<br>'.esc_html__( 'This setting is added by the BON-UW Theme. Sets standard number of days to display posts with Event functionality. You can override this for individual posts on post edit screen.', 'bon' );
+
+}
+
+function bon_event_expire_type_html() {
+    $draft_expired = get_option( 'event_expiring', '0' );
+    $checked = ( isset( $draft_expired ) && $draft_expired === '1' ) ? 'checked' : '';
+    echo '<input type="checkbox" name="event_expiring" id="event_expiring" value="1" ' . $checked . '>';
+	echo  '<br>'.esc_html__( 'You can change default Event expiring action. Instead moving to Trash, expired Events will be saved as drafts. That way they can be reusable.', 'bon' );
 }

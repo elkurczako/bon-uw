@@ -5,9 +5,10 @@
  */
 
 $enabled = get_theme_mod('enable_home_promo', '1');
+$narrow = get_theme_mod('home_promo_layout') ? 'narrow-section' : '';
 if (is_front_page() && !$enabled ) return;
 ?>
-<div class="promo container">
+<section class="promo container <?php echo $narrow; ?>">
     <?php
     $promo = get_theme_mod('home_promo', '');
     if ($promo) {
@@ -24,4 +25,4 @@ if (is_front_page() && !$enabled ) return;
         echo '<p>' . esc_html__('Create at least one promotional section in WordPress Admin, Choose which one to display here in Customize menu. ', 'bon') . '</p>';
     }
     ?>
-</div>
+</section>

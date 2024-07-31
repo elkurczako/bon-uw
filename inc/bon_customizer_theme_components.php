@@ -11,6 +11,35 @@ $wp_customize->add_panel('bon_components_panel', array(
 ) );
 
 /*
+ * Homepage content
+ _____________________________________________________________*/
+$wp_customize->add_section( 'home_section', array(
+	'title'         => esc_html__( 'Homepage Content', 'bon' ),
+	'description'   => '<p>'. esc_html__( 'Controls how content of the page set as homepage is displayed.', 'bon' ) . '</p>',
+	'priority'      => 10,
+	'panel'         => 'bon_components_panel',
+));
+
+
+$wp_customize->add_setting( 'home_content_layout', array(
+	'type'      => 'theme_mod',
+	'default'   => false,
+	'transport' => 'refresh',
+));
+
+$wp_customize->add_control( new WP_Customize_Control(
+	$wp_customize,
+	'home_content_layout_ext',
+	array(
+		'label'     => esc_html__( 'Narrow Layout', 'bon' ),
+		'description' => esc_html__( 'Half width on wider screens.', 'bon' ),
+		'section'   => 'home_section',
+		'type'      => 'checkbox',
+		'settings'  => 'home_content_layout',
+	)
+));
+
+/*
  * Promo component
  _____________________________________________________________*/
 $wp_customize->add_section( 'promo_section', array(
@@ -63,6 +92,24 @@ $wp_customize->add_control( new WP_Customize_Control(
 		'settings' => 'home_promo'
 	)
 ));
+$wp_customize->add_setting( 'home_promo_layout', array(
+		'type'      => 'theme_mod',
+		'default'   => false,
+		'transport' => 'refresh',
+	));
+
+$wp_customize->add_control( new WP_Customize_Control(
+	$wp_customize,
+	'home_promo_layout_ext',
+	array(
+		'label'     => esc_html__( 'Narrow Layout', 'bon' ),
+		'description' => esc_html__( 'Half width on wider screens.', 'bon' ),
+		'section'   => 'promo_section',
+		'type'      => 'checkbox',
+		'settings'  => 'home_promo_layout',
+	)
+));
+
 /* end home promo */
 /* End Promo component */
 
@@ -118,6 +165,24 @@ $wp_customize->add_control( new WP_Customize_Control(
 		'settings' => 'home_smart_box'
 	)
 ));
+
+$wp_customize->add_setting( 'home_smart_box_layout', array(
+	'type'      => 'theme_mod',
+	'default'   => false,
+	'transport' => 'refresh',
+));
+
+$wp_customize->add_control( new WP_Customize_Control(
+	$wp_customize,
+	'home_smart_box_layout_ext',
+	array(
+		'label'     => esc_html__( 'Narrow Layout', 'bon' ),
+		'description' => esc_html__( 'Half width on wider screens.', 'bon' ),
+		'section'   => 'smart_box_section',
+		'type'      => 'checkbox',
+		'settings'  => 'home_smart_box_layout',
+	)
+));
 /* end home smart box section */
 /* End smart box section component */
 
@@ -171,6 +236,24 @@ $wp_customize->add_control( new WP_Customize_Control(
 		'type'		=> 'select',
 		'choices'	=> $smartpanels,
 		'settings' => 'home_smart_panel'
+	)
+));
+
+$wp_customize->add_setting( 'home_smart_panel_layout', array(
+	'type'      => 'theme_mod',
+	'default'   => false,
+	'transport' => 'refresh',
+));
+
+$wp_customize->add_control( new WP_Customize_Control(
+	$wp_customize,
+	'home_smart_panel_layout_ext',
+	array(
+		'label'     => esc_html__( 'Narrow Layout', 'bon' ),
+		'description' => esc_html__( 'Half width on wider screens.', 'bon' ),
+		'section'   => 'smart_panel_section',
+		'type'      => 'checkbox',
+		'settings'  => 'home_smart_panel_layout',
 	)
 ));
 /* end home smart panels section */
@@ -259,7 +342,23 @@ $wp_customize->add_control( new WP_Customize_Control(
 		'settings' => 'home_news_columns'
 	)
 ));
+$wp_customize->add_setting( 'home_news_layout', array(
+	'type'      => 'theme_mod',
+	'default'   => false,
+	'transport' => 'refresh',
+));
 
+$wp_customize->add_control( new WP_Customize_Control(
+	$wp_customize,
+	'home_news_layout_ext',
+	array(
+		'label'     => esc_html__( 'Narrow Layout', 'bon' ),
+		'description' => esc_html__( 'Half width on wider screens.', 'bon' ),
+		'section'   => 'news_section',
+		'type'      => 'checkbox',
+		'settings'  => 'home_news_layout',
+	)
+));
 
 /* end home News section */
 /* End News section component */

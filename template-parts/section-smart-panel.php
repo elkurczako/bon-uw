@@ -5,9 +5,10 @@
  */
 
 $enabled = get_theme_mod('enable_home_smart_panel', '1');
+$narrow = get_theme_mod('home_smart_panel_layout') ? 'narrow-section' : '';
 if (is_front_page() && !$enabled ) return;
 ?>
-<div class="smart-panel-section container">
+<section class="smart-panel-section container <?php echo $narrow; ?>">
 	<?php
 	$smart_panel = get_theme_mod('home_smart_panel', '');
 	if ($smart_panel) {
@@ -20,8 +21,8 @@ if (is_front_page() && !$enabled ) return;
 		$tab_count = 1;
 	}
 
-    echo '<div id="tablist-'.$smart_panel.'" role="tablist" class="smart-panel" aria-label="' . get_the_title($smart_panel) . '" aria-orientation="horizontal">';
-		echo '<div id="tab-list-'.$smart_panel.'">';
+    echo '<div id="tablist-'.$smart_panel.'" class="smart-panel">';
+		echo '<div id="tab-list-'.$smart_panel.'" role="tablist" aria-label="' . get_the_title($smart_panel) . '" aria-orientation="horizontal">';
 		$tab_no = 1;
 		while ($tab_no <= $tab_count) {
 			foreach ( $configuration as $tab => $tabpanel ) {
@@ -45,4 +46,4 @@ if (is_front_page() && !$enabled ) return;
 		echo '<p>' . esc_html__('Create at least one Smart Panel section in WordPress Admin, Choose which one to display here in Customize menu. ', 'bon') . '</p>';
 	}
 	?>
-</div>
+</section>

@@ -16,7 +16,7 @@ if ($head_img !== '') {
 }
 get_header();
 	 ?>
-	<main id="content" class="container site-main " >
+	<main id="content" class="container site-main" tabindex="-1">
 	<?php
 ?>
 		<section class="error-404 not-found">
@@ -30,7 +30,6 @@ get_header();
                     <?php esc_html_e( 'It looks like nothing was found at this location. Maybe try one of the links below or a search?', 'bon' ); ?>
                 </p>
 				<?php
-				get_search_form();
 				get_template_part('template-parts/section', 'smart-boxes');
 				?>
 

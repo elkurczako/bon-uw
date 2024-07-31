@@ -16,16 +16,14 @@ get_header();
 the_breadcrumb();
 $content_width = (! is_active_sidebar('sidebar-1')) ? 'full-width' : '';
 echo '<div id="primary" class="container site-main ">';
-	 ?>
-	<main id="content" tabindex="-1" class="<?php echo $content_width; ?>">
-	<?php
-		while ( have_posts() ) :
+	echo '<main id="content" tabindex="-1" class="' . $content_width . '">';
+
+        while ( have_posts() ) :
 			the_post();
 			get_template_part( 'template-parts/content', 'page' );
 		endwhile; // End of the loop.
-    ?>
-	</main><!-- #main -->
-<?php
+
+	echo '</main><!-- #main -->';
 get_sidebar();
 echo '</div>';
 get_footer();

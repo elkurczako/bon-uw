@@ -5,9 +5,10 @@
  */
 
 $enabled = get_theme_mod('enable_home_smart_box', '1');
+$narrow = get_theme_mod('home_smart_box_layout') ? 'narrow-section' : '';
 if (is_front_page() && !$enabled ) return;
 ?>
-<div class="smart-boxes">
+<section class="smart-boxes <?php echo $narrow; ?>">
 	<?php
 	$smart_box_section = get_theme_mod('home_smart_box', '');
 	if ($smart_box_section) {
@@ -19,7 +20,7 @@ if (is_front_page() && !$enabled ) return;
 			}
 		}
 		$section_config = get_post(intval($smart_box_section));
-        echo '<h3 class="section-title">' . $section_config->post_title . '</h3><div class="smart-box-section">';
+        echo '<h2 class="section-title">' . $section_config->post_title . '</h2><div class="smart-box-section">';
         $smart_box_array = json_decode($section_config->post_content);
         if ( 0 < count($smart_box_array)) {
             foreach ($smart_box_array as $box) {
@@ -36,4 +37,4 @@ if (is_front_page() && !$enabled ) return;
 	}
     echo '</div>';
 	?>
-</div>
+</section>

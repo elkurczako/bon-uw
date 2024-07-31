@@ -155,8 +155,8 @@ if ( ! function_exists('the_bon_custom_logo') ) {
 		    $logo_img = wp_get_attachment_image_url($logo_img_id, 'full');
 		    $logo_img_inv = wp_get_attachment_image_url($logo_img_id_inv, 'full');
             if ( $logo_img ) { // displaying only when logo image is set
-                echo '<div id="' . $theme_mod . '" class="custom-logo" aria-label="' . $image_alt . '">';
-                if ( "" !== $logo_link ) echo '<a class="custom-logo-link" href="' . $logo_link . '" aria-labelledby="' . $theme_mod . '">';
+                echo '<div id="' . $theme_mod . '" class="custom-logo" >';
+                if ( "" !== $logo_link ) echo '<a class="custom-logo-link" href="' . $logo_link . '" aria-label="' . $image_alt . '">';
                 if ( "" !== $logo_link ) echo '</a>';
                 echo '</div>';
                 echo '<style>';
@@ -176,18 +176,17 @@ if ( ! function_exists('archive_control')) {
 	    $archive_layout = get_archive_layout();
         $listView = ($archive_layout === 'list') ? 'true' : 'false';
         $gridView = ($archive_layout !== 'list') ? 'true' : 'false';
-        ?>
-        <div class="archive-control">
-            <span class="archive-control-label sr-only"><?php esc_html_e('Change view', 'bon');?></span>
-            <button type="button" class="control-btn button button-primary" id="list-view-btn" aria-pressed="<?php echo $listView; ?>"><img src="<?php echo get_template_directory_uri() . '/images/list-icon.svg'; ?>" alt="<?php esc_html_e('List view', 'bon'); ?>" ></button>
-            <button type="button" class="control-btn button button-primary" id="grid-view-btn" aria-pressed="<?php echo $gridView; ?>"><img src="<?php echo get_template_directory_uri() . '/images/grid-icon.svg'; ?>" alt="<?php esc_html_e('Grid view', 'bon'); ?>" ></button>
-	        <?php
-	        if ( $post_id ) {
-		        echo '<h2 class="page-children-title">' . esc_html__( 'In this topic:', 'bon' ) . '</h2>';
-	        }
-	        ?>
-        </div>
-    <?php
+
+        $control = '<div class="archive-control">';
+        $control .= '<span class="archive-control-label sr-only">' . esc_html__('Change view', 'bon').'</span>';
+        $control .= '<button type="button" class="control-btn button button-primary" id="list-view-btn" aria-pressed="' . $listView . '"><img src="' . get_template_directory_uri() . '/images/list-icon.svg' . '" alt="' . esc_html__('List view', 'bon') . '" ></button>';
+        $control .= '<button type="button" class="control-btn button button-primary" id="grid-view-btn" aria-pressed="' . $gridView . '"><img src="' . get_template_directory_uri() . '/images/grid-icon.svg' . '" alt="' . esc_html__('Grid view', 'bon') . '" ></button>';
+        if ( $post_id ) {
+            $control .= '<h2 class="page-children-title">' . esc_html__( 'In this topic:', 'bon' ) . '</h2>';
+        }
+	    $control .= '</div>';
+
+        return $control;
     }
 }
 
@@ -221,7 +220,7 @@ if ( ! function_exists( 'page_children_list')) {
 
 		        if ( $child_pages->have_posts() ) {
 			        $archive_layout = get_archive_layout();
-			        archive_control( $post_id );
+			        echo archive_control( $post_id );
 			        echo '<div id="post-list" class="' . esc_attr( $archive_layout ) . '">';
 			        while ( $child_pages->have_posts() ) {
 				        $child_pages->the_post();

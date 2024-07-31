@@ -253,6 +253,12 @@ require get_template_directory() . '/inc/bon_smart_panel_post_type.php'; //promo
 require get_template_directory() . '/inc/bon_smart_box_section_post_type.php'; //promo sections TODO:make dynamic section creation in customizer
 
 /**
+ *  Components sections shortcodes
+ */
+require get_template_directory() . '/inc/bon_latest_posts.php'; // latest post section shortcode
+
+
+/**
  * Admin theme functions
  */
 if ( is_admin() ) require get_template_directory() . '/inc/bon_theme_functions.php';
@@ -296,7 +302,7 @@ add_filter( 'excerpt_more', 'bon_excerpt_more' );
  * @return void
  */
 function the_breadcrumb() {
-	$homeIcon = '<svg width="520" height="520" version="1.1" viewBox="0 0 137.58 137.58" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-27.089 -42.23)"><path style="fill:var(--main);" d="m51.459 164.59c-1.455-0.32491-3.317-2.1073-3.7209-3.5618-0.18968-0.68313-0.28343-7.8242-0.28441-21.666l-1e-3 -20.647 24.062-19.834c13.234-10.909 24.195-19.834 24.357-19.834s11.122 8.9254 24.357 19.834l24.062 19.834-1e-3 20.647c-9.9e-4 13.842-0.0947 20.983-0.28442 21.666-0.43618 1.5709-2.2443 3.2212-3.9237 3.5814-0.92208 0.19775-6.6232 0.2944-17.367 0.2944h-15.995v-32.279h-21.696v32.279l-16.206-0.0283c-9.42-0.0165-16.688-0.1361-17.358-0.28571zm-16.519-44.32c-0.73685-0.19142-6.5072-7.2292-6.6846-8.1527-0.0841-0.43807-0.0328-1.1126 0.11415-1.499 0.34113-0.89725 60.849-51.378 62.81-52.402 2.5943-1.3541 6.3182-1.4424 9.0915-0.21564 0.60312 0.26679 5.9021 4.5023 11.776 9.4123l10.679 8.9272 0.0698-8.6495c0.0779-9.6518 0.0856-9.6942 1.8776-10.223 0.62707-0.18517 3.9375-0.25504 9.4902-0.20031l8.5272 0.08405 1.4665 1.467 0.0716 17.725 0.0716 17.725 9.4063 7.834c5.7534 4.7918 9.5085 8.1027 9.6694 8.5259 0.49665 1.3063 0.0356 2.1912-3.0792 5.9103-2.552 3.0471-3.181 3.6525-3.9427 3.7954-0.49845 0.0935-1.1574 0.0903-1.4642-7e-3 -0.30688-0.0974-13.675-11.122-29.707-24.499-16.032-13.377-29.223-24.322-29.312-24.322-0.0896 0-13.269 10.936-29.288 24.302-16.019 13.366-29.327 24.379-29.573 24.474-0.48721 0.18696-1.3213 0.18197-2.0694-0.0124z"/></g></svg>';
+	$homeIcon = '<svg width="520" height="520" role="presentation" viewBox="0 0 137.58 137.58" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-27.089 -42.23)"><path style="fill:var(--main);" d="m51.459 164.59c-1.455-0.32491-3.317-2.1073-3.7209-3.5618-0.18968-0.68313-0.28343-7.8242-0.28441-21.666l-1e-3 -20.647 24.062-19.834c13.234-10.909 24.195-19.834 24.357-19.834s11.122 8.9254 24.357 19.834l24.062 19.834-1e-3 20.647c-9.9e-4 13.842-0.0947 20.983-0.28442 21.666-0.43618 1.5709-2.2443 3.2212-3.9237 3.5814-0.92208 0.19775-6.6232 0.2944-17.367 0.2944h-15.995v-32.279h-21.696v32.279l-16.206-0.0283c-9.42-0.0165-16.688-0.1361-17.358-0.28571zm-16.519-44.32c-0.73685-0.19142-6.5072-7.2292-6.6846-8.1527-0.0841-0.43807-0.0328-1.1126 0.11415-1.499 0.34113-0.89725 60.849-51.378 62.81-52.402 2.5943-1.3541 6.3182-1.4424 9.0915-0.21564 0.60312 0.26679 5.9021 4.5023 11.776 9.4123l10.679 8.9272 0.0698-8.6495c0.0779-9.6518 0.0856-9.6942 1.8776-10.223 0.62707-0.18517 3.9375-0.25504 9.4902-0.20031l8.5272 0.08405 1.4665 1.467 0.0716 17.725 0.0716 17.725 9.4063 7.834c5.7534 4.7918 9.5085 8.1027 9.6694 8.5259 0.49665 1.3063 0.0356 2.1912-3.0792 5.9103-2.552 3.0471-3.181 3.6525-3.9427 3.7954-0.49845 0.0935-1.1574 0.0903-1.4642-7e-3 -0.30688-0.0974-13.675-11.122-29.707-24.499-16.032-13.377-29.223-24.322-29.312-24.322-0.0896 0-13.269 10.936-29.288 24.302-16.019 13.366-29.327 24.379-29.573 24.474-0.48721 0.18696-1.3213 0.18197-2.0694-0.0124z"/></g></svg>';
 
 	if (!is_front_page()) {
 	// It is a navigation so setting proper region
@@ -307,7 +313,12 @@ function the_breadcrumb() {
 	
 	// Check if the current page is a category, an archive or a single page. If so show the category or archive name.
         if (is_category() || is_single() ){
-			$category = get_queried_object();
+			if (is_single()) {
+				$current_post = get_queried_object();
+				$category = get_the_category($current_post->ID)[0];
+			} else {
+				$category = get_queried_object();
+			}
 			$category_crumb = array($category->name => $category->slug);
 			if ( $category->parent > 0 ) {
 				while ( $category->parent > 0 ) {
@@ -316,7 +327,7 @@ function the_breadcrumb() {
 				}
 				$category_crumb = array_reverse( $category_crumb );
 			}
-			$last = end($category_crumb);
+			$last = (is_single()) ? false : end($category_crumb);
 			foreach ($category_crumb as $catname => $catslug) {
 				echo '<li>';
 				if ( $catslug    !== $last ) {
@@ -552,13 +563,63 @@ function bon_posts_pagination_args() {
 
 }
 
+/** Removing cron hook and options on theme deactivation
+ * @param $new_theme
+ *
+ * @return void
+ */
 
+add_action( 'switch_theme', 'deactivate_bon_uw_theme' );
+function deactivate_bon_uw_theme() {
+	$timestamp = wp_next_scheduled( 'bon_expired_events_cleanup' );
+	wp_unschedule_event( $timestamp, 'bon_expired_events_cleanup' );
+}
 
+/** Scheduling daily checking for expired Events
+ *
+ */
+if ( ! wp_next_scheduled( 'bon_expired_events_cleanup' ) ) {
+	wp_schedule_event( strtotime('00:00:00'), 'daily', 'bon_expired_events_cleanup' );
+}
+add_action( 'bon_expired_events_cleanup', 'bon_events_cleanup' );
 
+/** Search for expired Events and trash them without mercy.
+ *
+ */
+function bon_events_cleanup() {
+	global $post;
 
+	$now = current_datetime();
+	$search_args = array(
+		'post_type' => 'post',
+		'posts_per_page' => -1,
+		'post_status' => 'publish',
+		'meta_query' => array(
+			'key' => 'event_post',
+			'value' => '1',
+			'compare' => '='
+		),
+	);
 
+	$events = new WP_Query($search_args);
+	if ( $events->have_posts() ) {
+		$draft_expired = ( get_option( 'event_expiring', '0' ) === '1' );
+		while ( $events->have_posts() ) {
+			$events->the_post();
+			$e_date = new DateTimeImmutable(get_post_meta( $post->ID, 'e_date', true));
+			if ( $e_date < $now ) {
+				if ( $draft_expired ) {
+					wp_update_post( array( 'ID' => get_the_ID(), 'post_status' => 'draft') );
+				} else {
+					wp_delete_post( $post->ID );
+				}
+			}
+		}
+	}
+	wp_reset_postdata();
+}
 
-//DEBUG - TODO  - Remove before publish
+/** DEBUG - TODO  - Remove before publish */
 //			ob_start();
 //			var_dump($k);
 //			$msg = ob_get_contents();

@@ -38,7 +38,7 @@ echo '<main id="content" tabindex="-1" class="' . $content_width . '">';
 			</header><!-- .page-header -->
 			<?php
 			$archive_layout = get_archive_layout();
-			archive_control(); ?>
+			echo archive_control(); ?>
             <div id="post-list" class="<?php echo esc_attr($archive_layout); ?>">
 				<?php
 				/* Start the Loop */

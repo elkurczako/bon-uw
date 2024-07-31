@@ -3,11 +3,13 @@ Theme Name: BON-UW
 Theme URI: http://bon.uw.edu.pl/
 Author: BON UW
 Author URI: https://bon.uw.edu.pl
-Description: Clean, lightweight and accessible theme. This theme is a background for further themes building  
-Version: 1.0.1
-Tested up to: 8.5
+Description: Fully Accessible and lightweight, fast theme built for University sites. Supports custom colors and layouts. Supports system color settings (light, dark). Meets WCAG success criteria at top levels. Built with respect of WordPress.org coding standards. Developed and maintained by University of Warsaw, Office for Persons with Disabilities
+Version: 1.0.2
+Tested up to: 6.6.1
+Requires at least: 5.4
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: bon
 Tags: custom-background, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, accessible
 
@@ -264,6 +266,7 @@ button:-moz-focus-visiblering,
  */
 fieldset {
 	padding: 0.35em 0.75em 0.625em;
+	border-radius: 0.3rem;
 }
 
 /**
@@ -277,7 +280,7 @@ legend {
 	color: inherit;
 	display: table;
 	max-width: 100%;
-	padding: 0;
+	padding: 0.5em;
 	white-space: normal;
 }
 
@@ -404,7 +407,7 @@ html {
 	--white: #fff;
 	--gray: #a1adb6;
 	--line: solid 2px currentcolor;
-	--content: 55em;
+	--content: 55rem;
 }
 
 /* Typography
@@ -495,7 +498,7 @@ hr {
 
 ul,
 ol {
-	margin: 0 0 1.5em 3em;
+	margin: 0 0 1.5em;
 }
 
 ul {
@@ -510,6 +513,12 @@ li > ul,
 li > ol {
 	margin-bottom: 0;
 	margin-left: 1.5em;
+}
+main li {
+	margin-bottom: 0.75em;
+}
+main li::marker {
+	font-weight: 700;
 }
 
 dt {
@@ -644,6 +653,7 @@ input[type="datetime-local"],
 input[type="color"],
 textarea {
 	color: var(--text);
+	background-color: var(--bgr);
 	border: 1px solid var(--gray);
 	border-radius: 3px;
 	padding: 3px;
@@ -687,7 +697,7 @@ textarea {
 	max-width: 100%;
 }
 .container {
-	width: 80em;
+	width: max(80rem, 60vw);
 	margin:0 auto;
 	padding:0;
 	max-width: 100vw;
@@ -703,20 +713,37 @@ textarea {
 	width: var(--content);
 	max-width: 100%;
 }
+#content:focus-visible {
+	outline: none;
+}
 #content.full-width {
 	width: initial;
 }
 #sidebar {
-	width: calc(100% - var(--content) - 2em);
-	border-top: 1em solid var(--light);
-	padding-left: 1em;
-	min-width: 20em;
-	margin-left: 2em;
+	width: calc(100% - var(--content) - 2rem);
+	border-top: 1rem solid var(--light);
+	padding-left: 1rem;
+	min-width: 20rem;
+	margin-left: 2rem;
 }
 #content.frontpage-content {
 	width: unset;
+	text-align: center;
 }
-
+.home main section {
+	text-align: initial;
+}
+.home main section.narrow-section {
+	max-width: 38rem;
+	display: inline-block;
+	vertical-align: top;
+	width: unset;
+	margin: 1rem;
+}
+#content.frontpage-content.has-narrow-section {
+	max-width: 82rem;
+	margin: 0 auto;
+}
 @media (max-width: 62.5em) {
 	#sidebar {
 		margin: 0 auto;
@@ -757,6 +784,7 @@ textarea {
 	transition: all 0.2s ease-out;
 	border: none;
 }
+
 .button.button-primary:hover,
 .button.button-primary:focus-visible,
 .button.button-secondary:hover,
@@ -773,15 +801,24 @@ textarea {
 .wp-block-categories-list a:focus-visible {
 	background-size: 100% 100%;
 }
+.entry-content a.button:hover,
+.entry-content a.button:focus-visible {
+	color: var(--white);
+	border-bottom: initial;
+	cursor:pointer;
+}
 .button.button-secondary,
 aside a[aria-current="page"] {
 	background-image: linear-gradient(to right, var(--gray), var(--gray));
 }
 
-aside a[aria-current="page"] {
-	pointer-events: none;
+aside .widget_sibling_pages span.button.button-secondary {
+	width: 100%;
+	display: block;
+	background-size: 0.5em 100%;
 }
-aside a[aria-current="page"]::before {
+aside a[aria-current="page"]::before,
+aside .widget_sibling_pages span.button.button-secondary::before {
 	content: '❱';
 	color: var(--accent);
 	margin-right: 0.5em;
@@ -926,6 +963,7 @@ span.menu-item-toggle {
 .main-navigation a.menu-item-toggle svg, .main-navigation span.menu-item-toggle svg {
 	width: 1.2rem;
 	transition: all 0.2s ease-out;
+	height: 100%;
 }
 .main-navigation ul li:hover > .menu-item-toggle svg {
 	transform: rotate(180deg);
@@ -1174,6 +1212,9 @@ nav#site-navigation { /*dla IOS, Safari */
 	text-decoration: none;
 	color: var(--text);
 }
+.site-footer .widget_text a {
+	text-decoration: underline;
+}
 .site-footer a:hover, .site-footer a:focus-visible {
 	background-color: var(--bgr);
 }
@@ -1317,11 +1358,14 @@ nav#site-navigation { /*dla IOS, Safari */
 .comment-navigation .nav-links div,
 .posts-navigation .nav-links div,
 .post-navigation .nav-links div {
-	display: inline-block;
-	vertical-align: top;
-	margin: 0 1em 1em 0;
-	width: 48%;
+	width: 45%;
 	max-width: calc(100vh - 2em);
+}
+.nav-links {
+	padding: 0 1em;
+	display: flex;
+	justify-content: space-between;
+	flex-wrap: wrap;
 }
 .nav-links a {
 	display: block;
@@ -1362,7 +1406,9 @@ nav#site-navigation { /*dla IOS, Safari */
 	position: relative;
 	padding: 1em;
 }
-
+.home-content-wrap.narrow-section {
+	border-radius: 0.5rem;
+}
 .page-content,
 .entry-content,
 .entry-summary {
@@ -1370,6 +1416,11 @@ nav#site-navigation { /*dla IOS, Safari */
 	padding: 1em;
 	max-width: var(--content);
 	position: relative;
+}
+.error404 #content,
+.error404 #content .page-content {
+	width: 80em;
+	max-width: 80em;
 }
 
 .entry-content img.alignright {
@@ -1488,13 +1539,20 @@ margin-left: 1em;
 #post-list {
 	margin-bottom: 3em;
 }
+.page #post-list {
+	margin: 0;
+}
 #post-list article {
 	margin: 2em 0 3em;
 	overflow: hidden;
 }
+.post-list-category_links {
+	margin: 1em 0 0;
+}
 .archive-post-thumbnail {
 	display: inline-block;
-	width: 12em;
+	width: 12rem;
+	max-width: 35%;
 	height: 8em;
 	overflow: hidden;
 	position: relative;
@@ -1507,10 +1565,18 @@ margin-left: 1em;
 	transform: translate(-50%, -50%);
 	left: 50%;
 }
+.archive-post-thumbnail img.event-icon {
+	position: absolute;
+	width: 1rem;
+	left: 1rem;
+	top: 0.75rem;
+}
+
 .archive-entry-content {
 	display: inline-block;
-	width: calc(100% - 15em);
+	width: calc(100% - 12.3rem);
 	max-width: 100%;
+	min-width: 64%;
 	padding: 0 1em;
 	vertical-align: top;
 	height: 8em;
@@ -1540,25 +1606,27 @@ margin-left: 1em;
 .post-thumbnail-overlay {
 	position: absolute;
 	z-index: 100;
-	top: 0;
+	bottom: 0;
 	left: 0;
 	width: 100%;
-	height: 100%;
+	height: 1.5em;
 	background-color: var(--main);
 	color: var(--white);
 	text-align: center;
-	opacity: 0;
+	opacity: 1;
 	transition: all .3s ease-out;
 }
 .archive-entry:hover .post-thumbnail-overlay,
 .archive-entry:focus-within .post-thumbnail-overlay {
-	opacity:0.8;
+	opacity:0.75;
+	height: 100%;
 }
 .thumbnail-overlay-text {
 	position: relative;
 	top: 50%;
 	transform: translateY(-50%);
 	display: block;
+	background-color: var(--main);
 }
 
 
@@ -1577,7 +1645,8 @@ margin-left: 1em;
 }
 .grid .archive-post-thumbnail {
 	width: 100%;
-	max-height: 14em;
+	max-height: unset;
+	max-width: unset;
 }
 .grid .archive-entry-content {
 	width: 100%;
@@ -1638,12 +1707,11 @@ Page children post list
 /* PROMO section */
 
 .promo.container {
-	margin: 2em auto;
+	margin: 1em auto;
 	border: 1px solid var(--accent);
 	padding: 2em 1em;
 	border-radius: 0.5em;
 }
-
 
 /*
 * Smart Box section
@@ -1651,7 +1719,8 @@ Page children post list
 .smart-boxes{
 	padding: 1em;
 }
-.home .smart-boxes {
+.home .smart-boxes,
+.error404 .smart-boxes {
 	width: 80em;
 	margin: 0 auto;
 }
@@ -1661,12 +1730,12 @@ Page children post list
 	gap: 2em;
 	padding: 2em 0;
 	flex-wrap: wrap;
-	justify-content: center;
+	justify-content: space-between;
 }
 
 a.smart-box {
 	display: block;
-	width: min(38vw, 14em);
+	width: min(38vw, 12rem);
 	border: 1px solid var(--accent);
 	border-left-width: 0.5em;
 	border-radius: 0.5em;
@@ -1700,6 +1769,9 @@ a.smart-box:hover, a.smart-box:focus-visible {
 	padding: 0.5em 0.3em;
 	font-size: 0.85em;
 	margin-top: 0.75em;
+}
+.smart-boxes.narrow-section .smart-box-section {
+	justify-content: space-around;
 }
 
 /*
@@ -1804,7 +1876,9 @@ a.smart-box:hover, a.smart-box:focus-visible {
 .latest-posts.container, .smart-panel-section.container, .smart-boxes {
 	max-width: calc(100vw - 2em);
 }
-
+.has-narrow-section .container, .has-narrow-section .smart-boxes {
+	width: 78rem;
+}
 
 /* Comments
 --------------------------------------------- */
@@ -1830,12 +1904,18 @@ a.smart-box:hover, a.smart-box:focus-visible {
 [id^="sibling_pages"] .button.button-secondary:hover {
 	color: var(--white);
 }
-
+.widget_sibling_pages h3 a {
+	width: 100%;
+	display: block;
+}
 .bon-widget-list,
 .bon-widget-list ul,
 .wp-block-categories-list {
 	list-style: none;
 	margin: 0;
+}
+.bon-widget-list li ul {
+	margin-top: 0.3em;
 }
 .bon-widget-list,
 .wp-block-categories-list {
@@ -2148,7 +2228,13 @@ a.post-edit-link {
 summary {
 	font-size: 1.2em;
 	list-style: none;
+	margin-bottom: 2em;
 }
+details :not(summary) {
+	background-color: var(--light);
+	padding:0.5em;
+}
+
 summary::before {
 	content: '';
 	display: inline-block;
@@ -2160,10 +2246,11 @@ summary::before {
 	background-size: contain;
 	margin: 0 1em 1em 0;
 	float: left;
+	transform: translateY(-0.5em);
 	transition: all 0.3s ease-out;
 }
 details[open] > summary::before {
-	transform: rotate(180deg) translateY(-0.5em);
+	transform: rotateX(180deg) translateY(-0.25em);
 }
 @media screen and (max-width: 43.15em)  {
 	.error, .success, .info {
@@ -2219,8 +2306,8 @@ div#main-search {
 }
 #top-tools .search-form .search-submit {
 	right: 2px;
-	height: calc(2rem - 4px);
-	width: 2em;
+	height: calc(100% - 4px);
+	width: 2.2em;
 	transform: none;
 	top: 2px;
 	border-radius: 3px;
@@ -2300,7 +2387,8 @@ div#main-search {
 }
 #primary a:focus-visible,
 .entry-content a:focus-visible,
-#colophon a:focus-visible{
+#colophon a:focus-visible,
+.wpcf7-form input:focus-visible {
 	outline: 2px solid var(--accent);
 	outline-offset: 2px;
 }
@@ -2401,6 +2489,147 @@ div#main-search {
 	}
 
 }
+
+/* Contact Form 7 styling
+ */
+.wpcf7-form {
+	max-width: calc(100vw - 2em);
+}
+.wpcf7 [type="text"], .wpcf7 [type="number"], .wpcf7 [type="email"], .wpcf7 [type="date"], .wpcf7 [type="tel"] {
+	padding: 0.3em;
+	max-width: min(calc(100vw - 7em), 100%);
+	margin-top: 0.4em;
+}
+.wpcf7-form fieldset {
+	margin-bottom: 3em;
+	background-color: var(--light);
+}
+.wpcf7-form p {
+	margin-bottom: 0.5em;
+}
+.wpcf7-form fieldset p {
+	max-width: calc(100vw - 7em);
+}
+.wpcf7 hr {
+	margin: 0;
+}
+.wpcf7-form label {
+	display: block;
+	min-width: 10em;
+	margin-right: 1em;
+	line-height: 1.35;
+	font-weight: initial;
+}
+.wpcf7-form .wpcf7-checkbox label {
+	width: 100%;
+	display: flex;
+	gap: 0.5em;
+	align-items: baseline;
+}
+
+.wpcf7-form legend {
+	font-weight: 700;
+	margin-bottom:1em;
+	float: left;
+	width: 100%;
+
+}
+.wpcf7-form .wpcf7-list-item {
+	/*display: block;*/
+	margin: 0 0 1em 1em;
+}
+.wpcf7-list-item.first.last {
+	margin: 0;
+}
+.wpcf7-form .wpcf7-acceptance .wpcf7-list-item:nth-child(odd) {
+	background-color: transparent;
+}
+.wpcf7-form div {
+	margin-bottom: 2.5em;
+}
+.wpcf7-form li {
+	padding-bottom:0.5em;
+	padding-top:0.5em;
+	max-width: calc(100vw - 7em);
+}
+
+
+.wpcf7-form .wpcf7-submit, .file-upload, a.button.btn-primary {
+	display: inline-block;
+	padding: 10px 10px;
+	background: #093d66;
+	color: #fff;
+	border: 3px solid #093d66;
+	margin: 30px 0;
+	margin-right: 0px;
+	font-weight: 700;
+	font-size: 0.9em;
+	letter-spacing: 2px;
+	max-width: 300px;
+	white-space: normal;
+	cursor: pointer;
+	text-align: center;
+	transition: all 0.3s ease-out;
+	-webkit-transition: all 0.3s ease-out;
+}
+[readonly="readonly"] {
+	color: #757474;
+	cursor: not-allowed;
+	pointer-events: none;
+}
+.wpcf7-not-valid-tip {
+	border: 5px solid orange;
+	padding: 0.3em;
+	width: max-content;
+	max-width: 100%;
+}
+.chbox-group-btn {
+	padding: 10px 10px;
+	background: #093d66;
+	color: #fff;
+	border: 3px solid #093d66;
+	font-weight: 700;
+	font-size: 0.9em;
+	letter-spacing: 2px;
+	max-width: 300px;
+	white-space: normal;
+	cursor: pointer;
+	text-align: center;
+	transition: all 0.3s ease-out;
+}
+.wpcf7-list-item-label.radio-disabled {
+	color: rgb(128, 128, 128);
+}
+.wpcf7-form-control.wpcf7-select {
+	margin-bottom: 1em;
+	padding: 0.4em;
+	background-color: var(--bgr);
+	border-style: solid;
+	border-width: 1px;
+	border-radius: 3px;
+	border-color: #757575;
+	box-shadow: 3px 3px 7px 1px rgba(66, 68, 90, 0.36);
+	margin-top: 0.3em;
+	width: 100%;
+}
+.wpcf7-list-item.last.has-free-text {
+	display: flex;
+}
+.wpcf7-list-item.last.has-free-text label {
+	width: unset;
+}
+form .wpcf7-response-output.wpcf7-validation-errors { /* due to CF7 conflict */
+	font-size: 1.5em;
+	color: green;
+	border: 2px solid #46b450;
+	border-radius: 0.3em;
+}
+.wpcf7 .wpcf7-submit:disabled {
+	cursor: not-allowed;
+	background: var(--gray);
+	border-left: .5em solid var(--text);
+}
+
 
 /* Alignments
 --------------------------------------------- */

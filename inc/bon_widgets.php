@@ -74,8 +74,15 @@ class Sibling_Pages extends WP_Widget
 			        'orderby'     => 'menu_order',
 			        'order'       => 'ASC'
 		        );
-		        $link_class = ( $top_level_parent ===  $current_post_id ) ? 'class="current" aria-current="page"' : '';
-		        echo '<h3><a class="button button-secondary" href="' . get_permalink( $top_level_parent ) . '" ' . $link_class . '>' . get_the_title( $top_level_parent ) . '<a/></h3>';
+		        $is_top_level_page = ( $top_level_parent ===  $current_post_id ) ? 'current' : '';
+		        echo '<h3>';
+                if ( $is_top_level_page ) {
+	                echo '<span class="button button-secondary" >' . get_post( $top_level_parent )->post_title . '</span>';
+                } else {
+	                echo '<a class="button button-secondary" href="' . get_permalink( $top_level_parent ) . '" >' . get_post( $top_level_parent )->post_title . '</a>';
+                }
+                echo '</h3>';
+
 		        $first_children = new WP_Query( $query_args );
 
 		        if ( $first_children->have_posts() ) {
@@ -86,14 +93,16 @@ class Sibling_Pages extends WP_Widget
 				        $current    = ( $current_post_id === get_the_ID() );
 				        $link_class = ( $current ) ? 'class="current" aria-current="page"' : '';
 
-				        echo '<li><a href="' . get_permalink() . '" ' . $link_class . '>' . get_the_title() . '</a></li>';
+				        echo '<li><a href="' . get_permalink() . '" ' . $link_class . '>' . get_the_title() . '</a>';
 				        $first_level_post = $post; // backup outer query $post
 
 				        //inner loop
 				        $child_query_args = array(   //second level children
 					        'post_type'   => 'page',
 					        'post_parent' => get_the_ID(),
-					        'post_status' => 'publish'
+					        'post_status' => 'publish',
+					        'orderby'     => 'menu_order',
+					        'order'       => 'ASC'
 				        );
 				        $second_children  = new WP_Query( $child_query_args );
 				        if ( $second_children->have_posts() ) {
@@ -109,6 +118,7 @@ class Sibling_Pages extends WP_Widget
 				        $second_children->reset_postdata();
 				        //end of inner loop
 				        $post = $first_level_post; //restore previous query $post
+                        echo '</li>';
 			        }
 			        echo '</ul><!-- End of Sibling Pages -->';
 		        }

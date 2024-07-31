@@ -56,7 +56,7 @@ class BON_Nav_Walker extends Walker_Nav_Menu {
 		$item_output .= $args->after;
 		$output .= apply_filters( 'walker_nav_menu_start_el', $item_output, $menu_item, $depth, $args );
 		if (in_array('menu-item-has-children', $data_object->classes) ) {
-			$button_arrow = '<svg width="100" role="img" aria-label="' . sprintf( esc_html__('Expand %1$s', 'bon' ), $data_object->title ) . '" height="59.17" version="1.1" viewBox="0 0 26.46 15.66" xmlns="http://www.w3.org/2000/svg"><path id="svg-arrow-body" style="fill:#ffffff" d="m12.27 15.26c0.5293 0.5293 1.381 0.5293 1.911 0l11.88-11.88c0.5293-0.5293 0.5293-1.381 0-1.911l-1.075-1.075c-0.5293-0.5293-1.381-0.5293-1.911 0l-9.846 9.846-9.846-9.846c-0.5293-0.5293-1.381-0.5293-1.911-9.1e-7l-1.075 1.075c-0.5293 0.5293-0.5293 1.381 7.6e-7 1.911l10.8 10.8z" /></svg>';
+			$button_arrow = '<svg width="100" role="img" aria-label="' . sprintf( esc_html__('Expand %1$s', 'bon' ), $data_object->title ) . '" height="59.17" viewBox="0 0 26.46 15.66" xmlns="http://www.w3.org/2000/svg"><path style="fill:#ffffff" d="m12.27 15.26c0.5293 0.5293 1.381 0.5293 1.911 0l11.88-11.88c0.5293-0.5293 0.5293-1.381 0-1.911l-1.075-1.075c-0.5293-0.5293-1.381-0.5293-1.911 0l-9.846 9.846-9.846-9.846c-0.5293-0.5293-1.381-0.5293-1.911-9.1e-7l-1.075 1.075c-0.5293 0.5293-0.5293 1.381 7.6e-7 1.911l10.8 10.8z" /></svg>';
 			if ( '#' === $data_object->url ) {
 				$indicator = '<span class="menu-item-toggle">' . $button_arrow . '</span>';
 				$output .= $indicator;

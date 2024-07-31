@@ -9,11 +9,19 @@
 
 $current_layout = get_theme_mod('home_layout', '["content","smart-boxes","promo","latest","smart-panel"]');
 $layout = json_decode($current_layout);
-
+$narrow = ( get_theme_mod('home_smart_panel_layout') ||
+            get_theme_mod('home_smart_box_layout') ||
+            get_theme_mod('home_news_layout') ||
+            get_theme_mod('home_promo_layout') ||
+            get_theme_mod('home_promo_layout') ||
+            get_theme_mod('home_content_layout')
+);
+$has_narrow_section = ( $narrow ) ? "has-narrow-section" : '';
 get_header();
 the_breadcrumb();
 	 ?>
-	<main id="content" class="site-main frontpage-content" tabindex="-1">
+	<main id="content" class="site-main frontpage-content <?php echo $has_narrow_section; ?>" tabindex="-1">
+        <h1 class="sr-only home-title"><?php the_title();?></h1>
 	<?php
 	foreach ($layout as $section) {
 

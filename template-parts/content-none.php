@@ -36,11 +36,9 @@
 		<?php
 		if ( is_search() ) :
 			echo '<p>' . esc_html__( 'Sorry, but nothing matched your search terms. Please try again with some different keywords.', 'bon' ) . '</p>';
-			get_search_form();
-			get_template_part('template-parts/section', 'latest');
+			echo do_shortcode('[latest_posts cols="3" title="' . esc_html__( 'Also you may be interested in:', 'bon' ) . '" count="3"]');
 		else :
             echo '<p>' . esc_html__( 'It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help.', 'bon' ) . '</p>';
-			get_search_form();
 		endif;
 		?>
 	</div><!-- .page-content -->
