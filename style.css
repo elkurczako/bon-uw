@@ -2178,6 +2178,32 @@ button.wcag-btn,
 .search-form .search-submit {
 	border: 2px solid var(--white);
 }
+.step1, .step2, .step3, .step4 {
+	position: relative;
+}
+[class^='step']::before {
+	content: '';
+	display: inline-block;
+	background-color: transparent;
+	width: 6rem;
+	height: 5.32em;
+	left: -7.5rem;
+	position: absolute;
+	background-repeat: no-repeat;
+	background-size: contain;
+}
+.step1::before {
+	background-image: url("images/step1-arrow.svg");
+}
+.step2::before {
+	background-image: url("images/step2-arrow.svg");
+}
+.step3::before {
+	background-image: url("images/step3-arrow.svg");
+}
+.step4::before {
+	background-image: url("images/step4-arrow.svg");
+}
 
 /* _______________________________ */
 
