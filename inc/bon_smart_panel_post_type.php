@@ -113,10 +113,10 @@ function smartpanel_composer_html( $post ) {
 	?>
         <input type="hidden" name="tab-count" id="tab-count" value="<?php echo $tab_count; ?>">
 	<div id="tab-tool">
-		<button id="add-new-tab"type="button" ><span class="sr-only"><?php esc_html_e( 'Add New Tab', 'bon' );?></span><?php echo $addIco; ?></button>
-        <button class="tab-shift" type="button" data-shift="left"><span class="sr-only"><?php esc_html_e( 'Move left', 'bon' );?></span><?php printf($moveIco, 180); ?></button>
-        <button class="tab-shift" type="button" data-shift="right"><span class="sr-only"><?php esc_html_e( 'Move right', 'bon' );?></span><?php printf($moveIco, 0) ?></button>
-        <button id="tab-remove" type="button"><span class="sr-only"><?php esc_html_e( 'Remove this Tab', 'bon' ); ?></span><?php echo $removeIco; ?></button>
+		<button id="add-new-tab"type="button" ><?php esc_html_e( 'Add New Tab', 'bon' );?><?php echo $addIco; ?></button>
+        <button class="tab-shift" type="button" data-shift="left"><?php esc_html_e( 'Move left', 'bon' );?><?php printf($moveIco, 180); ?></button>
+        <button class="tab-shift" type="button" data-shift="right"><?php esc_html_e( 'Move right', 'bon' );?><?php printf($moveIco, 0) ?></button>
+        <button id="tab-remove" type="button"><?php esc_html_e( 'Remove this Tab', 'bon' ); ?><?php echo $removeIco; ?></button>
     </div>
 	<div id="tablist" role="tablist" class="smart-panel" data-last-tab-no="<?php echo $tab_count; ?>" aria-label="<?php esc_html_e( 'Tab List', 'bon' );?>" aria-orientation="horizontal">
         <?php
