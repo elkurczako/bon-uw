@@ -4,7 +4,7 @@ Theme URI: http://bon.uw.edu.pl/
 Author: BON UW
 Author URI: https://bon.uw.edu.pl
 Description: Fully Accessible and lightweight, fast theme built for University sites. Supports custom colors and layouts. Supports system color settings (light, dark). Meets WCAG success criteria at top levels. Built with respect of WordPress.org coding standards. Developed and maintained by University of Warsaw, Office for Persons with Disabilities
-Version: 1.0.4
+Version: 1.0.7
 Tested up to: 6.6.1
 Requires at least: 5.4
 Requires PHP: 7.4
@@ -407,24 +407,20 @@ html {
 	--white: #fff;
 	--gray: #a1adb6;
 	--line: solid 2px currentcolor;
-	--content: 55rem;
+	--content: 55em;
+	--basefont-size: clamp(14px, 0.84vw, 20px);
 }
 
 /* Typography
 --------------------------------------------- */
 
-body,
-button,
-input,
-select,
-optgroup,
-textarea {
+body {
 	color: var(--text);
 	font-family: 'Lato', sans-serif;
 	font-weight: 400;
 	line-height: 1.5;
 	letter-spacing: .04rem;
-	font-size: clamp(13px, 0.8vw, 36px);
+	font-size: var(--basefont-size);
 }
 
 h1,
@@ -560,7 +556,7 @@ a, a:visited
 
 .entry-content a:hover, .entry-content a:focus-visible, .entry-content a:active, footer a:hover, footer a:focus-visible, footer a:active {
 	color: var(--main);
-	background-color: var(--light);
+	/*background-color: var(--light);*/
 	border-bottom: 3px solid var(--accent);
 	text-decoration: none;
 }
@@ -697,10 +693,10 @@ textarea {
 	max-width: 100%;
 }
 .container {
-	width: max(80rem, 60vw);
+	width: max(78em, 60vw);
 	margin:0 auto;
 	padding:0;
-	max-width: 100vw;
+	max-width: calc(100vw - 1rem);
 }
 #primary {
 	min-height: calc(100vh - 18em);
@@ -734,16 +730,24 @@ textarea {
 	text-align: initial;
 }
 .home main section.narrow-section {
-	max-width: 38rem;
+	max-width: 37em;
 	display: inline-block;
 	vertical-align: top;
 	width: unset;
 	margin: 1rem;
 }
 #content.frontpage-content.has-narrow-section {
-	max-width: 82rem;
+	max-width: 82em;
 	margin: 0 auto;
 }
+/*body[data-current-zoom="3"] #content.frontpage-content.has-narrow-section,*/
+/*body[data-current-zoom="4"] #content.frontpage-content.has-narrow-section,*/
+/*body[data-current-zoom="5"] #content.frontpage-content.has-narrow-section,*/
+/*body[data-current-zoom="6"] #content.frontpage-content.has-narrow-section,*/
+/*body[data-current-zoom="7"] #content.frontpage-content.has-narrow-section*/
+/*{*/
+/*	max-width: unset;*/
+/*}*/
 @media (max-width: 62.5em) {
 	#sidebar {
 		margin: 0 auto;
@@ -783,6 +787,10 @@ textarea {
 	background-position: top left;
 	transition: all 0.2s ease-out;
 	border: none;
+}
+.button.button-primary a {
+	color: var(--white);
+	text-decoration: none;
 }
 
 .button.button-primary:hover,
@@ -896,7 +904,6 @@ aside .widget_sibling_pages span.button.button-secondary::before {
 
 #masthead nav .sub-menu a {
   	text-transform: none;
-  	font-size: 1rem;
   	min-height: 4em;
 	white-space: nowrap;
 	overflow: hidden;
@@ -1118,9 +1125,20 @@ nav#site-navigation { /*dla IOS, Safari */
 	position: relative;
 	text-align: left;
 	display: flex;
-	justify-content: space-between;
+	justify-content: flex-end;
 	flex-wrap: wrap;
 	align-items: center;
+}
+body[data-current-zoom="0"] #header-inner-container {
+	justify-content: space-between;
+}
+@media screen and (max-width: 77em) {
+	body[data-current-zoom="0"] #header-inner-container {
+		justify-content: flex-end;
+	}
+}
+body:not([data-cutrrent-zoom="0"]) a {
+	word-wrap: anywhere;
 }
 #weird-line {
 	background-color: var(--accent);
@@ -1216,7 +1234,7 @@ nav#site-navigation { /*dla IOS, Safari */
 	text-decoration: underline;
 }
 .site-footer a:hover, .site-footer a:focus-visible {
-	background-color: var(--bgr);
+	/*background-color: var(--bgr);*/
 }
 
 #footer-bottom img {
@@ -1243,6 +1261,10 @@ nav#site-navigation { /*dla IOS, Safari */
 	gap: 0 2em;
 	max-height: 12em;
 }
+body:not([data-current-zoom="0"]) #footer-menu, body:not([data-current-zoom="0"]) .footer-menu-wrap {
+	max-height: unset;
+}
+
 #footer-menu li {
 	list-style: circle;
 	line-height: 2em;
@@ -1417,12 +1439,6 @@ nav#site-navigation { /*dla IOS, Safari */
 	max-width: var(--content);
 	position: relative;
 }
-.error404 #content,
-.error404 #content .page-content {
-	width: 80em;
-	max-width: 80em;
-}
-
 .entry-content img.alignright {
 	margin: 1em 0 1em 1em;
 }
@@ -1523,8 +1539,12 @@ nav#site-navigation { /*dla IOS, Safari */
 }
 .e404 {
 	display: block;
-	font-size: 4em;
-	font-weight: 100;
+	font-size: min(22vw, 7rem);
+	max-width: 100vw;
+}
+.error404 #content, .error404 #content .page-content {
+	width: 82rem;
+	max-width: 100vw;
 }
 
 .read-more-link {
@@ -1551,7 +1571,7 @@ margin-left: 1em;
 }
 .archive-post-thumbnail {
 	display: inline-block;
-	width: 12rem;
+	width: 12em;
 	max-width: 35%;
 	height: 8em;
 	overflow: hidden;
@@ -1574,7 +1594,7 @@ margin-left: 1em;
 
 .archive-entry-content {
 	display: inline-block;
-	width: calc(100% - 12.3rem);
+	width: calc(100% - 12.3em);
 	max-width: 100%;
 	min-width: 64%;
 	padding: 0 1em;
@@ -1682,8 +1702,8 @@ Page children post list
 }
 .control-btn.button {
 	padding: 0.3em;
-	height: 2.5rem;
-	width: 2.5rem;
+	height: 2.5em;
+	width: 2.5em;
 	vertical-align: middle;
 	border: 2px solid transparent;
 	cursor: pointer;
@@ -1707,6 +1727,7 @@ Page children post list
 /* PROMO section */
 
 .promo.container {
+	position: relative;
 	margin: 1em auto;
 	border: 1px solid var(--accent);
 	padding: 2em 1em;
@@ -1718,6 +1739,7 @@ Page children post list
  */
 .smart-boxes{
 	padding: 1em;
+	position: relative;
 }
 .home .smart-boxes,
 .error404 .smart-boxes {
@@ -1735,11 +1757,11 @@ Page children post list
 
 a.smart-box {
 	display: block;
-	width: min(38vw, 12rem);
+	width: min(38vw, 12em);
 	border: 1px solid var(--accent);
 	border-left-width: 0.5em;
 	border-radius: 0.5em;
-	height: 12em;
+	min-height: 12em;
 	background-image: linear-gradient(90deg, var(--accent), var(--accent));
 	text-align: center;
 	text-decoration: none;
@@ -1777,6 +1799,9 @@ a.smart-box:hover, a.smart-box:focus-visible {
 /*
 * Smart Panels
  */
+.smart-panel-section {
+	position: relative;
+}
 .smart-panel {
 	position: relative;
 	/*min-height: 30em;*/
@@ -1877,7 +1902,7 @@ a.smart-box:hover, a.smart-box:focus-visible {
 	max-width: calc(100vw - 2em);
 }
 .has-narrow-section .container, .has-narrow-section .smart-boxes {
-	width: 78rem;
+	width: 78em;
 }
 
 /* Comments
@@ -2178,19 +2203,22 @@ button.wcag-btn,
 .search-form .search-submit {
 	border: 2px solid var(--white);
 }
-.step1, .step2, .step3, .step4 {
+.step1, .step2, .step3, .step4, .highlight {
 	position: relative;
+	list-style:none;
 }
-[class^='step']::before {
+
+.step1::before, .step2::before, .step3::before, .step4::before, .highlight::before {
 	content: '';
 	display: inline-block;
 	background-color: transparent;
 	width: 6rem;
 	height: 5.32em;
-	left: -7.5rem;
-	position: absolute;
+	left: -0.5rem;
+	position: relative;
 	background-repeat: no-repeat;
 	background-size: contain;
+	vertical-align: baseline;
 }
 .step1::before {
 	background-image: url("images/step1-arrow.svg");
@@ -2204,16 +2232,19 @@ button.wcag-btn,
 .step4::before {
 	background-image: url("images/step4-arrow.svg");
 }
+.highlight::before {
+	background-image: url("images/highlight-sign.svg");
+}
 
 /* _______________________________ */
 
 a.post-edit-link {
 	display: block;
-	background: var(--light);
-	border: solid 1px var(--accent);
+	background: var(--main);
+	border: solid 4px orangered;
 	padding: 0.1em 0.3em;
 	border-radius: 4px;
-	color: var(--text);
+	color: var(--white);
 	text-decoration: none;
 	position: absolute;
 	top: 1em;
@@ -2223,7 +2254,19 @@ a.post-edit-link {
 	opacity: 0;
 	transition: all 0.2s ease-out;
 }
+a.post-edit-link:focus-visible,
+a.post-edit-link:hover {
+	background-color: orangered;
+}
+
 .home-content:hover a.post-edit-link,
+.home-content:focus-within a.post-edit-link,
+.promo:hover a.post-edit-link,
+.promo:focus-within a.post-edit-link,
+.smart-boxes:hover a.post-edit-link,
+.smart-boxes:focus-within a.post-edit-link,
+.smart-panel-section:hover a.post-edit-link,
+.smart-panel-section:focus-within a.post-edit-link,
 .entry-content:hover a.post-edit-link {
 	opacity: 1;
 }
@@ -2232,7 +2275,6 @@ a.post-edit-link {
     padding: 0.5em 1em;
     border: 1px solid;
     border-radius: 3px;
-    width: 22em;
     margin: 1em 0;
 }
 .success {
@@ -2307,6 +2349,7 @@ div#main-search {
 	border: 2px var(--main) solid;
 	border-radius: 6px;
 	width: 100%;
+	height: 2.4em;
 	max-width: 20em;
 	padding: 4px 4px 5px 1em;
 }
@@ -2354,7 +2397,7 @@ div#main-search {
 		display: flex;
 		background-color: transparent;
 		flex-wrap: wrap;
-		justify-content: center;
+		justify-content: flex-end;
 	}
 	.menu-vertical.main-navigation ul {
 		flex-direction: column;
@@ -2508,7 +2551,15 @@ div#main-search {
 	padding: 0;
 	vertical-align: middle;
 }
-
+#zoom-ratio {
+	background-color: var(--light);
+	height: 1.5em;
+	width: 100%;
+	display: block;
+	padding: 0 0.3em;
+	border-radius: 0.3em;
+	margin-top: 2px;
+}
 @media screen and (max-width: 42.15rem){
 	#niewi-accessibility {
 		width: calc(100vw - 1em);

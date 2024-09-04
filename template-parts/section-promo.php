@@ -20,6 +20,25 @@ if (is_front_page() && !$enabled ) return;
 	        }
 	    }
 	    echo get_the_content( '', false, $promo );
+	    if ( get_edit_post_link($promo) ) {
+		    edit_post_link(
+			    sprintf(
+				    wp_kses(
+				    /* translators: %s: Name of current post. Only visible to screen readers */
+					    __( 'Edit promo <span class="screen-reader-text">%s</span>', 'bon' ),
+					    array(
+						    'span' => array(
+							    'class' => array(),
+						    ),
+					    )
+				    ),
+				    wp_kses_post( get_the_title($promo) )
+			    ),
+                '',
+                '',
+                $promo
+		    );
+	    }
     } else {
         echo '<h2>' . esc_html__('No promotional section set', 'bon') . '</h2>';
         echo '<p>' . esc_html__('Create at least one promotional section in WordPress Admin, Choose which one to display here in Customize menu. ', 'bon') . '</p>';

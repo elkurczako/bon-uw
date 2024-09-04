@@ -30,6 +30,25 @@ if (is_front_page() && !$enabled ) return;
                 echo '</a>';
             }
         }
+		if ( get_edit_post_link($smart_box_section) ) {
+			edit_post_link(
+				sprintf(
+					wp_kses(
+					/* translators: %s: Name of current post. Only visible to screen readers */
+						__( 'Edit smart boxes <span class="screen-reader-text">%s</span>', 'bon' ),
+						array(
+							'span' => array(
+								'class' => array(),
+							),
+						)
+					),
+					wp_kses_post( get_the_title($smart_box_section) )
+				),
+				'',
+				'',
+				$smart_box_section
+			);
+		}
 
 	} else {
 		echo '<h2>' . esc_html__('No Smart Boxes section set', 'bon') . '</h2>';

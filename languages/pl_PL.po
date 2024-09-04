@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: BON UW\n"
-"POT-Creation-Date: 2024-07-31 10:37+0200\n"
-"PO-Revision-Date: 2024-07-31 10:38+0200\n"
+"POT-Creation-Date: 2024-09-02 10:53+0200\n"
+"PO-Revision-Date: 2024-09-02 10:55+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: pl_PL\n"
@@ -11,7 +11,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 "
 "|| n%100>14) ? 1 : 2);\n"
-"X-Generator: Poedit 3.4.4\n"
+"X-Generator: Poedit 3.5\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: style.css\n"
@@ -1373,11 +1373,17 @@ msgstr "Edytuj <span class=\"screen-reader-text\">%s</span>"
 msgid "Continue reading<span class=\"screen-reader-text\"> \"%s\"</span>"
 msgstr "Czytaj dalej<span class=\"screen-reader-text\"> \"%s\"</span>"
 
-#: template-parts/section-promo.php:24
+#. translators: %s: Name of current post. Only visible to screen readers
+#: template-parts/section-promo.php:28
+#, php-format
+msgid "Edit promo <span class=\"screen-reader-text\">%s</span>"
+msgstr "Edytuj blok promocyjny <span class=\"screen-reader-text\">%s</span>"
+
+#: template-parts/section-promo.php:43
 msgid "No promotional section set"
 msgstr "Nie ustawiono sekcji promocyjnej"
 
-#: template-parts/section-promo.php:25
+#: template-parts/section-promo.php:44
 msgid ""
 "Create at least one promotional section in WordPress Admin, Choose which one "
 "to display here in Customize menu. "
@@ -1385,11 +1391,17 @@ msgstr ""
 "Utwórz co najmniej jedną sekcję promocyjną w administracji WordPress. "
 "Wybierz, która ma tutaj być wyświetlana w menu Dostosuj."
 
-#: template-parts/section-smart-boxes.php:35
+#. translators: %s: Name of current post. Only visible to screen readers
+#: template-parts/section-smart-boxes.php:38
+#, php-format
+msgid "Edit smart boxes <span class=\"screen-reader-text\">%s</span>"
+msgstr "Edytuj Smart-Boxy <span class=\"screen-reader-text\">%s</span>"
+
+#: template-parts/section-smart-boxes.php:54
 msgid "No Smart Boxes section set"
 msgstr "Nie ustawiono sekcji Smart Box"
 
-#: template-parts/section-smart-boxes.php:36
+#: template-parts/section-smart-boxes.php:55
 msgid ""
 "Create at least one Smart Boxes section in WordPress Admin, Choose which one "
 "to display here in Customize menu. "
@@ -1397,11 +1409,17 @@ msgstr ""
 "Utwórz co najmniej jedną sekcję Smart Boxów w administracji WordPress. "
 "Wybierz, która ma tutaj być wyświetlana w menu Dostosuj."
 
-#: template-parts/section-smart-panel.php:45
+#. translators: %s: Name of current post. Only visible to screen readers
+#: template-parts/section-smart-panel.php:49
+#, php-format
+msgid "Edit smart panel <span class=\"screen-reader-text\">%s</span>"
+msgstr "Edytuj Panel Zakładek <span class=\"screen-reader-text\">%s</span>"
+
+#: template-parts/section-smart-panel.php:64
 msgid "No Smart Panel section set"
 msgstr "Nie ustawiono sekcji Smart Panel"
 
-#: template-parts/section-smart-panel.php:46
+#: template-parts/section-smart-panel.php:65
 msgid ""
 "Create at least one Smart Panel section in WordPress Admin, Choose which one "
 "to display here in Customize menu. "

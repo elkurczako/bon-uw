@@ -178,12 +178,12 @@ if ( ! function_exists('archive_control')) {
         $gridView = ($archive_layout !== 'list') ? 'true' : 'false';
 
         $control = '<div class="archive-control">';
-        $control .= '<span class="archive-control-label sr-only">' . esc_html__('Change view', 'bon').'</span>';
         $control .= '<button type="button" class="control-btn button button-primary" id="list-view-btn" aria-pressed="' . $listView . '"><img src="' . get_template_directory_uri() . '/images/list-icon.svg' . '" alt="' . esc_html__('List view', 'bon') . '" ></button>';
         $control .= '<button type="button" class="control-btn button button-primary" id="grid-view-btn" aria-pressed="' . $gridView . '"><img src="' . get_template_directory_uri() . '/images/grid-icon.svg' . '" alt="' . esc_html__('Grid view', 'bon') . '" ></button>';
         if ( $post_id ) {
             $control .= '<h2 class="page-children-title">' . esc_html__( 'In this topic:', 'bon' ) . '</h2>';
         }
+        $control .= '<span class="archive-control-label">' . esc_html__('Change view', 'bon').'</span>';
 	    $control .= '</div>';
 
         return $control;

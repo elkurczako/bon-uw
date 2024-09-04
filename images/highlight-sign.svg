@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg class="arrow-step" width="133.87mm" height="145.72mm" viewBox="0 0 133.87 113.72" xmlns="http://www.w3.org/2000/svg">
+ <g transform="translate(-37.17 -66.257)">
+  <g>
+   <path class="arrow-light" style="fill:#235fc2;" d="m171.04 71.483-1e-5 87.871-66.936 20.625-66.936-20.625v-88.179l66.936-20.654zm-5.1062 2.8588-61.83-18.774-61.83 17.143v83.879l61.83 19.052 61.83-19.052z"/>
+   <path class="arrow-light" style="fill:#235fc2;" d="m104.11 60.203-56.636 17.451v76.124l56.636 17.451 56.635-17.451v-77.712z"/>
+   <path class="arrow-dark" style="fill:#1b4995;" d="m104.11 50.522v5.0468l-61.901 18.774 0.07092 82.248 61.83 19.052v4.3372l-66.936-20.625v-88.179z"/>
+   <path class="arrow-dark" style="fill:#1b4995;" d="m104.11 60.732-2e-5 110.5 56.636-17.451-4.9e-4 -76.124z"/>
+  </g>
+  <text class="arrow-num" style="fill:#fff; font-family:inherit; font-weight:400; font-size: 600%;"><tspan id="h" y="150" x="63">🛈</tspan></text>
+ </g>
+</svg>

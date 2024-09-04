@@ -41,6 +41,25 @@ if (is_front_page() && !$enabled ) return;
 			}
 		}
     echo '</div>';
+		if ( get_edit_post_link($smart_panel) ) {
+			edit_post_link(
+				sprintf(
+					wp_kses(
+					/* translators: %s: Name of current post. Only visible to screen readers */
+						__( 'Edit smart panel <span class="screen-reader-text">%s</span>', 'bon' ),
+						array(
+							'span' => array(
+								'class' => array(),
+							),
+						)
+					),
+					wp_kses_post( get_the_title($smart_panel) )
+				),
+				'',
+				'',
+				$smart_panel
+			);
+		}
 	} else {
 		echo '<h2>' . esc_html__('No Smart Panel section set', 'bon') . '</h2>';
 		echo '<p>' . esc_html__('Create at least one Smart Panel section in WordPress Admin, Choose which one to display here in Customize menu. ', 'bon') . '</p>';

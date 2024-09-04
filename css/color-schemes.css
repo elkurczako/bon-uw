@@ -81,8 +81,15 @@
         .site-footer {
             background-color: var(--bgr);
         }
-
-
+        .info {
+            background-color: #035282;
+        }
+        .error {
+            background-color: #57201a;
+        }
+        .success {
+            background-color: #156415;
+        }
         /* other __________________*/
         .footer-menu-wrap, #primary {
             box-shadow: 0 1em 0.8em -0.5em var(--white);
@@ -199,7 +206,15 @@ _________________________________________________________________ */
     .site-footer {
         background-color: var(--bgr);
     }
-
+    .info {
+        background-color: #035282;
+    }
+    .error {
+        background-color: #57201a;
+    }
+    .success {
+        background-color: #156415;
+    }
 
     /* other __________________*/
     .footer-menu-wrap, #primary {

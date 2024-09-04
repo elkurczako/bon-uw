@@ -10,11 +10,12 @@
  */
 $gtag_inserter = get_theme_mod('gtag_block', '');
 $gtag_body = get_theme_mod('gtag_body_block', '');
-// accessibility
+// accessibility panel
 $scheme_data = bon_get_color_scheme();
-$text_zoom = (isset($_COOKIE['ndZoom'])) ? htmlspecialchars($_COOKIE['ndZoom']) : '0';
+$text_zoom = bon_get_text_zoom();
 //end accessibility
 $color_styles = bon_get_theme_colors_css();
+
 
 add_filter( 'body_class', function( $classes ) {
 	$scheme_data = bon_get_color_scheme();
@@ -34,7 +35,7 @@ add_filter( 'body_class', function( $classes ) {
     ?>
 </head>
 
-<body <?php body_class(); ?>>
+<body <?php body_class(); ?> data-current-zoom="<?php echo $text_zoom; ?>">
 <?php wp_body_open(); ?>
 <div id="page" class="site">
 	<a class="skip-link screen-reader-text" href="#content"><?php esc_html_e( 'Skip to content', 'bon' ); ?></a>
