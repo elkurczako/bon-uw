@@ -1,6 +1,6 @@
 <?php
 /*
- * Projekty post type
+ * Smart box post type
  */
 
 function register_bon_smart_box_section() {

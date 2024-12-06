@@ -100,49 +100,83 @@ function smartpanel_composer_html( $post ) {
     $removeIco = '<svg width="32.454mm" height="21.573mm" version="1.1" viewBox="0 0 32.454 21.573" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"><path d="m23.67 3.2691a10.719 10.578 45 0 0-15.047-0.038003 10.719 10.578 45 0 0 0.13666 15.047 10.719 10.578 45 0 0 15.047 0.0877l0.0486-0.04933a10.719 10.578 45 0 0-0.18599-15.048zm-2.2794 2.3028a7.4359 7.3379 45 0 1 0.12862 10.438l-0.03362 0.03435a7.4359 7.3379 45 0 1-10.438-0.061025 7.4359 7.3379 45 0 1-0.095006-10.438 7.4359 7.3379 45 0 1 10.438 0.026675zm-0.81669 0.86784c-0.66006-0.66006-1.8915-0.49097-2.761 0.37856l-1.5855 1.5855-1.5855-1.5855c-0.86953-0.86953-2.1006-1.0383-2.7607-0.3782-0.66006 0.66006-0.4917 1.8915 0.37783 2.761l1.5855 1.5855-1.5855 1.5855c-0.86953 0.86953-1.0383 2.1006-0.3782 2.7607 0.66006 0.66006 1.8915 0.4917 2.761-0.37783l1.5855-1.5855 1.5855 1.5855c0.86953 0.86953 2.101 1.0379 2.761 0.37783 0.66006-0.66006 0.49134-1.8911-0.3782-2.7607l-1.5855-1.5855 1.5855-1.5855c0.86953-0.86953 1.0383-2.1013 0.3782-2.7614z" fill="#b12222" stroke-dashoffset=".37795" stroke-width=".25947"/></svg>';
     $addIco = '<svg width="32.454mm" height="21.573mm" version="1.1" viewBox="0 0 32.454 21.573" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"><path d="m26.805 10.734a10.719 10.578 90 0 0-10.613-10.667 10.719 10.578 90 0 0-10.543 10.736 10.719 10.578 90 0 0 10.578 10.702l0.06925-5.16e-4a10.719 10.578 90 0 0 10.509-10.772zm-3.2401 0.01655a7.3379 7.4359 0 0 1-7.2898 7.4717l-0.04806 5.16e-4a7.3379 7.4359 0 0 1-7.3376-7.4239 7.3379 7.4359 0 0 1 7.3136-7.448 7.3379 7.4359 0 0 1 7.3619 7.3996zm-1.1911 0.03617c0-0.93347-0.99032-1.6847-2.22-1.6846h-2.2422v-2.2422c0-1.2297-0.75116-2.2195-1.6847-2.2195-0.93347 0-1.6852 0.98981-1.6852 2.2195v2.2422h-2.2422c-1.2297 0-2.2195 0.75116-2.2195 1.6847 0 0.93346 0.98981 1.6852 2.2195 1.6852h2.2422v2.2422c0 1.2297 0.75173 2.2195 1.6852 2.2195 0.93347 0 1.6846-0.98978 1.6847-2.2195v-2.2422h2.2422c1.2297 0 2.22-0.75166 2.22-1.6852z" fill="#2271b1" stroke-dashoffset=".37795" stroke-width=".25947"/></svg>';
 	wp_nonce_field( 'bon_security', 'smartpanel_nonce' );
+    $slider_mode = get_post_meta($post->ID, 'slider_mode', true);
 	$configuration = get_the_content($post->ID);
     if ( $configuration ) {
-
 	    $configuration = unserialize( $configuration );
 	    $tab_count     = count( $configuration );
     } else {
         $configuration = array( "" => "");
 	    $tab_count = 1;
-    }
-
-	?>
+    } ?>
         <input type="hidden" name="tab-count" id="tab-count" value="<?php echo $tab_count; ?>">
 	<div id="tab-tool">
+        <label for="slider_mode" style="display: inline-flex;flex-direction: column;vertical-align: top;"><?php esc_html_e( 'Slider mode', 'bon' );?>
+        <div class="checkbox-switch">
+            <input type="checkbox" name="slider_mode" id="slider_mode" value="yes" <?php if ($slider_mode) echo 'checked';?> >
+            <span class="checkbox-slider square"></span>
+        </div>
+        </label>
 		<button id="add-new-tab"type="button" ><?php esc_html_e( 'Add New Tab', 'bon' );?><?php echo $addIco; ?></button>
         <button class="tab-shift" type="button" data-shift="left"><?php esc_html_e( 'Move left', 'bon' );?><?php printf($moveIco, 180); ?></button>
         <button class="tab-shift" type="button" data-shift="right"><?php esc_html_e( 'Move right', 'bon' );?><?php printf($moveIco, 0) ?></button>
         <button id="tab-remove" type="button"><?php esc_html_e( 'Remove this Tab', 'bon' ); ?><?php echo $removeIco; ?></button>
+        <span><?php esc_html_e( 'Shortcode for this Smart Panel (click to copy to clipboard)', 'bon' );?>:
+            <button type="button" style="width: unset;" onclick="(() => {
+                    const button = this;
+                    button.classList.add('shortcode-copied');
+                    navigator.clipboard.writeText(button.innerText).then(function() {
+                        const button = document.querySelector('.shortcode-copied');
+                        const response = document.createElement('SPAN');
+                        response.innerHTML = 'OK';
+                        response.style.color = 'darkgreen';
+                        response.style.fontWeight = '700';
+                        button.parentNode.insertBefore(response, button);
+                        button.classList.remove('shortcode-copied');
+                    });
+                })();">
+                [smart_panel panel_id=<?php echo $post->ID ?>]
+            </button>
+        </span>
     </div>
-	<div id="tablist" role="tablist" class="smart-panel" data-last-tab-no="<?php echo $tab_count; ?>" aria-label="<?php esc_html_e( 'Tab List', 'bon' );?>" aria-orientation="horizontal">
-        <?php
-        echo '<div id="tab-list">';
-        $tab_no = 1;
-        while ($tab_no <= $tab_count) {
-	        foreach ( $configuration as $tab => $tabpanel ) {
-		        echo '<a href="#" id="tab-'.$tab_no.'" class="tab" role="tab" aria-controls="tabpanel-'.$tab_no.'" aria-selected="false"><input type="text" name="tabtitle-'.$tab_no.'" value="'.$tab.'"></a>';
-                $tab_no++;
-	        }
-        }
+    <?php
+        // standard tab panel only in admin
+        echo '<div id="tablist" role="tablist" class="smart-panel" data-last-tab-no="<?php echo $tab_count; ?>" aria-label="' .  esc_html__( 'Tab List', 'bon' ) . '" aria-orientation="horizontal">';
+            echo '<div id="tab-list">';
+            $tab_no = 1;
+            while ($tab_no <= $tab_count) {
+                foreach ( $configuration as $tab => $tabpanel ) {
+                    echo '<a href="#" id="tab-'.$tab_no.'" class="tab" role="tab" aria-controls="tabpanel-'.$tab_no.'" aria-selected="false"><input type="text" name="tabtitle-'.$tab_no.'" value="'.$tab.'"></a>';
+                    $tab_no++;
+                }
+            }
+            echo '</div>';
+            $tab_no = 1;
+            $tab_title = ($slider_mode) ? esc_html__('Slide', 'bon') : esc_html__('Panel', 'bon');
+            while ($tab_no <= $tab_count) {
+                foreach ( $configuration as $tab => $tabpanel ) {
+                    $image = '';
+                    $image_ID = 0;
+                    $tab_content = (isset($tabpanel['content'])) ? $tabpanel['content'] : '';
+                    if (isset($tabpanel['image']) && $tabpanel['image'] !== 0) {
+                        $image_ID = $tabpanel['image'];
+                        $image = '<img class="custom_media_image"  alt="'. sprintf(esc_html_x('%1$s image', 'slide or tab image' ,'bon'), $tab_title.' '.$tab_no ).'" src="'.wp_get_attachment_image_url($image_ID, 'full').'" />';
+	                }
+                    echo '<div id="tabpanel-'.$tab_no.'" class="tabpanel" role="tabpanel" aria-labelledby="tab-'.$tab_no.'">';
+	                echo '<p class="tabpanel-image-controls">';
+                    echo '<label for="panel_image_id-'.$tab_no.'"><strong>' . sprintf(esc_html__('%1$s %2$d Image', 'bon'), $tab_title, $tab_no) . '</strong></label>';
+                    echo '<input type="hidden" id="panel_image_id-'.$tab_no.'" name="panel_image_id-'.$tab_no.'" class="custom_media_url" value="'.$image_ID.'">';
+                    echo '<input type="button" class="button button-secondary taxonomy_media_button" id="panel_media_button-'.$tab_no.'" name="taxonomy_media_button-'.$tab_no.'" value="' . esc_html__('Add Image', 'bon') . '">';
+                    echo '<input type="button" class="button button-secondary taxonomy_media_remove" id="panel_media_remove-'.$tab_no.'" name="taxonomy_media_remove-'.$tab_no.'" value="' . esc_html__('Remove Image', 'bon') . '">';
+	                echo '</p><p>';
+                    echo '<textarea id="tabeditor-'.$tab_no.'" name="tabeditor-'.$tab_no.'" cols="40" rows="20">'. $tab_content .'</textarea>';
+	                echo '<span class="panel_image_wrapper" id="panel_image_wrapper-'.$tab_no.'">'.$image.'</span></p>';
+                    echo '</div>';
+                    $tab_no++;
+                }
+            }
         echo '</div>';
-        $tab_no = 1;
-        while ($tab_no <= $tab_count) {
-	        foreach ( $configuration as $tab => $tabpanel ) {
-                echo '<div id="tabpanel-'.$tab_no.'" class="tabpanel" role="tabpanel" aria-labelledby="tab-'.$tab_no.'">';
-                echo '<p class="tabpanel-title" >Panel: tabpanel-'.$tab_no.'</p>';
-                echo '<textarea id="tabeditor-'.$tab_no.'" name="tabeditor-'.$tab_no.'" cols="80" rows="20">'.$tabpanel.'</textarea></p>';
-                echo '</div>';
-		        $tab_no++;
-	        }
-        }
-        ?>
-	</div>
-    <div id="temp-element"></div>
-<?php
+    echo '<div id="temp-element"></div>';
 }
 
 /**
@@ -183,8 +217,13 @@ function bon_save_smart_panel($post_id) {
 		        if ( strpos( $field, 'tabtitle-' ) === 0 ) {
 			        $tabId = substr( $field , 9 );
 			        if ( isset( $_POST[ 'tabeditor-' . $tabId ] ) ) {
-				        $tab_list[ sanitize_text_field( $value ) ] = wp_kses_post( $_POST[ 'tabeditor-' . $tabId ] );
+				        $tab_list[ sanitize_text_field( $value ) ]['content'] = wp_kses_post( $_POST[ 'tabeditor-' . $tabId ] );
 			        }
+                    if ( isset( $_POST[ 'panel_image_id-' . $tabId ] ) ) {
+				        $tab_list[ sanitize_text_field( $value ) ]['image'] = sanitize_key( $_POST[ 'panel_image_id-' . $tabId ] );
+			        } else {
+	                    $tab_list[ sanitize_text_field( $value ) ]['image'] = 0;
+                    }
 		        }
 	        }
 
@@ -196,5 +235,78 @@ function bon_save_smart_panel($post_id) {
                 'post_content'  => $post_content,
         ));
 		add_action('save_post', 'bon_save_smart_panel');
+        if (isset( $_POST['slider_mode'])) {
+            update_post_meta($post_id, 'slider_mode', true);
+        } else {
+	        update_post_meta($post_id, 'slider_mode', false);
+        }
 	}
 }
+
+/**
+ * Enqueue the media library
+ */
+add_action('admin_enqueue_scripts', 'cewis_load_media');
+function cewis_load_media()
+{
+	wp_enqueue_media();
+}
+
+/**
+ * Add admin script to handle media selection
+ */
+add_action('admin_footer', 'bon_add_custom_media_script');
+function bon_add_custom_media_script()
+{ ?>
+    <script>jQuery( function ($) {
+            function taxonomyMediaUpload(buttonClass) {
+                let customMedia = true,
+                    originalAttachment = wp.media.editor.send.attachment;
+                $('body').on('click', buttonClass, function (e) {
+                    const buttonId = '#' + $(this).attr('id');
+                    //var sendAttachment = wp.media.editor.send.attachment;
+                    const button = $(buttonId);
+                    customMedia = true;
+                    wp.media.editor.send.attachment = function (props, attachment) {
+                        if (customMedia) {
+                            const currentPanel = document.querySelector('.tabpanel.active');
+                            const imageID = currentPanel.querySelector('input[id^="panel_media_button"]').previousElementSibling;
+                            const panelID = imageID.id.slice(-1);
+                            $(imageID).val(attachment.id);
+                            const wrapper = document.querySelector('#panel_image_wrapper-' + panelID);
+                            $(wrapper).html('<img class="custom_media_image" src="" alt="" />');
+                            $(wrapper.querySelector('.custom_media_image')).attr('src', attachment.url).css('display', 'block');
+                        } else {
+                            return originalAttachment.apply(buttonId, [props, attachment]);
+                        }
+                    }
+                    wp.media.editor.open(button);
+                    return false;
+                });
+            }
+
+            taxonomyMediaUpload('.taxonomy_media_button.button');
+
+            $('body').on('click', '.taxonomy_media_remove', function (e) {
+                const removeBtn = e.target;
+                const imageID = removeBtn.parentNode.querySelector('[type="hidden"]');
+                const panelID = imageID.id.slice(-1);
+
+                $(imageID).val('');
+                $('#panel_image_wrapper-' + panelID).html('<img class="custom_media_image"  alt="" src="" />');
+            });
+
+            $(document).ajaxComplete(function (event, xhr, settings) {
+                const currentPanel = document.querySelector('.tabpanel.active');
+                const queryStringArr = settings.data.split('&');
+                if ($.inArray('action=add-tag', queryStringArr) !== -1) {
+                    const xml = xhr.responseXML;
+                    let $response = $(xml).find('term_id').text();
+                    if ($response !== "") {
+                        $( currentPanel.id + ' .panel_image_wrapper').html('');
+                    }
+                }
+            });
+        });</script> <?php
+}
+

@@ -1,0 +1,1 @@
+console.log("bon-persons-bon-persons block JavaScript loaded");

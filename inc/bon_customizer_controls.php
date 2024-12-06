@@ -30,6 +30,8 @@ function bon_customizer_enqueue() {
  */
 class BonLayout extends WP_Customize_Control {
 	public $type = 'bon_layout';
+
+
 	/**
 	 * Render the control's content.
 	 */

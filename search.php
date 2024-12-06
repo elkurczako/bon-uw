@@ -12,7 +12,7 @@ the_breadcrumb();
 $content_width = (! is_active_sidebar('sidebar-1')) ? 'full-width' : '';
 echo '<div id="primary" class="container site-main ">';
 echo '<main id="content" tabindex="-1" class="' . $content_width . '">';
-		if ( have_posts() ) : ?>
+		if ( have_posts() ) :?>
 
             <header class="archive-header no-thumbnail">
 				<h1 class="page-title">
@@ -44,7 +44,7 @@ echo '<main id="content" tabindex="-1" class="' . $content_width . '">';
 				/* Start the Loop */
 				while ( have_posts() ) :
 					the_post();
-					get_template_part( 'template-parts/content', 'search' );
+					get_template_part( 'template-parts/content', 'archive' );
 				endwhile; ?>
             </div>
 			<?php

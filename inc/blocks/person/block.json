@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "bon/bon-persons",
+  "version": "0.1.0",
+  "title": "Person Profile",
+  "category": "widgets",
+  "icon": "businessperson",
+  "description": "Displays person profile for UW-BON theme",
+  "example": {},
+  "supports": {
+    "html": false
+  },
+  "textdomain": "bon",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "viewScript": "file:./view.js",
+  "attributes": {
+    "personAvatar": {
+      "type": "integer",
+      "default": false
+    },
+    "personName": {
+      "type": "string",
+      "default": ""
+    },
+    "personPosition": {
+      "type": "string",
+      "default": ""
+    },
+    "pesrsonEmail": {
+      "type": "string",
+      "default": ""
+    },
+    "pesrsonTel": {
+      "type": "string",
+      "default": ""
+    }
+  }
+}

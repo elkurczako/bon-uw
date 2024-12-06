@@ -1,8 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BON UW\n"
-"POT-Creation-Date: 2024-09-02 10:53+0200\n"
-"PO-Revision-Date: 2024-09-02 10:55+0200\n"
+"Project-Id-Version: BON-UW\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/bon-uw\n"
+"POT-Creation-Date: 2024-12-03 15:01+0100\n"
+"PO-Revision-Date: 2024-12-04 15:42+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: pl_PL\n"
@@ -42,152 +43,185 @@ msgstr ""
 "Żadna strona nie znajduje się pod tym adresem. Sprawdź, czy wpisany adres "
 "jest poprawny, lub skorzystaj z wyszukiwarki."
 
+#: footer.php:17 footer.php:29
+msgid "bottom menu"
+msgstr "menu dolne"
+
 #: functions.php:30
 msgid "Primary"
 msgstr "Podstawowy"
 
-#: functions.php:31
+#: functions.php:31 functions.php:32
 msgid "Bottom"
 msgstr "Dolny"
 
-#: functions.php:95
+#: functions.php:97
 msgid "Sidebar"
 msgstr "Pasek boczny"
 
-#: functions.php:97 functions.php:108 functions.php:119 functions.php:130
-#: functions.php:141
+#: functions.php:99 functions.php:110 functions.php:121 functions.php:132
+#: functions.php:143
 msgid "Add widgets here."
 msgstr "Tutaj dodaj widgety."
 
-#: functions.php:106
+#: functions.php:108
 msgid "Footer address"
 msgstr "Adres w stopce"
 
-#: functions.php:117
+#: functions.php:119
 msgid "Footer left"
 msgstr "Stopka lewa"
 
-#: functions.php:128
+#: functions.php:130
 msgid "Footer center"
 msgstr "Stopka środek"
 
-#: functions.php:139
+#: functions.php:141
 msgid "Footer right"
 msgstr "Stopka prawa"
 
-#: functions.php:157
+#: functions.php:167
 msgid "Close Accessibility Tools"
 msgstr "Zamknij narzędzia dostępności"
 
-#: functions.php:158 inc/accessibility.php:9
+#: functions.php:168 inc/accessibility.php:10
 msgid "Open Accessibility Tools"
 msgstr "Otwórz narzędzia dostępności"
 
-#: functions.php:159
+#: functions.php:169
 msgid "active"
 msgstr "aktywny"
 
-#: functions.php:185
+#: functions.php:172
+msgctxt "News section - like All News, ajax string"
+msgid "All "
+msgstr "Wszystkie "
+
+#: functions.php:173
+msgctxt "News section - like All News, ajax string"
+msgid "Loading "
+msgstr "Ładowanie "
+
+#: functions.php:176
+msgid "file format"
+msgstr "format pliku"
+
+#: functions.php:177
+msgid "file size"
+msgstr "wielkość pliku"
+
+#: functions.php:205
 msgid "Move Box to left"
 msgstr "Przesuń Box w lewo"
 
-#: functions.php:186
+#: functions.php:206
 msgid "Move Box to right"
 msgstr "Przesuń Box w prawo"
 
-#: functions.php:187
+#: functions.php:207
 msgid "Remove Box"
 msgstr "Usuń Box"
 
-#: functions.php:188
+#: functions.php:208
 msgid "Edit Box"
 msgstr "Edytuj Smart-Box"
 
-#: functions.php:189 inc/bon_smart_box_section_post_type.php:128
+#: functions.php:209 inc/bon_smart_box_section_post_type.php:128
+#: inc/bon_smart_panel_post_type.php:171
 msgid "Add Image"
 msgstr "Dodaj obrazek"
 
-#: functions.php:190 inc/bon_smart_box_section_post_type.php:130
+#: functions.php:210 inc/bon_smart_box_section_post_type.php:130
+#: inc/bon_smart_panel_post_type.php:172
 msgid "Remove Image"
 msgstr "Usuń obrazek"
 
-#: functions.php:191
+#: functions.php:211
 msgid "Add text here"
 msgstr "Tutaj dodaj tekst."
 
-#: functions.php:194
+#: functions.php:214
 msgid "Image not found"
 msgstr "Nie znaleziono obrazu"
 
-#: functions.php:292
+#: functions.php:369
 msgid "Read More"
 msgstr "Czytaj dalej"
 
-#: functions.php:309
+#: functions.php:387
 msgid "Breadcrumbs"
 msgstr "Okruszki"
 
-#: functions.php:312
-msgid "Home Page"
-msgstr "Strona główna"
+#: functions.php:390
+msgid "You are here:"
+msgstr "Jesteś tutaj:"
 
-#: functions.php:344 functions.php:348 functions.php:352
+#: functions.php:422 functions.php:426 functions.php:430
 #, php-format
 msgid "%s"
 msgstr "%s"
 
-#: functions.php:348
+#: functions.php:426
 msgctxt "monthly archives date format"
 msgid "F Y"
 msgstr "Y M"
 
-#: functions.php:352
+#: functions.php:430
 msgctxt "yearly archives date format"
 msgid "Y"
 msgstr "Y"
 
-#: functions.php:371
+#: functions.php:434
+msgid "Content tagged with"
+msgstr "Treści z tagiem"
+
+#: functions.php:437
+#, php-format
+msgid "\"%s\""
+msgstr ""
+
+#: functions.php:457
 msgid "Search results"
 msgstr "Wyniki wyszukiwania"
 
-#: functions.php:533 template-parts/content-page.php:28
-#: template-parts/content.php:61
+#: functions.php:619 template-parts/content-page.php:28
+#: template-parts/content.php:71
 msgid "Pages:"
 msgstr "Strony:"
 
-#: functions.php:535
+#: functions.php:621
 msgid "Page "
 msgstr "Strona "
 
-#: functions.php:540
+#: functions.php:626
 msgid "Next Page"
 msgstr "Następna strona"
 
-#: functions.php:541
+#: functions.php:627
 msgid "Previous Page"
 msgstr "Poprzednia strona"
 
-#: functions.php:552
+#: functions.php:641
 msgid "Pages"
 msgstr "Strony"
 
-#: functions.php:560
+#: functions.php:649
 msgid "Page"
 msgstr "Strona"
 
-#: header.php:40
+#: header.php:41
 msgid "Skip to content"
 msgstr "Skocz do treści"
 
-#: header.php:41
+#: header.php:42
 msgid "Skip to main menu"
 msgstr "Skocz do menu"
 
-#: header.php:51 header.php:55
+#: header.php:52 header.php:56
 msgid " Home page"
 msgstr " Strona główna"
 
-#: header.php:74 header.php:79
+#: header.php:80 header.php:85
 msgid "Primary Menu"
 msgstr "Menu Główne"
 
@@ -199,42 +233,50 @@ msgstr "Wszystkie wpisy"
 msgid "double tap to open"
 msgstr "podwójne stuknięcie otwiera link"
 
-#: inc/BON_Nav_Walker.php:59
+#: inc/BON_Nav_Walker.php:60
 #, php-format
 msgid "Expand %1$s"
 msgstr "Rozwiń %1$s"
 
-#: inc/accessibility.php:16
-msgid "Color Scheme"
-msgstr "Schemat kolorów"
+#: inc/accessibility.php:15
+msgid "Zoom: "
+msgstr "Powiększenie: "
 
-#: inc/accessibility.php:22
-msgid "System"
-msgstr "Systemowy"
-
-#: inc/accessibility.php:28
-msgid "Light"
-msgstr "Jasny"
-
-#: inc/accessibility.php:34
-msgid "Dark"
-msgstr "Ciemny"
-
-#: inc/accessibility.php:40
-msgid "Contrast"
-msgstr "Kontrastowy"
-
-#: inc/accessibility.php:47
+#: inc/accessibility.php:20
 msgid "Increase font size"
 msgstr "Powiększ czcionkę"
 
-#: inc/accessibility.php:53
-msgid "Default font size"
-msgstr "Domyślny rozmiar czcionki"
+#: inc/accessibility.php:26
+msgid "Default font size – 16px"
+msgstr "Domyślny rozmiar czcionki – 16px"
 
-#: inc/accessibility.php:59
+#: inc/accessibility.php:32
 msgid "Decrease font size"
 msgstr "Zmniejsz czcionkę"
+
+#: inc/accessibility.php:35
+msgid "Color Scheme"
+msgstr "Schemat kolorów"
+
+#: inc/accessibility.php:41
+msgid "System – default"
+msgstr "Domyślny – systemowy"
+
+#: inc/accessibility.php:47
+msgid "Light"
+msgstr "Jasny"
+
+#: inc/accessibility.php:53
+msgid "Dark"
+msgstr "Ciemny"
+
+#: inc/accessibility.php:59
+msgid "Contrast"
+msgstr "Kontrastowy (żółty na niebieskim)"
+
+#: inc/accessibility.php:66
+msgid "Reset Settings"
+msgstr "Przywróć ustawienia domyślne"
 
 #: inc/bon_customizer_colors.php:5
 msgid "Theme color settings"
@@ -288,31 +330,31 @@ msgstr "Kolor używany dla tła sekcji i paneli"
 msgid "Site background - default transparent "
 msgstr "Tło witryny - domyślnie przezroczyste"
 
-#: inc/bon_customizer_controls.php:48
+#: inc/bon_customizer_controls.php:51
 msgid "header"
 msgstr "nagłówek strony"
 
-#: inc/bon_customizer_controls.php:53
+#: inc/bon_customizer_controls.php:56
 msgid "page content"
 msgstr "treść strony"
 
-#: inc/bon_customizer_controls.php:54
+#: inc/bon_customizer_controls.php:57
 msgid "navigation boxes"
 msgstr "panele nawigacji"
 
-#: inc/bon_customizer_controls.php:55
+#: inc/bon_customizer_controls.php:58
 msgid "promotion"
 msgstr "promocja"
 
-#: inc/bon_customizer_controls.php:56
+#: inc/bon_customizer_controls.php:59
 msgid "latest posts"
 msgstr "ostatnie wpisy"
 
-#: inc/bon_customizer_controls.php:57
+#: inc/bon_customizer_controls.php:60
 msgid "link panel"
 msgstr "panel linków"
 
-#: inc/bon_customizer_controls.php:67
+#: inc/bon_customizer_controls.php:70
 msgid "footer"
 msgstr "stopka strony"
 
@@ -335,69 +377,143 @@ msgstr ""
 "główna."
 
 #: inc/bon_customizer_theme_components.php:34
-#: inc/bon_customizer_theme_components.php:105
-#: inc/bon_customizer_theme_components.php:179
-#: inc/bon_customizer_theme_components.php:252
-#: inc/bon_customizer_theme_components.php:355
-msgid "Narrow Layout"
-msgstr "Wąski układ"
+#: inc/bon_customizer_theme_components.php:106
+#: inc/bon_customizer_theme_components.php:181
+#: inc/bon_customizer_theme_components.php:279
+#: inc/bon_customizer_theme_components.php:403
+msgid "Layout Width"
+msgstr "Szerokość sekcji"
 
 #: inc/bon_customizer_theme_components.php:35
-#: inc/bon_customizer_theme_components.php:106
-#: inc/bon_customizer_theme_components.php:180
-#: inc/bon_customizer_theme_components.php:253
-#: inc/bon_customizer_theme_components.php:356
-msgid "Half width on wider screens."
-msgstr "Połowa szerokości na szerszych ekranach."
+#: inc/bon_customizer_theme_components.php:107
+#: inc/bon_customizer_theme_components.php:182
+#: inc/bon_customizer_theme_components.php:280
+#: inc/bon_customizer_theme_components.php:404
+msgid "Half content width, full content width  or fullscreen on wider screens."
+msgstr ""
+"Połowa szerokości treści, pełna szerokość treści lub pełny ekran na "
+"szerszych ekranach."
 
-#: inc/bon_customizer_theme_components.php:46
+#: inc/bon_customizer_theme_components.php:38
+#: inc/bon_customizer_theme_components.php:110
+#: inc/bon_customizer_theme_components.php:185
+#: inc/bon_customizer_theme_components.php:283
+#: inc/bon_customizer_theme_components.php:407
+msgid "Narrow"
+msgstr "Wąski układ"
+
+#: inc/bon_customizer_theme_components.php:38
+#: inc/bon_customizer_theme_components.php:110
+#: inc/bon_customizer_theme_components.php:185
+#: inc/bon_customizer_theme_components.php:283
+#: inc/bon_customizer_theme_components.php:407
+msgid "Content"
+msgstr "Szerokość Treści"
+
+#: inc/bon_customizer_theme_components.php:38
+#: inc/bon_customizer_theme_components.php:110
+#: inc/bon_customizer_theme_components.php:185
+#: inc/bon_customizer_theme_components.php:283
+#: inc/bon_customizer_theme_components.php:407
+msgid "Fullscreen"
+msgstr "Pełny ekran"
+
+#: inc/bon_customizer_theme_components.php:47
 msgid "Promo sections"
 msgstr "Sekcje promocyjne"
 
-#: inc/bon_customizer_theme_components.php:47
+#: inc/bon_customizer_theme_components.php:48
 msgid "Promo sections are just posts for displaying within the content."
 msgstr ""
 "Sekcje promocyjne to po prostu wpisy do wyświetlania w treści innych wpisów "
 "lub stron."
 
-#: inc/bon_customizer_theme_components.php:62
+#: inc/bon_customizer_theme_components.php:63
 msgid "Enable Promo section on home page"
 msgstr "Włącz sekcję Promocji na stronie głównej"
 
-#: inc/bon_customizer_theme_components.php:75
+#: inc/bon_customizer_theme_components.php:76
 msgid "choose promo section"
 msgstr "wybierz sekcję promocyjną"
 
-#: inc/bon_customizer_theme_components.php:88
+#: inc/bon_customizer_theme_components.php:89
 msgid "Select home Promo section"
 msgstr "Wybierz sekcję Promocyjną na stronie głównej"
 
-#: inc/bon_customizer_theme_components.php:120
+#: inc/bon_customizer_theme_components.php:122
 msgid "Smart Box sections"
 msgstr "Sekcje Smart-Boxów"
 
-#: inc/bon_customizer_theme_components.php:121
+#: inc/bon_customizer_theme_components.php:123
 msgid "Smart-Box Section is a grid of links with short texts and images."
 msgstr "Sekcja Smart-Box to siatka linków z krótkimi tekstami i obrazkami."
 
-#: inc/bon_customizer_theme_components.php:136
+#: inc/bon_customizer_theme_components.php:138
 msgid "Enable Smart-Box section on home page"
 msgstr "Włącz sekcję Smart-Boxów na stronie głównej"
 
-#: inc/bon_customizer_theme_components.php:148
+#: inc/bon_customizer_theme_components.php:150
 msgid "choose Smart Box section"
 msgstr "wybierz sekcję Smart Box"
 
-#: inc/bon_customizer_theme_components.php:161
+#: inc/bon_customizer_theme_components.php:163
 msgid "Select home Smart Box component"
 msgstr "Wybierz Smart Box na stronie głównej"
 
-#: inc/bon_customizer_theme_components.php:193
+#: inc/bon_customizer_theme_components.php:200
+#: inc/bon_customizer_theme_components.php:298
+#: inc/bon_customizer_theme_components.php:421
+msgid "Background Color"
+msgstr "Kolor tła"
+
+#: inc/bon_customizer_theme_components.php:201
+#: inc/bon_customizer_theme_components.php:299
+#: inc/bon_customizer_theme_components.php:422
+msgid ""
+"Section background. Determines text color. Default is transparent. See "
+"actual colors in Theme colors section. Main color adds some decoration "
+"outside the content area. "
+msgstr ""
+"Tło sekcji. Określa kolor tekstu. Domyślnie jest przezroczysty. Zobacz "
+"rzeczywiste kolory w sekcji Kolory motywu. Główny kolor dodaje dekorację "
+"poza obszarem treści."
+
+#: inc/bon_customizer_theme_components.php:204
+#: inc/bon_customizer_theme_components.php:302
+#: inc/bon_customizer_theme_components.php:425
+msgid "Default (transparent)"
+msgstr "Domyślny (przezroczysty)"
+
+#: inc/bon_customizer_theme_components.php:204
+#: inc/bon_customizer_theme_components.php:302
+#: inc/bon_customizer_theme_components.php:425
+msgid "White"
+msgstr "Biały"
+
+#: inc/bon_customizer_theme_components.php:204
+#: inc/bon_customizer_theme_components.php:302
+#: inc/bon_customizer_theme_components.php:425
+msgid "Light color "
+msgstr "Kolor jasny"
+
+#: inc/bon_customizer_theme_components.php:204
+#: inc/bon_customizer_theme_components.php:302
+#: inc/bon_customizer_theme_components.php:425
+msgid "Accent color"
+msgstr "Kolor wyróżnień"
+
+#: inc/bon_customizer_theme_components.php:204
+#: inc/bon_customizer_theme_components.php:302
+#: inc/bon_customizer_theme_components.php:425
+msgid "Main color"
+msgstr "Kolor główny"
+
+#: inc/bon_customizer_theme_components.php:220
 #: inc/bon_smart_panel_post_type.php:15 inc/bon_smart_panel_post_type.php:48
 msgid "Smart Panels"
 msgstr "Zakładki"
 
-#: inc/bon_customizer_theme_components.php:194
+#: inc/bon_customizer_theme_components.php:221
 msgid ""
 "Smart Panels are sections with tabbed interface. They are fully compliant "
 "with Accessibility Guidelines"
@@ -405,42 +521,42 @@ msgstr ""
 "Zakładki to sekcje z interfejsem podzielonym na zakładki. Są w pełni zgodne "
 "z wytycznymi dotyczącymi dostępności"
 
-#: inc/bon_customizer_theme_components.php:209
+#: inc/bon_customizer_theme_components.php:236
 msgid "Enable Smart Panels section on home page"
 msgstr "Włącz sekcję Zakładek na stronie głównej"
 
-#: inc/bon_customizer_theme_components.php:221
+#: inc/bon_customizer_theme_components.php:248
 msgid "choose Smart Panel"
 msgstr "wybierz sekcję Zakładek"
 
-#: inc/bon_customizer_theme_components.php:234
+#: inc/bon_customizer_theme_components.php:261
 msgid "Select home Smart Panel component"
 msgstr "Wybierz Zakładki na stronie głównej"
 
-#: inc/bon_customizer_theme_components.php:266
+#: inc/bon_customizer_theme_components.php:314
 msgid "News Section"
 msgstr "Sekcja aktualności"
 
-#: inc/bon_customizer_theme_components.php:267
+#: inc/bon_customizer_theme_components.php:315
 msgid "News section lets you display number of posts from selected categories."
 msgstr ""
 "Sekcja aktualności pozwala wyświetlić ustaloną liczbę wpisów z wybranych "
 "kategorii."
 
-#: inc/bon_customizer_theme_components.php:282
+#: inc/bon_customizer_theme_components.php:330
 msgid "Enable the News Section section on home page"
 msgstr "Włącz sekcję Aktualności na stronie głównej"
 
-#: inc/bon_customizer_theme_components.php:294
+#: inc/bon_customizer_theme_components.php:342
 msgid "choose categories"
 msgstr "wybierz kategorie"
 
-#: inc/bon_customizer_theme_components.php:306
+#: inc/bon_customizer_theme_components.php:354
 msgid "Select post categories displayed in home page News section."
 msgstr ""
 "Wybierz kategorie wpisów wyświetlane w sekcji Aktualności na stronie głównej."
 
-#: inc/bon_customizer_theme_components.php:307
+#: inc/bon_customizer_theme_components.php:355
 msgid ""
 "You can select multiple categories by holding Ctrl+Space keys. Post category "
 "names will be displayed on hover over the post thumbnail."
@@ -448,11 +564,11 @@ msgstr ""
 "Możesz wybrać wiele kategorii, naciskając klawisze Ctrl+Spacja. Nazwy "
 "kategorii będą wyświetlane po najechaniu kursorem na obrazek."
 
-#: inc/bon_customizer_theme_components.php:324
+#: inc/bon_customizer_theme_components.php:372
 msgid "Number of posts in home page News."
 msgstr "Liczba wpisów wj Aktualnościach na stronie głównej."
 
-#: inc/bon_customizer_theme_components.php:339
+#: inc/bon_customizer_theme_components.php:387
 msgid "Number of columns in grid view on home page."
 msgstr "Liczba kolumn w widoku siatki na stronie głównej."
 
@@ -504,15 +620,124 @@ msgstr "Obraz strony błędu 404:"
 msgid "Adds custom image to 404 page content header. "
 msgstr "Dodaje własny obrazek do nagłówka treści strony 404. "
 
-#: inc/bon_latest_posts.php:23
-msgid "Latest News"
-msgstr "Aktualności"
+#: inc/bon_person_post_type.php:8 inc/bon_person_post_type.php:43
+msgid "Persons"
+msgstr "Osoby"
 
-#: inc/bon_latest_posts.php:85
-#, php-format
-msgctxt "Category name from News section - like All News"
-msgid "All %s"
-msgstr "Wszystkie %s"
+#: inc/bon_person_post_type.php:9
+msgid "Person"
+msgstr "Osoba"
+
+#: inc/bon_person_post_type.php:10
+msgid "Person Profiles"
+msgstr "Profile osób"
+
+#: inc/bon_person_post_type.php:11
+msgid "All Persons"
+msgstr "Wszystkie osoby"
+
+#: inc/bon_person_post_type.php:12 inc/bon_projects_post_type.php:17
+#: inc/bon_promo_post_type.php:17 inc/bon_smart_box_section_post_type.php:17
+#: inc/bon_smart_panel_post_type.php:17
+msgid "New"
+msgstr "Nowy"
+
+#: inc/bon_person_post_type.php:13 inc/bon_person_post_type.php:15
+#: inc/bon_person_post_type.php:33
+msgid "New Person"
+msgstr "Nowa osoba"
+
+#: inc/bon_person_post_type.php:14
+msgid "Edit Person"
+msgstr "Edytuj osobę"
+
+#: inc/bon_person_post_type.php:16
+msgid "View Person"
+msgstr "Wyświetl osobę"
+
+#: inc/bon_person_post_type.php:17
+msgid "View Persons"
+msgstr "Zobacz osoby"
+
+#: inc/bon_person_post_type.php:18
+msgid "Search Persons"
+msgstr "Szukaj wśród osób"
+
+#: inc/bon_person_post_type.php:19
+msgid "No Person found"
+msgstr "Nie znaleziono osoby"
+
+#: inc/bon_person_post_type.php:20
+msgid "No Person found in trash"
+msgstr "Nie znaleziono Osoby w koszu"
+
+#: inc/bon_person_post_type.php:21 inc/bon_person_post_type.php:39
+msgid "Parent Person:"
+msgstr "Nadrzędna osoba"
+
+#: inc/bon_person_post_type.php:22
+msgid "Person Portrait"
+msgstr "Portret osoby"
+
+#: inc/bon_person_post_type.php:23
+msgid "Set Person Portrait"
+msgstr "Ustaw Portret osoby"
+
+#: inc/bon_person_post_type.php:24
+msgid "Delete Person Portrait"
+msgstr "Usuń portret osoby"
+
+#: inc/bon_person_post_type.php:25
+msgid "Use as Person Portrait"
+msgstr "Użyj jako portretu osoby"
+
+#: inc/bon_person_post_type.php:26
+msgid "Person Archives"
+msgstr "Archiwum osób"
+
+#: inc/bon_person_post_type.php:27
+msgid "Insert into Person"
+msgstr "Wstaw do Osoby"
+
+#: inc/bon_person_post_type.php:28
+msgid "Uploaded to this Person"
+msgstr "Przesłane do tej osoby"
+
+#: inc/bon_person_post_type.php:29
+msgid "Filter Persons List"
+msgstr "Filtruj listę osób"
+
+#: inc/bon_person_post_type.php:30
+msgid "Persons List Navigation"
+msgstr "Nawigacja po liście osób"
+
+#: inc/bon_person_post_type.php:31
+msgid "Persons List"
+msgstr "Lista osób"
+
+#: inc/bon_person_post_type.php:32
+msgid "Person Attributes"
+msgstr "Atrybuty osoby"
+
+#: inc/bon_person_post_type.php:34
+msgid "Person published"
+msgstr "Osoba opublikowana"
+
+#: inc/bon_person_post_type.php:35
+msgid "Private Person published"
+msgstr "Osoba prywatna opublikowała"
+
+#: inc/bon_person_post_type.php:36
+msgid "Person saved as draft"
+msgstr "Osoba zapisana jako wersja robocza"
+
+#: inc/bon_person_post_type.php:37
+msgid "Person scheduled"
+msgstr "Zaplanowana osoba"
+
+#: inc/bon_person_post_type.php:38
+msgid "Person updated."
+msgstr "Osoba zaktualizowana."
 
 #: inc/bon_projects_post_type.php:13 inc/bon_projects_post_type.php:48
 msgid "Projects"
@@ -529,12 +754,6 @@ msgstr "Logo projektowe"
 #: inc/bon_projects_post_type.php:16
 msgid "All Projects"
 msgstr "Wszystkie projekty"
-
-#: inc/bon_projects_post_type.php:17 inc/bon_promo_post_type.php:17
-#: inc/bon_smart_box_section_post_type.php:17
-#: inc/bon_smart_panel_post_type.php:17
-msgid "New"
-msgstr "Nowy"
 
 #: inc/bon_projects_post_type.php:18 inc/bon_projects_post_type.php:20
 #: inc/bon_projects_post_type.php:38
@@ -895,6 +1114,7 @@ msgid "Add Smart-Box"
 msgstr "Dodaj Smart-Box"
 
 #: inc/bon_smart_panel_post_type.php:13 inc/bon_smart_panel_post_type.php:14
+#: inc/shortcodes/bon_smart_panels.php:40
 msgid "Smart Panel"
 msgstr "Zakładki"
 
@@ -1007,25 +1227,52 @@ msgstr "Zakładki - interfejs z zakładkami"
 msgid "Tab Panel Composer"
 msgstr "Konfigurator zakładek"
 
-#: inc/bon_smart_panel_post_type.php:116
+#: inc/bon_smart_panel_post_type.php:114
+msgid "Slider mode"
+msgstr "Pokaz slajdów"
+
+#: inc/bon_smart_panel_post_type.php:120
 msgid "Add New Tab"
 msgstr "Dodaj nową zakładkę"
 
-#: inc/bon_smart_panel_post_type.php:117
+#: inc/bon_smart_panel_post_type.php:121
 msgid "Move left"
 msgstr "Przesuń w lewo"
 
-#: inc/bon_smart_panel_post_type.php:118
+#: inc/bon_smart_panel_post_type.php:122
 msgid "Move right"
 msgstr "Przesuń w prawo"
 
-#: inc/bon_smart_panel_post_type.php:119
+#: inc/bon_smart_panel_post_type.php:123
 msgid "Remove this Tab"
 msgstr "Usuń tę zakładkę"
 
-#: inc/bon_smart_panel_post_type.php:121
+#: inc/bon_smart_panel_post_type.php:124
+msgid "Shortcode for this Smart Panel (click to copy to clipboard)"
+msgstr "Shortcode dla tych zakładek (kliknij, aby skopiować do schowka)"
+
+#: inc/bon_smart_panel_post_type.php:144
 msgid "Tab List"
 msgstr "Lista zakładek"
+
+#: inc/bon_smart_panel_post_type.php:155
+msgid "Slide"
+msgstr "Slajd"
+
+#: inc/bon_smart_panel_post_type.php:155
+msgid "Panel"
+msgstr "ZakładkiŹ"
+
+#: inc/bon_smart_panel_post_type.php:165
+#, php-format
+msgctxt "slide or tab image"
+msgid "%1$s image"
+msgstr "obraz %1$s"
+
+#: inc/bon_smart_panel_post_type.php:169
+#, php-format
+msgid "%1$s %2$d Image"
+msgstr "%1$s %2$d Obraz"
 
 #: inc/bon_theme_functions.php:17
 msgid "Display list of child pages"
@@ -1175,14 +1422,6 @@ msgid "Tree of Child / Sibling pages for currently displayed page."
 msgstr ""
 "Drzewo stron podrzędnych lub równorzędnych dla aktualnie wyświetlanej strony."
 
-#: inc/bon_widgets.php:136
-msgid "New title"
-msgstr "Nowy tytuł"
-
-#: inc/bon_widgets.php:140
-msgid "Title:"
-msgstr "Tytuł:"
-
 #: inc/custom-header.php:85
 #, php-format
 msgid "%s language"
@@ -1236,6 +1475,79 @@ msgstr "Własny kod Google w HEAD"
 msgid "Custom Google code in BODY"
 msgstr "Własny kod Google w BODY"
 
+#: inc/shortcodes/bon_latest_posts.php:23
+msgid "Latest News"
+msgstr "Aktualności"
+
+#: inc/shortcodes/bon_latest_posts.php:69
+#, php-format
+msgctxt "Category name from News section - like All News"
+msgid "All %s"
+msgstr "Wszystkie %s"
+
+#: inc/shortcodes/bon_latest_posts.php:71
+msgid "Choose Category"
+msgstr "Wybierz kategorię"
+
+#: inc/shortcodes/bon_latest_posts.php:76
+#, php-format
+msgctxt "Category name for News section categories selector"
+msgid "%s"
+msgstr "%s"
+
+#: inc/shortcodes/bon_latest_posts.php:112
+msgid "Invalid category ID"
+msgstr "Nieprawidłowy identyfikator kategorii"
+
+#: inc/shortcodes/bon_smart_boxes.php:13
+msgid "Smart Boxes Section with given ID not found"
+msgstr "Nie znaleziono sekcji Smart Boxes o podanym identyfikatorze"
+
+#: inc/shortcodes/bon_smart_boxes.php:14
+msgid ""
+"Create at least one Smart Boxes section in WordPress Admin, Choose which one "
+"to display here in shortcode or block or Customizer screen. The shortcode "
+"should contain \"box_id\" argument, like: \"[smart_boxes box_id=POST_ID]\"."
+msgstr ""
+"Utwórz co najmniej jedną sekcję Smart Boxes w panelu administracji "
+"WordPress. Wybierz, która z nich ma być wyświetlana tutaj jako shortcode, "
+"bloku lub ekranie Dostosuj. Shortcode powinien zawierać argument \"box_id\", "
+"np: \"[smart_boxes box_id=POST_ID]\"."
+
+#. translators: %s: Name of current post. Only visible to screen readers
+#: inc/shortcodes/bon_smart_boxes.php:53
+#, php-format
+msgid "Edit smart boxes <span class=\"screen-reader-text\">%s</span>"
+msgstr "Edytuj Smart-Boxy <span class=\"screen-reader-text\">%s</span>"
+
+#: inc/shortcodes/bon_smart_panels.php:15
+#: template-parts/section-smart-panel.php:25
+msgid "No Smart Panel section set"
+msgstr "Nie ustawiono sekcji Smart Panel"
+
+#: inc/shortcodes/bon_smart_panels.php:16
+#: template-parts/section-smart-panel.php:26
+msgid ""
+"Create at least one Smart Panel section in WordPress Admin, Choose which one "
+"to display here in Customize menu. "
+msgstr ""
+"Utwórz co najmniej jedną sekcję Smart Panel w administracji WordPress. "
+"Wybierz, która ma tutaj być wyświetlana w menu Dostosuj."
+
+#: inc/shortcodes/bon_smart_panels.php:40
+msgid "Slider"
+msgstr "pokaz slajdów"
+
+#. translators: %s: Name of current post. Only visible to screen readers
+#: inc/shortcodes/bon_smart_panels.php:46
+#, php-format
+msgid "Edit %1$s <span class=\"screen-reader-text\">%2$s</span>"
+msgstr "Edytuj %1$s <span class=\"screen-reader-text\">%2$s</span>"
+
+#: inc/shortcodes/bon_smart_panels.php:86
+msgid "Slider navigation"
+msgstr "Nawigacja pokazu slajdów"
+
 #: inc/template-tags.php:28
 #, php-format
 msgctxt "post date"
@@ -1260,37 +1572,30 @@ msgstr ", "
 msgid "in %1$s"
 msgstr "w %1$s"
 
-#. translators: used between list items, there is a space after the comma
 #: inc/template-tags.php:76
-msgctxt "list item separator"
-msgid ", "
-msgstr ", "
-
-#. translators: 1: list of tags.
-#: inc/template-tags.php:79
 #, php-format
 msgid "Tagged %1$s"
 msgstr "Tagi: %1$s"
 
-#: inc/template-tags.php:147
+#: inc/template-tags.php:144
 msgid "Home page"
 msgstr "Strona główna"
 
-#: inc/template-tags.php:181
-msgid "Change view"
-msgstr "Zmień widok"
-
-#: inc/template-tags.php:182
-msgid "List view"
-msgstr "Widok listy"
-
-#: inc/template-tags.php:183
+#: inc/template-tags.php:174
 msgid "Grid view"
 msgstr "Widok siatki"
 
-#: inc/template-tags.php:185
+#: inc/template-tags.php:175
+msgid "List view"
+msgstr "Widok listy"
+
+#: inc/template-tags.php:182
 msgid "In this topic:"
 msgstr "W tym temacie:"
+
+#: inc/template-tags.php:188
+msgid "Change view"
+msgstr "Zmień widok"
 
 #. translators: %s: search query.
 #: search.php:21 template-parts/content-none.php:16
@@ -1323,20 +1628,16 @@ msgstr "Wyszukaj w witrynie:"
 msgid "Search"
 msgstr "Szukaj"
 
-#: single.php:24
-msgid "Previous:"
-msgstr "Poprzedni:"
+#: template-parts/content-archive.php:20
+msgid "category:"
+msgstr "kategoria:"
 
-#: single.php:25
-msgid "Next:"
-msgstr "Następny:"
-
-#: template-parts/content-archive.php:21
-msgid "Post about the Event"
-msgstr "Informacja o wydarzeniu"
+#: template-parts/content-archive.php:22
+msgid "page"
+msgstr "strona"
 
 #. translators: %s: Name of current post. Only visible to screen readers
-#: template-parts/content-front.php:22
+#: template-parts/content-front.php:20
 #, php-format
 msgid "Edit content <span class=\"screen-reader-text\">%s</span>"
 msgstr "Edytuj treść <span class=\"screen-reader-text\">%s</span>"
@@ -1368,22 +1669,30 @@ msgid "Edit <span class=\"screen-reader-text\">%s</span>"
 msgstr "Edytuj <span class=\"screen-reader-text\">%s</span>"
 
 #. translators: %s: Name of current post. Only visible to screen readers
-#: template-parts/content.php:48
+#: template-parts/content.php:49
 #, php-format
 msgid "Continue reading<span class=\"screen-reader-text\"> \"%s\"</span>"
 msgstr "Czytaj dalej<span class=\"screen-reader-text\"> \"%s\"</span>"
 
+#: template-parts/content.php:63
+msgid "Previous article"
+msgstr "Poprzedni artykuł"
+
+#: template-parts/content.php:64
+msgid "Next article"
+msgstr "Następny artykuł"
+
 #. translators: %s: Name of current post. Only visible to screen readers
-#: template-parts/section-promo.php:28
+#: template-parts/section-promo.php:27
 #, php-format
 msgid "Edit promo <span class=\"screen-reader-text\">%s</span>"
 msgstr "Edytuj blok promocyjny <span class=\"screen-reader-text\">%s</span>"
 
-#: template-parts/section-promo.php:43
+#: template-parts/section-promo.php:42
 msgid "No promotional section set"
 msgstr "Nie ustawiono sekcji promocyjnej"
 
-#: template-parts/section-promo.php:44
+#: template-parts/section-promo.php:43
 msgid ""
 "Create at least one promotional section in WordPress Admin, Choose which one "
 "to display here in Customize menu. "
@@ -1391,40 +1700,16 @@ msgstr ""
 "Utwórz co najmniej jedną sekcję promocyjną w administracji WordPress. "
 "Wybierz, która ma tutaj być wyświetlana w menu Dostosuj."
 
-#. translators: %s: Name of current post. Only visible to screen readers
-#: template-parts/section-smart-boxes.php:38
-#, php-format
-msgid "Edit smart boxes <span class=\"screen-reader-text\">%s</span>"
-msgstr "Edytuj Smart-Boxy <span class=\"screen-reader-text\">%s</span>"
-
-#: template-parts/section-smart-boxes.php:54
+#: template-parts/section-smart-boxes.php:19
 msgid "No Smart Boxes section set"
 msgstr "Nie ustawiono sekcji Smart Box"
 
-#: template-parts/section-smart-boxes.php:55
+#: template-parts/section-smart-boxes.php:20
 msgid ""
 "Create at least one Smart Boxes section in WordPress Admin, Choose which one "
 "to display here in Customize menu. "
 msgstr ""
 "Utwórz co najmniej jedną sekcję Smart Boxów w administracji WordPress. "
-"Wybierz, która ma tutaj być wyświetlana w menu Dostosuj."
-
-#. translators: %s: Name of current post. Only visible to screen readers
-#: template-parts/section-smart-panel.php:49
-#, php-format
-msgid "Edit smart panel <span class=\"screen-reader-text\">%s</span>"
-msgstr "Edytuj Panel Zakładek <span class=\"screen-reader-text\">%s</span>"
-
-#: template-parts/section-smart-panel.php:64
-msgid "No Smart Panel section set"
-msgstr "Nie ustawiono sekcji Smart Panel"
-
-#: template-parts/section-smart-panel.php:65
-msgid ""
-"Create at least one Smart Panel section in WordPress Admin, Choose which one "
-"to display here in Customize menu. "
-msgstr ""
-"Utwórz co najmniej jedną sekcję Smart Panel w administracji WordPress. "
 "Wybierz, która ma tutaj być wyświetlana w menu Dostosuj."
 
 #. Theme Name of the plugin/theme
@@ -1451,262 +1736,53 @@ msgstr ""
 "Niepełnosprawnościami"
 
 #. Author of the plugin/theme
-msgid "BON UW"
-msgstr "BON UW"
+msgid "Krzysztof Busłowicz"
+msgstr ""
 
 #. Author URI of the plugin/theme
 msgid "https://bon.uw.edu.pl"
 msgstr "https://bon.uw.edu.pl"
 
-#~ msgid ""
-#~ "Clean, lightweight and accessible theme. This theme is a background for "
-#~ "further themes building"
-#~ msgstr ""
-#~ "Lekki i dostępny motyw. Ten motyw jest podstawą dla budowania kolejnych "
-#~ "motywów"
+#~ msgid "BON UW"
+#~ msgstr "BON UW"
 
-#~ msgid "Read more"
-#~ msgstr "Czytaj więcej"
+#~ msgid "Select a person"
+#~ msgstr "Wybierz osobę"
 
-#~ msgid " – about – "
-#~ msgstr " - o -"
+#~ msgid "No persons found"
+#~ msgstr "Nie znaleziono osób"
 
-#~ msgid "temporary article"
-#~ msgstr "artykuł tymczasowy"
+#~ msgid "Loading..."
+#~ msgstr "Ładowanie..."
 
-#, php-format
-#~ msgid ""
-#~ "Ready to publish your first post? <a href=\"%1$s\">Get started here</a>."
-#~ msgstr ""
-#~ "Chcesz opublikować swój pierwszy wpis? <a href=\"%1$s\"> Zacznij tutaj </"
-#~ "a>."
+#~ msgid "Loading person post..."
+#~ msgstr "Ładowanie wybranej wizytówki..."
 
-#~ msgid "Nothing Found"
-#~ msgstr "Niczego nie znaleziono"
+#~ msgid "Select existing person"
+#~ msgstr "Wybierz istniejącą osobę"
 
-#~ msgid "Sibling Pages"
-#~ msgstr "Powiązane strony"
+#~ msgid "enter Person Position"
+#~ msgstr "wpisz stanowisko osoby"
 
-#~ msgid ""
-#~ "General configuration of promotional sections and selecting section on "
-#~ "home page."
-#~ msgstr ""
-#~ "Ogólna konfiguracja sekcji promocyjnych i wybór sekcji na stronie głównej."
+#~ msgid "enter Person Name"
+#~ msgstr "wpisz imię i nazwisko osoby"
 
-#~ msgid "Select home promotional component"
-#~ msgstr "Wybierz element promocyjny strony głównej"
+#~ msgid "Tel. :"
+#~ msgstr "Tel. :"
 
-#~ msgid ""
-#~ "General configuration of Smart Box sections and selecting section on home "
-#~ "page."
-#~ msgstr ""
-#~ "Ogólna konfiguracja sekcji Smart Box i wybór sekcji na stronie głównej."
+#~ msgid "enter Person Tel. No."
+#~ msgstr "wprowadź telefon"
 
-#~ msgid ""
-#~ "General configuration of Smart Panels and selecting section on home page."
-#~ msgstr "Ogólna konfiguracja Zakładek i wybór sekcji na stronie głównej."
+#~ msgid "Email :"
+#~ msgstr "Email:"
 
-#~ msgid "Smart-Boxes"
-#~ msgstr "Smart-Boxy"
+#~ msgid "enter Person Email"
+#~ msgstr "wpisz adres e-mail osoby"
 
-#~ msgid "View Smart-Box"
-#~ msgstr "Zobacz Smart-Box"
+#~ msgctxt "block title"
+#~ msgid "Person Profile"
+#~ msgstr "Profil Osoby"
 
-#~ msgid "No Smart-Box found"
-#~ msgstr "Nie znaleziono Smart-Box"
-
-#~ msgid "Smart-Box "
-#~ msgstr "Smart-Box"
-
-#~ msgid "You are here: "
-#~ msgstr "Jesteś tutaj: "
-
-#~ msgid "Background Color"
-#~ msgstr "Kolor tła"
-
-#~ msgid "List of posts"
-#~ msgstr "Lista wpisów"
-
-#~ msgid "Grid of posts"
-#~ msgstr "Siatka wpisów"
-
-#, php-format
-#~ msgid "One thought on &ldquo;%1$s&rdquo;"
-#~ msgstr "Jedna komentarz do &ldquo;%1$s&rdquo;"
-
-#, php-format
-#~ msgctxt "comments title"
-#~ msgid "%1$s thought on &ldquo;%2$s&rdquo;"
-#~ msgid_plural "%1$s thoughts on &ldquo;%2$s&rdquo;"
-#~ msgstr[0] "%1$s komentarz do &ldquo;%2$s&rdquo;"
-#~ msgstr[1] "%1$s komentarze do &ldquo;%2$s&rdquo;"
-#~ msgstr[2] "%1$s komentarzy do &ldquo;%2$s&rdquo;"
-
-#~ msgid "Comments are closed."
-#~ msgstr "Komentarze są wyłączone."
-
-#~ msgid "Site background "
-#~ msgstr "Tło strony"
-
-#~ msgid "Latest posts count"
-#~ msgstr "Liczba najnowszych wpisów"
-
-#~ msgid "Show About Section"
-#~ msgstr "Pokaż sekcję O mnie"
-
-#~ msgid "About Section Post ID"
-#~ msgstr "ID wpisu w sekcji \"O mnie\""
-
-#~ msgid "Enter the ID of the author post"
-#~ msgstr "Wprowadź ID wpisu autora"
-
-#~ msgid "Show Footer Hero"
-#~ msgstr "Pokaż banner stopki"
-
-#~ msgid "Enabling footer fullwidth hero . "
-#~ msgstr "Włącz banner w stopce. "
-
-#~ msgid "Log in"
-#~ msgstr "Zaloguj się"
-
-#~ msgid "Wrong username or password."
-#~ msgstr "Niepoprawny użytkownik lub hasło."
-
-#~ msgid "Link for password reset sent."
-#~ msgstr "Wysłano link do resetowania hasła."
-
-#~ msgid "Enter your account details to log in"
-#~ msgstr "Wprowadź dane swojego konta, aby się zalogować"
-
-#~ msgid "Username"
-#~ msgstr "Nazwa użytkownika"
-
-#~ msgid "Password"
-#~ msgstr "Hasło"
-
-#~ msgid "Remember Me"
-#~ msgstr "Zapamiętaj mnie"
-
-#~ msgid "Log In"
-#~ msgstr "Zaloguj się"
-
-#~ msgid "Forgotten password?"
-#~ msgstr "Zapomniałeś hasła?"
-
-#~ msgid "Click here to reset your password."
-#~ msgstr "Kliknij tutaj, aby zresetować hasło."
-
-#~ msgid "You are logged in as:"
-#~ msgstr "Jesteś zalogowany jako:"
-
-#~ msgid "Log out"
-#~ msgstr "Wyloguj się"
-
-#~ msgid "Left Sidebar"
-#~ msgstr "Lewy pasek boczny"
-
-#~ msgid "Clean-Sirta"
-#~ msgstr "Clean-Sirta"
-
-#~ msgid "Finalize Submit"
-#~ msgstr "Potwierdzenie wysłania formularza"
-
-#~ msgid ""
-#~ "Front end login page with <strong>logowanie</strong> slug is already "
-#~ "created!"
-#~ msgstr ""
-#~ "Strona logowania front-end z odnośnikiem bezpośrednim <strong>logowanie</"
-#~ "strong> jest już utworzona!"
-
-#~ msgid ""
-#~ "Attention! For Clean-sirta theme to work properly you have to create page "
-#~ "with <strong>logowanie/strong> slug! If the page does not exist, you will "
-#~ "not be able to login to your site!"
-#~ msgstr ""
-#~ "Uwaga! Aby motyw Clean-sirta działał poprawnie, musisz utworzyć stronę z "
-#~ "odnośnikiem bezpośrednim <strong>logowanie </strong>! Jeśli strona nie "
-#~ "istnieje, nie będziesz mógł zalogować się do swojej witryny!"
-
-#~ msgid "Create page now"
-#~ msgstr "Utwórz stronę logowania"
-
-#~ msgctxt "WP post status"
-#~ msgid "draft"
-#~ msgstr "szkic"
-
-#~ msgctxt "WP post status"
-#~ msgid "future"
-#~ msgstr "zaplanowany"
-
-#~ msgctxt "WP post status"
-#~ msgid "pending"
-#~ msgstr "oczekujący na przegląd"
-
-#~ msgctxt "WP post status"
-#~ msgid "private"
-#~ msgstr "prywatny"
-
-#~ msgctxt "WP post status"
-#~ msgid "trash"
-#~ msgstr "przeniesiony do kosza"
-
-#~ msgctxt "WP post status"
-#~ msgid "auto-draft"
-#~ msgstr "automatycznie zapisany szkic"
-
-#~ msgctxt "WP post status"
-#~ msgid "inherit"
-#~ msgstr "dziedziczony"
-
-#, php-format
-#~ msgid ""
-#~ "Attention! For Clean-sirta theme to work properly the front-end login "
-#~ "page with <strong>logowanie</strong> slug must be <strong>published</"
-#~ "strong>. This page exists but has %s status."
-#~ msgstr ""
-#~ "Uwaga! Aby motyw Clean-sirta działał poprawnie, strona logowania front-"
-#~ "end z odnośnikiem bezpośrednim <strong>logowanie</strong> musi zostać "
-#~ "<strong>opublikowana</strong>. Ta strona istnieje, ale ma stan %s."
-
-#~ msgid "Main Menu Position:"
-#~ msgstr "Pozycja menu głównego:"
-
-#~ msgid "Defines where your main menu for the site will be displayed. "
-#~ msgstr "Określa, gdzie będzie wyświetlane menu główne witryny. "
-
-#~ msgid "Horizontal - on bottom of header"
-#~ msgstr "Poziomo - na dole nagłówka"
-
-#~ msgid "Vertical - on the left sidebar"
-#~ msgstr "Pionowo - na lewym pasku bocznym"
-
-#, php-format
-#~ msgid "Leave a Comment<span class=\"screen-reader-text\"> on %s</span>"
-#~ msgstr "Dodaj komentarz <span class=\"screen-reader-text\"> dla %s</span>"
-
-#~ msgid "Left Sidebar */"
-#~ msgstr "Lewy pasek boczny */"
-
-#~ msgid "ERROR!"
-#~ msgstr "BŁĄD!"
-
-#~ msgid "You can not log in using this account."
-#~ msgstr "Nie możesz zalogować się za pomocą tego konta."
-
-#~ msgid "Invalid email address."
-#~ msgstr "Nieprawidłowy adres email."
-
-#~ msgid "High contrast mode"
-#~ msgstr "Tryb wysokiego kontrastu"
-
-#~ msgid "BŁĄD!"
-#~ msgstr "BŁĄD!"
-
-#~ msgid "Nie możesz się zalogować przy użyciu tego konta."
-#~ msgstr "Nie możesz się zalogować przy użyciu tego konta."
-
-#~ msgid "Adres email jest niepoprawny."
-#~ msgstr "Adres email jest niepoprawny."
-
-#~ msgid "http://underscores.me/"
-#~ msgstr "http://underscores.me/"
+#~ msgctxt "block description"
+#~ msgid "Displays person profile for UW-BON theme"
+#~ msgstr "Wyświetla profil osoby w motywie UW-BON"

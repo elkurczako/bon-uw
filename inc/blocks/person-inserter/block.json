@@ -1,0 +1,29 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "bon-uw/person-inserter",
+  "version": "0.1.0",
+  "title": "Person",
+  "category": "widgets",
+  "icon": "businessperson",
+  "description": "Insert a person card",
+  "example": {},
+  "supports": {
+    "html": false
+  },
+  "textdomain": "bon",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php",
+  "attributes": {
+    "personPostID": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "providesContext": {
+    "bon-uw/persons": "personPostID"
+  }
+}

@@ -14,14 +14,14 @@ echo '">';
 	if (!is_front_page()) :
 		$thumb = (!has_post_thumbnail()) ? 'no-thumbnail' : '';
 	echo '<header class="page-header ' . $thumb . '">';
+		the_title( '<div class="page-title"><h1>', '</h1></div>' );
         echo '<div class="post-thumbnail">';
 			the_post_thumbnail();
         echo '</div><!-- .post-thumbnail -->';
-		the_title( '<div class="page-title  accent"><h1>', '</h1></div>' );
 	echo '</header><!-- .entry-header -->';
 	endif;
 	page_children_list();
-	echo '<div class="entry-content">';
+	echo '<div class="page-content">';
 		the_content();
 		wp_link_pages(
 			array(

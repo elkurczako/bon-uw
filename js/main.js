@@ -1,4 +1,7 @@
-//Obsługa pełnego załadowania DOM zamiast jQuery
+/** Obsługa pełnego załadowania DOM zamiast jQuery
+ * - bo vanilla JS jest OK.
+ */
+
 (function(funcName, baseObj) {
     "use strict";
     funcName = funcName || "docReady";
@@ -48,12 +51,52 @@
     }
 })("docReady", window);
 
+/**
+ *  Core theme JS functions init
+ */
 docReady(function(){
+    archiveViewInit();
+    let
+    timeout = false, // holder for timeout id
+    delay = 250; // delay after event is "complete" to run callback
+    window.onresize = () =>{
+        // clear the timeout
+        clearTimeout(timeout);
+        // start timing for event "completion"
+        timeout = setTimeout( archiveViewInit, delay);
+    }
 	archiveView();
-    initTabList()
+    initTabList();
+    initSlider();
+    initNews();
+    markDocLinks();
 });
 
-//obserwuje przyciski zmiany wyglądy  list/grid
+/**
+ *  Changes archive and widget visibility and style
+ *  according to current viewport size
+ */
+function archiveViewInit() {
+    const
+        postList = document.getElementById('post-list'),
+        currentDesktopView = bonGetCookie('ArchView'),
+        siblingWidget = document.querySelector('.widget_sibling_pages'),
+        mobileView = window.matchMedia("(max-width: 37.5em)");
+
+    if ( mobileView.matches ) {
+        if (null !== postList) postList.classList.add('grid');
+        if (null !== siblingWidget) siblingWidget.style.display = 'none';
+
+    } else {
+        if ( null !== postList && 'list' === currentDesktopView ) postList.classList.remove('grid');
+        if (null !== siblingWidget) siblingWidget.style.display = 'block';
+
+    }
+}
+
+/** Observing archive display buttons (list/grid)
+ *
+ */
 function archiveView() {
 	const listButton = document.querySelector('#list-view-btn');
 	const gridButton = document.querySelector('#grid-view-btn');
@@ -63,7 +106,9 @@ function archiveView() {
 	}
 }	
 
-//zmienia widok archiwum
+/**
+ *  Change archive view
+ */
 function changeView() {
 	const articles = document.getElementById('post-list');
 	const listButton = document.querySelector('#list-view-btn');
@@ -97,11 +142,31 @@ function setArchiveCookie(view) {
 	document.cookie = ndCookie + "=" + view +"; SameSite=Lax; Secure; expires=" + expire + "; path=/;";
 }
 
+/**
+ *  Standard cookie reader
+ * @param c_name
+ * @returns {string}
+ */
+function bonGetCookie(c_name) {
+    let c_start;
+    let c_end;
+    if (document.cookie.length > 0) {
+        c_start = document.cookie.indexOf(c_name + "=");
+        if (c_start !== -1) {
+            c_start = c_start + c_name.length + 1;
+            c_end = document.cookie.indexOf(";", c_start);
+            if (c_end === -1) {
+                c_end = document.cookie.length;
+            }
+            return document.cookie.substring(c_start, c_end);
+        }
+    }
+    return "";
+}
 
 /**
  * Tablist functions
  */
-
 function initTabList() {
     const smartPanel = document.getElementsByClassName('smart-panel');
     if ( null !== smartPanel ) {
@@ -123,26 +188,181 @@ function initTab( tab ) {
         tabKeyEvents(evt);
     });
 }
-function activateTab( evt ) {
+
+function activateTab(evt) {
     evt.preventDefault();
     const tab = evt.currentTarget;
-    const tabPanel = document.getElementById(tab.getAttribute('aria-controls'));
-    deactivateTab();
+    let currentSmartPanel = tab.parentNode;
+
+    while ( currentSmartPanel.classList.contains('smart-panel') === false ) {
+        currentSmartPanel = currentSmartPanel.parentNode;
+    }
+
+    const tabPanel = currentSmartPanel.querySelector('#' + tab.getAttribute('aria-controls'));
+    deactivateTab( currentSmartPanel );
     tab.setAttribute('aria-selected', 'true');
     tabPanel.classList.add('active');
 }
 
+function deactivateTab( currentSmartPanel ) {
 
-function deactivateTab() {
-    const activeTab = document.querySelector('.tab[aria-selected="true"]');
+    const activeTab = currentSmartPanel.querySelector('.tab[aria-selected="true"]');
     if (null !== activeTab) {
         activeTab.setAttribute('aria-selected', 'false');
 
-        const activePanel = document.getElementById(activeTab.getAttribute('aria-controls'));
+        const activePanel = currentSmartPanel.querySelector('#' + activeTab.getAttribute('aria-controls'));
         activePanel.classList.remove('active');
     }
 }
 
 function tabKeyEvents(evt) {
-    console.log('Keyup EVENT');
+}
+
+/**
+ *  Initializes slider controls
+ */
+function initSlider() {
+    const slider = document.querySelectorAll('.smart-panel-slider');
+    if ( null !== slider ) {
+        for ( let i = 0; i < slider.length; i++ ) {
+            const slideLink = slider[i].querySelectorAll('.slide-nav-link');
+            if ( null !== slideLink ) {
+                for ( let j = 0 ; j < slideLink.length; j++ ) {
+                    slideLink[j].addEventListener( 'click', (event) => {
+                        event.preventDefault();
+                        const link = event.target;
+                        slidesChange( link );
+                    } );
+                }
+            }
+            const slides = slider[i].querySelectorAll('.slide-wrapper');
+            if ( null !== slides ) {
+                for (let k = 0; k < slides.length; k++) {
+                    slides[k].addEventListener('focusin', (event) => {
+                        let newSlide = event.target.parentNode;
+                        while (!newSlide.classList.contains('slide-wrapper')) {
+                            newSlide = newSlide.parentNode;
+                        }
+                        const newLink = slider[i].querySelector('a[aria-controls="' + newSlide.id + '"]');
+                        const clickSlideLink = new Event('click', { bubbles: true });
+                        newLink.dispatchEvent( clickSlideLink );
+                        slides[k].focus();
+                    });
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Slider button action
+ * @param slideLink
+ */
+function slidesChange( slideLink ) {
+    if ( slideLink.ariaCurrent === "true" ) return;
+    const slider = document.querySelector('#slider' + slideLink.id.slice(slideLink.id.lastIndexOf('-'), slideLink.id.length));
+    const newActiveSlide = document.querySelector( '#' + slideLink.attributes['aria-controls'].nodeValue);
+    const currentActiveLink = slider.querySelector('a[aria-current="true"]');
+    const currentActiveSlide = slider.querySelector('.slide-wrapper.active');
+
+    currentActiveLink.ariaCurrent = "false";
+    slideLink.ariaCurrent = "true";
+    currentActiveSlide.classList.remove('active');
+    newActiveSlide.classList.add('active');
+}
+
+/**
+ *  FrontPage news section init
+ */
+function initNews() {
+    const newsSection = document.querySelector( 'section.latest-posts');
+    if ( null !== newsSection ) {
+        const navLinks = newsSection.querySelectorAll('.slide-nav-link' );
+        for ( let i = 0 ; i < navLinks.length ; i++ ) {
+            navLinks[i].addEventListener('click', (evt) => {
+                evt.preventDefault();
+                for ( let x = 0 ; x < navLinks.length ; x++ ) {
+                    navLinks[x].ariaCurrent = "false";
+                }
+                switchNewsCategory(evt);
+                evt.target.ariaCurrent = "true";
+            });
+        }
+    }
+}
+
+/**
+ *  AJAX loads front page news section content
+ *  when new category selected
+ * @param evt
+ * @returns {boolean}
+ */
+function switchNewsCategory(evt) {
+
+    const postList = document.querySelector('.latest-posts #post-list');
+    postList.classList.add('loading');
+    const catID = evt.target.dataset.category;
+    const newsSectionButton = document.querySelector('.news-section-button');
+    const newsAlert = document.querySelector('#news-loading');
+    newsAlert.innerHTML = phpStrings.loadingText + evt.target.innerHTML;
+    const allText = phpStrings.allText;
+
+    jQuery.ajax({
+        url: phpStrings.ajaxUrl,
+        type: 'post',
+        dataType: 'json',
+        data: {
+            action: 'bon_switch_news_category',
+            catID: catID,
+            security: phpStrings.ajaxNonce,
+        }
+    })
+        .done((response) => {
+            postList.innerHTML = (response.data['html']);
+            newsSectionButton.innerHTML = allText + evt.target.innerHTML;
+            newsSectionButton.href = response.data['link'];
+            postList.classList.remove('loading');
+        })
+        .fail( (err) => {
+            console.log(`There was an AJAX error - ${JSON.stringify(err)} - while switching news category.`); // the only action when ajax call fails
+        })
+
+    return false;
+}
+
+/**
+ *  Adds file info for links in content area
+ */
+function markDocLinks() {
+    const contentArea = document.querySelector('#content');
+    if (null !== contentArea ) {
+        const docExtensions = ['pdf', 'docx'];
+        const links = contentArea.getElementsByTagName('a');
+
+        for ( const link of links ) {
+            if ( link.classList.contains('online-link')) {
+               const badge = phpStrings.onlineIcon + 'ON-LINE';
+                link.innerHTML += badge;
+            } else {
+                const uri = link.href;
+                let badge = '';
+                docExtensions.forEach((element) => {
+                    if (uri.indexOf("." + element) !== -1) {
+                        badge = '<span class="file-type-' + element + '">' + phpStrings.fileIcon + '<span class="sr-only">&nbsp;' + phpStrings.fileFormatLabel + '</span><span class="file-extension">.' + element + '</span><span class="file-size"></span></span>';
+                    }
+                });
+                link.innerHTML += badge;
+                if (badge !== '') {
+                    const sizeLabel = link.querySelector('.file-size');
+                    (async () => {
+                        const response = await fetch(uri, {
+                            method: 'HEAD'
+                        });
+                        let size = Math.round(parseInt(response.headers.get('content-length')) / 1024);
+                        sizeLabel.innerHTML = '<span class="sr-only">&nbsp;' + phpStrings.fileSizeLabel + '&nbsp;</span> (' + size + '&nbsp;kb)';
+                    })();
+                }
+            }
+        }
+    }
 }

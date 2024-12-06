@@ -280,3 +280,4 @@ function bon_event_expire_type_html() {
     echo '<input type="checkbox" name="event_expiring" id="event_expiring" value="1" ' . $checked . '>';
 	echo  '<br>'.esc_html__( 'You can change default Event expiring action. Instead moving to Trash, expired Events will be saved as drafts. That way they can be reusable.', 'bon' );
 }
+

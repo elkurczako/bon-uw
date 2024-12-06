@@ -125,13 +125,13 @@ body.nd-dark {
 
 /* HIGH CONTRAST - For people with specific impairments. Not recommended for normal use. */
 body.nd-contrast {
-    --main: #031635;
+    --main:    #003c8a;
     --accent: #b50000;
     --text: #FFEF00;
-    --light: #012949;
-    --bgr: #001a2f;
+    --light: #00193a;
+    --bgr: #001f48;
     --gray: #fff;
-    --white: #00111f;
+    --white: #00295e;
 }
 
 /* Changing Styles that won't look well when colors inverted
@@ -140,7 +140,34 @@ _________________________________________________________________ */
     /* text colors __________________*/
     a,
     .tab,
-    a.lang-item {
+    a.lang-item,
+    .button[aria-current="true"],
+    .slide-nav-link[aria-current="true"],
+    .entry-content a:hover,
+    .entry-content a:focus-visible,
+    .entry-content a:active,
+    .promo li a:hover,
+    .tabpanel li a:hover,
+    .promo li a:focus-visible,
+    .tabpanel li a:focus-visible,
+    #primary-menu ul li:hover:has(ul.sub-menu) > a,
+    .main-navigation a:hover, .main-navigation a:focus-visible,
+    #primary-menu > li:has(ul.sub-menu) > a:hover,
+    #primary-menu > li:has(ul.sub-menu) > a:focus-visible,
+    #primary-menu > li:has(ul.sub-menu) > a:hover + .menu-item-toggle,
+    #primary-menu > li:has(ul.sub-menu) > a:focus-visible + .menu-item-toggle,
+    #primary-menu > li.opened:has(ul.sub-menu) > .menu-item-toggle,
+    #wcag-buttons button.wcag-btn[aria-pressed="true"],
+    .button.lang-item:focus-visible,
+    button.wcag-btn:focus-visible,
+    .button.lang-item:hover,
+    button.wcag-btn:hover,
+    #wcag-buttons #niewi-accessibility button:hover,
+    #wcag-buttons #niewi-accessibility button:focus-visible,
+    .bon-widget-list ul a:hover,
+    .bon-widget-list ul a:focus-visible,
+    .entry-content > h2
+    {
         color: var(--gray);
     }
 
@@ -159,26 +186,28 @@ _________________________________________________________________ */
     .entry-content a:active,
     footer a:hover,
     footer a:focus-visible,
-    footer a:active {
+    footer a:active ,
+    a.smart-box:hover, a.smart-box:focus-visible
+    {
         color: var(--text);
     }
 
-    .bon-widget-list ul a:hover,
-    .bon-widget-list ul a:focus-visible {
-        color: var(--main);
-    }
 
     /* borders, outlines __________________*/
-    .button.lang-item, button.wcag-btn, button.search-submit {
-        border-color: var(--text);
+    .button.lang-item, button.wcag-btn {
+        border: none;
+        color: var(--text);
     }
-    .search-field {
-        outline: 2px solid var(--text);
-        outline-offset: -3px;
-    }
+
     a:focus-visible,
     button:focus-visible,
-    input:focus-visible {
+    input:focus-visible,
+    #wcag-buttons button,
+    #primary a:focus-visible,
+    .entry-content a:focus-visible,
+    #colophon a:focus-visible,
+    .wpcf7-form input:focus-visible
+    {
         outline-color: var(--gray);
     }
 
@@ -188,15 +217,27 @@ _________________________________________________________________ */
     .breadcrumb a svg path,
     #top-tools button:not([aria-pressed="true"]) svg path,
     #top-tools .button svg path,
-    .search-form svg path {
-        fill: var(--gray) !important;
-    }
-    #niewi-accessibility .wcag-btn[aria-pressed="true"] svg path {
+    .search-form svg path,
+    .control-btn[aria-pressed="true"],
+    #niewi-accessibility .wcag-btn[aria-pressed="true"] svg path,
+    .control-btn.button
+    {
         fill: var(--text);
     }
-
-    .smart-box-image {
-        background: var(--gray);
+    #primary-menu > li:hover:has(ul.sub-menu) > .menu-item-toggle path,
+    #primary-menu ul li:hover:has(ul.sub-menu) > .menu-item-toggle path,
+    #primary-menu > li.opened:has(ul.sub-menu) > .menu-item-toggle path
+    {
+        fill: var(--gray);
+    }
+    .smart-box-image,
+    .bon-widget-list > li:has(.current) > a,
+    .wp-block-categories-list [aria-current="page"],
+    .bon-widget-list > li:has(.current) > a::before
+    {
+        background-color: var(--accent);
+        color: var(--text);
+        fill: var(--text);
     }
 
     #footer-top {
@@ -205,9 +246,10 @@ _________________________________________________________________ */
     }
     .site-footer {
         background-color: var(--bgr);
+        color:var(--text);
     }
     .info {
-        background-color: #035282;
+        background-color: var(--main);
     }
     .error {
         background-color: #57201a;
@@ -217,23 +259,45 @@ _________________________________________________________________ */
     }
 
     /* other __________________*/
-    .footer-menu-wrap, #primary {
-        box-shadow: 0 1em 0.8em -0.5em var(--white);
-    }
-    .tab {
-        border: 1px solid var(--light);
-        border-bottom-color: var(--white);
-        background-image: linear-gradient(90deg, var(--main), var(--main));
+
+    .tab, & .main-bgr .tab[aria-selected="false"], & .accent-bgr .tab[aria-selected="false"] {
+        border: 1px solid var(--gray);
+        color: var(--gray);
     }
     .tab[aria-selected="true"] {
         background-color: var(--bgr);
-        border-color: var(--gray);
+        border-color: var(--text);
         border-bottom-color: var(--white);
-        box-shadow: 2px -2px 2px 0px var(--accent);
-        background-image: linear-gradient(90deg, var(--gray), var(--gray));
+        color: var(--text);
     }
     .post-thumbnail-overlay {
         color: var(--content);
+    }
+    .main-bgr-overlay {
+        filter: contrast(50) grayscale(50%);
+    }
+    a.slide-nav-link, .button {
+        color:var(--text);
+        outline-color: var(--main);
+        border: 1px solid var(--accent);
+    }
+    .search-form .search-field {
+        border-color: var(--text);
+    }
+    .search-form .search-submit {
+        background-color: transparent;
+    }
+    .search-submit:hover, .search-submit:focus-visible {
+        outline: 2px solid var(--gray);
+    }
+    #post-list.grid article:focus-within ,
+    #post-list.grid article:hover {
+        box-shadow: 0 3px 5px 3px var(--accent);
+    }
+    [class^="file-type-"], .online-link {
+        border: 1px solid var(--gray);
+        color: var(--text);
+        fill: var(--text);
     }
 }
 

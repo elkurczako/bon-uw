@@ -1,0 +1,1 @@
+console.log("Hello World! (from bon-uw-person-inserter block)");

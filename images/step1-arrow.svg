@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg class="arrow-step" width="133.87mm" height="113.72mm" viewBox="0 0 133.87 113.72" xmlns="http://www.w3.org/2000/svg">
- <g transform="translate(-37.17 -66.257)">
-  <g>
-   <path class="arrow-light" style="fill:#00ad00ff;" d="m171.04 66.257v93.097l-66.936 20.625-66.936-20.625v-93.097zm-5.1062 4.3372h-123.66v85.995l61.83 19.052 61.83-19.052z"/>
-   <path class="arrow-light" style="fill:#00ad00ff;" d="m160.74 75.008v78.77l-56.635 17.451-56.636-17.451v-78.77z"/>
-   <path class="arrow-dark" style="fill:#008e00ff;" d="m104.11 66.257v4.3372h-61.83v85.995l61.83 19.052v4.3372l-66.936-20.625v-93.097z"/>
-   <path class="arrow-dark" style="fill:#008e00ff;" d="m104.11 75.008v96.221l56.636-17.451v-78.77z"/>
-  </g>
-  <text class="arrow-num" style="fill:#fff; font-family:inherit; font-weight:700; font-size: 500%;"><tspan id="h" y="150" x="85">1</tspan></text>
- </g>
+<svg class="arrow-step" width="90.541mm" height="90.541mm" version="1.1" viewBox="0 0 90.541 70.658" xmlns="http://www.w3.org/2000/svg">
+ <path d="m90.541 35.329a45.271 45.271 0 0 1-45.196 45.27 45.271 45.271 0 0 1-45.345-45.122 45.271 45.271 0 0 1 45.048-45.418 45.271 45.271 0 0 1 45.492 44.973" fill="#214478" stroke-width=".4"/>
+ <path d="m30.026 4.2562 17.584-3.0416h3.6594v51.659q0 5.9405 0.99801 8.1267 0.85544 2.0435 4.4673 2.7564 3.6119 0.71286 6.2732 0.71286v2.899h-32.839v-2.899q1.901-0.14257 5.8455-0.95049 3.9445-0.80791 4.6099-1.996 1.2832-2.0435 1.2832-8.697v-36.214q0-7.2237-2.5188-8.3168-2.4713-1.1406-7.3188-1.1406h-2.0435z" fill="#fff" stroke-width=".4" style="font-variant-position:super" aria-label="1"/>
 </svg>

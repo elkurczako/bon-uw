@@ -63,49 +63,88 @@
 		link.addEventListener( 'focus', (evt) => {toggleFocus(evt)}, true );
 		link.addEventListener( 'blur', (evt) => {toggleFocus(evt)}, true );
 	}
-	// handle Srolling and toggle of class "showme" for sub menus
-	const subMenus = document.getElementsByClassName('sub-menu'); //obiekty
-	const intersectionOptions = {
-		root: null,  // whole viewport
-		rootMargin: '0px',
-		threshold: 0.1
-	};
-	let observerCallback = (entries, observer) => {
-			entries.forEach( entry => {
-				if(entry.target.classList.contains('sub-menu') && entry.intersectionRatio > 0){
-					let elemToShow = entry.target;
-					setTimeout(addShowMe, 20, elemToShow);
-				} else {
-					if(entry.target.classList.contains('sub-menu') && entry.target.classList.contains('showme') && entry.intersectionRatio === 0){
-						const elemToHide = entry.target;
-						setTimeout(removeShowMe, 20, elemToHide);
-					}
-				}
-			});
-		}
-		
-	let observer = new IntersectionObserver(observerCallback, intersectionOptions);
-	for (let i = 0; i < subMenus.length; i++) {
-		observer.observe(subMenus[i]);
-	}
-	function addShowMe(elem) {
-		elem.classList.add('showme');
-	}
-	function removeShowMe(elem) {
-		elem.classList.remove('showme');
-	}
+	// setting equal height for submenu and its children
+	 const subMenus = document.getElementsByClassName('sub-menu'); //obiekty
+	 for (let i = 0; i < subMenus.length; i++) {
+		 const grandPa = subMenus[i].parentNode.parentNode;
+		 if ( grandPa.id === 'primary-menu' ) {
+			 const elemChildren = subMenus[i].querySelectorAll(':scope > li');
+			 let childrenCounter = elemChildren.length;
+			 const elemSubmenus = subMenus[i].querySelectorAll('ul');
+			 for (let j = 0; j < elemSubmenus.length; j++) {
+				 const submenuChildren = elemSubmenus[j].querySelectorAll(':scope > li');
+				 let subChildrenCount = submenuChildren.length;
+				 childrenCounter = (subChildrenCount > childrenCounter) ? subChildrenCount : childrenCounter;
+			 }
+			 const height = childrenCounter * 3.5;
+			 for (let j = 0; j < elemSubmenus.length; j++) {
+				 elemSubmenus[j].dataset.height = height.toString() + 'em';
+			 }
+			 subMenus[i].dataset.height = height.toString() + 'em';
+		 }
+	 }
+
 
 	// Toggle focus each time a menu link with children receive a touch event.
 	// Toggle opened class when menu link with children is activated by keyboard ENTER or SPACE
 	// Add aria-haspopup to links with children
 	for ( const link of linksWithChildren ) {
-		link.addEventListener( 'touchstart', (evt) => {console.log(`TOUCHSTART FIRED`); toggleFocus(evt);}, false );
-		link.addEventListener( 'keydown', (evt) => {submenuOpenHandle(evt);}, true);
-		link.addEventListener( 'click', (evt) => {submenuOpenHandle(evt);}, true);
+		link.addEventListener( 'touchstart', (evt) => { toggleFocus(evt); }, false );
+		link.addEventListener( 'keydown', (evt) => { submenuOpenHandle(evt); }, true);
+		link.addEventListener( 'click', (evt) => { submenuOpenHandle(evt); }, true);
 		link.setAttribute('aria-haspopup', 'true');
 		link.setAttribute('aria-expanded', 'false'); //initial setting
 	}
-	
+	// handle mouseover events for submenus. Subnemu is closed 1sec after mouse leave event.
+	const menuItems = document.querySelectorAll('#primary-menu li.menu-item-has-children');
+	Array.prototype.forEach.call(menuItems, function(elem){
+
+		elem.addEventListener("mouseenter", function(event){
+			let openEl = this;
+			openEl.classList.add("opening");
+			showTheSubmenu(openEl);
+		});
+
+		elem.addEventListener("mouseleave", function(event){
+			let openEl = event.target;
+			hideTheSubmenu(openEl);
+			setTimeout(function () {
+				if (openEl.classList.contains('opening')) return;
+				openEl.classList.remove("opened");
+			}, 700);
+		});
+	});
+
+
+function showTheSubmenu( openEl ) {
+	openEl.classList.add("opened");
+	const ulElem = openEl.querySelector('ul');
+	ulElem.style.display = "initial";
+	ulElem.style.overflow = "hidden";
+	setTimeout(function () {
+		ulElem.style.height = ulElem.dataset.height;
+	}, 30);
+	setTimeout(function () {
+		ulElem.style.overflow = "visible";
+		openEl.classList.remove('opening');
+	}, 550);
+
+}
+
+function hideTheSubmenu( openEl  ) {
+	const ulElem = openEl.querySelector('ul');
+	setTimeout(function () {
+		if ( null === ulElem || openEl.classList.contains('opening') ) return;
+		ulElem.style.overflow = "hidden";
+		ulElem.style.height = "0";
+	}, 300);
+
+	setTimeout(function () {
+		if ( null === ulElem || openEl.classList.contains('opening')) return;
+		ulElem.style.display = "none";
+		ulElem.classList.remove("opened");
+	}, 700);
+}
 	/**
 	 * Sets or removes .focus class on an element.
 	 */
@@ -131,7 +170,6 @@
 		if ( evt.type === 'touchstart' ) {
 			const menuItem = thisElem.parentNode;
 			 evt.preventDefault();
-			 console.log(`preventing touchstart`);
 			for ( const link of menuItem.parentNode.children ) {
 				if ( menuItem !== link ) {
 					link.classList.remove( 'focus' );
@@ -149,42 +187,57 @@
 	 */
 	function submenuOpenHandle(evt) {
 		const thisElem = evt.target;
-		console.log(`event `, evt);
+		const listItem = thisElem.parentNode;
+		const childList = listItem.querySelector('ul');
+
 		if ( evt.type === 'click' && ( thisElem.hash === '' || thisElem.hash === undefined ) ) {
 			if ( thisElem.href  === window.location.href + "#" )	{
-				console.log(`Preventing anchor follow`);
 				evt.preventDefault();
 			}
 		}
 		let eventKey = evt.code;
 		let redFlag = false;
-		if (! thisElem.parentNode.classList.contains('opened')) {
-			switch (eventKey) { // handle event when screenreader is off
+		if (! listItem.classList.contains('opened')) {
+			switch (eventKey) { // handle event when screen reader is off
 				case 'Space':
 				case 'ArrowDown':
-					thisElem.parentNode.classList.add('opened');
+					listItem.classList.add('opening');
 					changeOpenState(thisElem, 'true');
 					redFlag = true;
+					showTheSubmenu(listItem);
 				break;	
 			}
-			if ( (evt.type === 'click' || evt.type === 'touchstart') && evt.code === undefined && redFlag === false) { // handle event when screenreader is on
-				thisElem.parentNode.classList.add('opened');
+			if ( (evt.type === 'click' || evt.type === 'touchstart') && evt.code === undefined && redFlag === false) { // handle event when screen reader is on
+				listItem.classList.add('opening');
 				changeOpenState(thisElem, 'true');
+				showTheSubmenu(listItem);
 			}
+
 		} else {
-			switch (eventKey) {// handle event when screenreader is off
+			switch (eventKey) {// handle event when screen reader is off
 				case 'Space':
 				case 'ArrowUp':
-					thisElem.parentNode.classList.remove('opened');
+					//listItem.classList.remove('opened');
 					changeOpenState(thisElem, 'false');
 					redFlag = true;
+					hideTheSubmenu( listItem );
+					setTimeout(function () {
+						if (listItem.classList.contains('opening')) return;
+						listItem.classList.remove("opened");
+					}, 700);
 				break;
 			}
-			if ((evt.type === 'click' || evt.type === 'touchstart') && evt.code === undefined && redFlag === false) { // handle event when screenreader is on
-				thisElem.parentNode.classList.remove('opened');
+			if ((evt.type === 'click' || evt.type === 'touchstart') && evt.code === undefined && redFlag === false) { // handle event when screen reader is on
+				//listItem.classList.remove('opened');
 				changeOpenState(thisElem, 'false');
-			}	
+				hideTheSubmenu( listItem );
+				setTimeout(function () {
+					if (listItem.classList.contains('opening')) return;
+					listItem.classList.remove("opened");
+				}, 700);
+			}
 		}
+
 	}
 
 	/**
@@ -195,6 +248,8 @@
 			if (menuItem.classList.contains( 'opened' ) && !menuItem.classList.contains( 'focus' )) {
 				menuItem.classList.remove( 'opened' );
 				changeOpenState( menuItem, false );
+				const childUl = menuItem.querySelector('ul');
+				hideTheSubmenu(childUl);
 			}
 		}
 	}
@@ -209,6 +264,7 @@
 			elem.setAttribute('aria-expanded', isExpanded);
 		}
 	}
+
 
 		
 }() );

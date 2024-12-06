@@ -53,3 +53,28 @@ function bon_get_theme_colors_css(): string {
 </style>';
 
 }
+
+function bon_section_layout( $section ): array {
+
+	$layout = get_theme_mod( $section );
+
+	$section_width = '';
+	$content_width = '';
+
+	switch ( $layout ) {
+		case 'narrow-section':
+			$section_width = $layout;
+			break;
+		case 'container':
+			$section_width = 'full-width';
+			$content_width = $layout;
+			break;
+		case 'full-width':
+			$section_width = $layout;
+			$content_width = $layout;
+			break;
+	}
+
+	return array( 'section_width' => $section_width, 'content_width' => $content_width);
+
+}

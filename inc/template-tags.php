@@ -70,12 +70,9 @@ if ( ! function_exists( 'bon_entry_footer' ) ) :
 	 * Prints HTML with meta information for the tags.
 	 */
 	function bon_entry_footer() {
-		// Hide category and tag text for pages.
 		if ( 'post' === get_post_type() ) {
-			/* translators: used between list items, there is a space after the comma */
-			$tags_list = get_the_tag_list( '', esc_html_x( ', ', 'list item separator', 'bon' ) );
+			$tags_list = get_the_tag_list();
 			if ( $tags_list ) {
-				/* translators: 1: list of tags. */
 				printf( '<span class="tags-links">' . esc_html__( 'Tagged %1$s', 'bon' ) . '</span>', $tags_list ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			}
 		}
@@ -155,10 +152,10 @@ if ( ! function_exists('the_bon_custom_logo') ) {
 		    $logo_img = wp_get_attachment_image_url($logo_img_id, 'full');
 		    $logo_img_inv = wp_get_attachment_image_url($logo_img_id_inv, 'full');
             if ( $logo_img ) { // displaying only when logo image is set
-                echo '<div id="' . $theme_mod . '" class="custom-logo" >';
+                echo '<div class="custom-logo-wrapper"><div id="' . $theme_mod . '" class="custom-logo" >';
                 if ( "" !== $logo_link ) echo '<a class="custom-logo-link" href="' . $logo_link . '" aria-label="' . $image_alt . '">';
                 if ( "" !== $logo_link ) echo '</a>';
-                echo '</div>';
+                echo '</div></div>';
                 echo '<style>';
                 echo ' #' . $theme_mod . '{ background-image: url("' . $logo_img . '");} ';
                 if ($logo_img_inv) {
@@ -172,19 +169,29 @@ if ( ! function_exists('the_bon_custom_logo') ) {
 }
 
 if ( ! function_exists('archive_control')) {
-    function archive_control( $post_id = false ) {
+    function archive_control( $post_id = false , $title = '') {
+
+        $grid_icon = '<svg role="img" aria-label="' . esc_html__('Grid view', 'bon') . '" width="9.2mm" height="9.2mm" viewBox="0 0 9.2e5 9.2e5" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"><path d="m108262 104283v145159h145159v-145159h-145159zm186087 0v145159h145211v-145159h-145211zm186087 0v145159h145211v-145159h-145211zm186138 0v145159h145211v-145159h-145211zm-558312 188722v145211h145159v-145211h-145159zm186087 0v145211h145211v-145211h-145211zm186087 0v145211h145211v-145211h-145211zm186138 0v145211h145211v-145211h-145211zm-558312 188774v145211h145159v-145211h-145159zm186087 0v145211h145211v-145211h-145211zm186087 0v145211h145211v-145211h-145211zm186138 0v145211h145211v-145211h-145211zm-558312 188774v145159h145159v-145159h-145159zm186087 0v145159h145211v-145159h-145211zm186087 0v145159h145211v-145159h-145211zm186138 0v145159h145211v-145159h-145211z"/></svg>';
+        $list_icon = '<svg role="img" aria-label="' . esc_html__('List view', 'bon') . '" width="9.2mm" height="9.2mm" viewBox="0 0 9.2e5 9.2e5" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"><path id="b" d="m108262 104283v115600h703523v-115600h-703523zm0 198593v115652h703523v-115652h-703523zm0 198644v115600h703523v-115600h-703523zm0 198593v115600h703523v-115600h-703523z"/></svg>';
 	    $archive_layout = get_archive_layout();
         $listView = ($archive_layout === 'list') ? 'true' : 'false';
         $gridView = ($archive_layout !== 'list') ? 'true' : 'false';
 
         $control = '<div class="archive-control">';
-        $control .= '<button type="button" class="control-btn button button-primary" id="list-view-btn" aria-pressed="' . $listView . '"><img src="' . get_template_directory_uri() . '/images/list-icon.svg' . '" alt="' . esc_html__('List view', 'bon') . '" ></button>';
-        $control .= '<button type="button" class="control-btn button button-primary" id="grid-view-btn" aria-pressed="' . $gridView . '"><img src="' . get_template_directory_uri() . '/images/grid-icon.svg' . '" alt="' . esc_html__('Grid view', 'bon') . '" ></button>';
-        if ( $post_id ) {
-            $control .= '<h2 class="page-children-title">' . esc_html__( 'In this topic:', 'bon' ) . '</h2>';
+	    if ( $post_id ) {
+		    $control .= '<h2 class="page-children-title">' . esc_html__( 'In this topic:', 'bon' ) . '</h2>';
+	    } else if ( is_archive() ){
+		    $control .= '<h1 class="page-title">' . single_cat_title( '', false ) . '</h1>';
+        } else {
+		    $control .= '<h1 class="page-children-title">' . $title . '</h1>';
         }
-        $control .= '<span class="archive-control-label">' . esc_html__('Change view', 'bon').'</span>';
+	    $control .= '<span><span class="archive-control-label">' . esc_html__('Change view', 'bon').'</span>';
+	    $control .= '<button type="button" class="control-btn button " id="grid-view-btn" aria-pressed="' . $gridView . '">' . $grid_icon . '</button>';
+        $control .= '<button type="button" class="control-btn button " id="list-view-btn" aria-pressed="' . $listView . '">' . $list_icon . '</button></span>';
 	    $control .= '</div>';
+	    if ( is_archive() ){
+		    $control .= '<div class="archive-description">'.get_the_archive_description(). '</div>';
+	    }
 
         return $control;
     }

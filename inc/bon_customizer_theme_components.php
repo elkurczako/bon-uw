@@ -23,7 +23,7 @@ $wp_customize->add_section( 'home_section', array(
 
 $wp_customize->add_setting( 'home_content_layout', array(
 	'type'      => 'theme_mod',
-	'default'   => false,
+	'default'   => 'container',
 	'transport' => 'refresh',
 ));
 
@@ -31,10 +31,11 @@ $wp_customize->add_control( new WP_Customize_Control(
 	$wp_customize,
 	'home_content_layout_ext',
 	array(
-		'label'     => esc_html__( 'Narrow Layout', 'bon' ),
-		'description' => esc_html__( 'Half width on wider screens.', 'bon' ),
+		'label'     => esc_html__( 'Layout Width', 'bon' ),
+		'description' => esc_html__( 'Half content width, full content width  or fullscreen on wider screens.', 'bon' ),
 		'section'   => 'home_section',
-		'type'      => 'checkbox',
+		'type'      => 'select',
+		'choices'   => [ 'narrow-section' => esc_html__('Narrow', 'bon'), 'container' =>esc_html__('Content', 'bon'), 'full-width' => esc_html__('Fullscreen', 'bon')],
 		'settings'  => 'home_content_layout',
 	)
 ));
@@ -102,10 +103,11 @@ $wp_customize->add_control( new WP_Customize_Control(
 	$wp_customize,
 	'home_promo_layout_ext',
 	array(
-		'label'     => esc_html__( 'Narrow Layout', 'bon' ),
-		'description' => esc_html__( 'Half width on wider screens.', 'bon' ),
+		'label'     => esc_html__( 'Layout Width', 'bon' ),
+		'description' => esc_html__( 'Half content width, full content width  or fullscreen on wider screens.', 'bon' ),
 		'section'   => 'promo_section',
-		'type'      => 'checkbox',
+		'type'      => 'select',
+		'choices'   => [ 'narrow-section' => esc_html__('Narrow', 'bon'), 'container' =>esc_html__('Content', 'bon'), 'full-width' => esc_html__('Fullscreen', 'bon')],
 		'settings'  => 'home_promo_layout',
 	)
 ));
@@ -176,13 +178,38 @@ $wp_customize->add_control( new WP_Customize_Control(
 	$wp_customize,
 	'home_smart_box_layout_ext',
 	array(
-		'label'     => esc_html__( 'Narrow Layout', 'bon' ),
-		'description' => esc_html__( 'Half width on wider screens.', 'bon' ),
+		'label'     => esc_html__( 'Layout Width', 'bon' ),
+		'description' => esc_html__( 'Half content width, full content width  or fullscreen on wider screens.', 'bon' ),
 		'section'   => 'smart_box_section',
-		'type'      => 'checkbox',
+		'type'      => 'select',
+		'choices'   => [ 'narrow-section' => esc_html__('Narrow', 'bon'), 'container' =>esc_html__('Content', 'bon'), 'full-width' => esc_html__('Fullscreen', 'bon')],
 		'settings'  => 'home_smart_box_layout',
 	)
 ));
+
+$wp_customize->add_setting( 'home_smart_box_background', array(
+	'type'      => 'theme_mod',
+	'default'   => 0,
+	'transport' => 'refresh',
+));
+
+$wp_customize->add_control( new WP_Customize_Control(
+	$wp_customize,
+	'home_smart_box_background_ext',
+	array(
+		'label'     => esc_html__( 'Background Color', 'bon' ),
+		'description' => esc_html__( 'Section background. Determines text color. Default is transparent. See actual colors in Theme colors section. Main color adds some decoration outside the content area. ', 'bon' ),
+		'section'   => 'smart_box_section',
+		'type'      => 'select',
+		'choices'   => [ 0 => '--' . esc_html__('Default (transparent)', 'bon') . '--','white-bgr' => esc_html__('White', 'bon'), 'light-bgr' =>esc_html__('Light color ', 'bon'), 'accent-bgr' => esc_html__('Accent color', 'bon'), 'main-bgr' => esc_html__('Main color', 'bon')],
+		'settings'  => 'home_smart_box_background',
+	)
+));
+
+
+
+
+
 /* end home smart box section */
 /* End smart box section component */
 
@@ -249,13 +276,34 @@ $wp_customize->add_control( new WP_Customize_Control(
 	$wp_customize,
 	'home_smart_panel_layout_ext',
 	array(
-		'label'     => esc_html__( 'Narrow Layout', 'bon' ),
-		'description' => esc_html__( 'Half width on wider screens.', 'bon' ),
+		'label'     => esc_html__( 'Layout Width', 'bon' ),
+		'description' => esc_html__( 'Half content width, full content width  or fullscreen on wider screens.', 'bon' ),
 		'section'   => 'smart_panel_section',
-		'type'      => 'checkbox',
+		'type'      => 'select',
+		'choices'   => [ 'narrow-section' => esc_html__('Narrow', 'bon'), 'container' =>esc_html__('Content', 'bon'), 'full-width' => esc_html__('Fullscreen', 'bon')],
 		'settings'  => 'home_smart_panel_layout',
 	)
 ));
+
+$wp_customize->add_setting( 'home_smart_panel_background', array(
+	'type'      => 'theme_mod',
+	'default'   => 0,
+	'transport' => 'refresh',
+));
+
+$wp_customize->add_control( new WP_Customize_Control(
+	$wp_customize,
+	'home_smart_panel_background_ext',
+	array(
+		'label'     => esc_html__( 'Background Color', 'bon' ),
+		'description' => esc_html__( 'Section background. Determines text color. Default is transparent. See actual colors in Theme colors section. Main color adds some decoration outside the content area. ', 'bon' ),
+		'section'   => 'smart_panel_section',
+		'type'      => 'select',
+		'choices'   => [ 0 => '--' . esc_html__('Default (transparent)', 'bon') . '--','white-bgr' => esc_html__('White', 'bon'), 'light-bgr' =>esc_html__('Light color ', 'bon'), 'accent-bgr' => esc_html__('Accent color', 'bon'), 'main-bgr' => esc_html__('Main color', 'bon')],
+		'settings'  => 'home_smart_panel_background',
+	)
+));
+
 /* end home smart panels section */
 /* End smart panels section component */
 
@@ -352,14 +400,32 @@ $wp_customize->add_control( new WP_Customize_Control(
 	$wp_customize,
 	'home_news_layout_ext',
 	array(
-		'label'     => esc_html__( 'Narrow Layout', 'bon' ),
-		'description' => esc_html__( 'Half width on wider screens.', 'bon' ),
+		'label'     => esc_html__( 'Layout Width', 'bon' ),
+		'description' => esc_html__( 'Half content width, full content width  or fullscreen on wider screens.', 'bon' ),
 		'section'   => 'news_section',
-		'type'      => 'checkbox',
+		'type'      => 'select',
+		'choices'   => [ 'narrow-section' => esc_html__('Narrow', 'bon'), 'container' =>esc_html__('Content', 'bon'), 'full-width' => esc_html__('Fullscreen', 'bon')],
 		'settings'  => 'home_news_layout',
 	)
 ));
+$wp_customize->add_setting( 'home_news_background', array(
+	'type'      => 'theme_mod',
+	'default'   => 0,
+	'transport' => 'refresh',
+));
 
+$wp_customize->add_control( new WP_Customize_Control(
+	$wp_customize,
+	'home_news_background_ext',
+	array(
+		'label'     => esc_html__( 'Background Color', 'bon' ),
+		'description' => esc_html__( 'Section background. Determines text color. Default is transparent. See actual colors in Theme colors section. Main color adds some decoration outside the content area. ', 'bon' ),
+		'section'   => 'news_section',
+		'type'      => 'select',
+		'choices'   => [ 0 => '--' . esc_html__('Default (transparent)', 'bon') . '--','white-bgr' => esc_html__('White', 'bon'), 'light-bgr' =>esc_html__('Light color ', 'bon'), 'accent-bgr' => esc_html__('Accent color', 'bon'), 'main-bgr' => esc_html__('Main color', 'bon')],
+		'settings'  => 'home_news_background',
+	)
+));
 /* end home News section */
 /* End News section component */
 

@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg class="arrow-step" width="133.87mm" height="113.72mm" viewBox="0 0 133.87 113.72" xmlns="http://www.w3.org/2000/svg">
- <g transform="translate(-37.17 -66.257)">
-  <g>
-   <path class="arrow-light" style="fill:#004b00ff;" d="m171.04 66.257v93.097l-66.936 20.625-66.936-20.625v-93.097l66.936 20.625zm-5.1062 5.3955-61.83 19.201-61.83-20.259v85.995l61.83 19.052 61.83-19.052z"/>
-   <path class="arrow-light" style="fill:#004b00ff;" d="m160.74 77.654v77.712l-56.635 15.864-56.636-17.451v-76.124l56.713 17.853z"/>
-   <path class="arrow-dark" style="fill:#002a00ff;" d="m104.11 86.883v3.9713l-61.83-19.201v84.937l61.83 19.052v4.3372l-66.936-20.625v-93.097z"/>
-   <path class="arrow-dark" style="fill:#002a00ff;" d="m104.18 95.507-0.077 75.722 56.636-17.451-4.9e-4 -76.124z"/>
-  </g>
-  <text class="arrow-num" style="fill:#fff; font-family:inherit; font-weight:700; font-size: 500%;"><tspan id="h" y="150" x="85">4</tspan></text>
- </g>
+<svg class="arrow-step" width="90.541mm" height="90.541mm" version="1.1" viewBox="0 0 90.541 70.658" xmlns="http://www.w3.org/2000/svg">
+ <path d="m90.541 35.329a45.271 45.271 0 0 1-45.196 45.27 45.271 45.271 0 0 1-45.345-45.122 45.271 45.271 0 0 1 45.048-45.418 45.271 45.271 0 0 1 45.492 44.973" fill="#214478" stroke-width=".4"/>
+ <path d="m14.142 45.144q16.966-22.051 32.744-44.103h9.0772v42.629h14.542l-2.0911 5.6079h-12.451v5.798q0 6.4633 2.7089 7.8415 2.7089 1.3782 7.0811 1.3782v2.899h-28.942v-2.899q4.5623 0 7.1762-1.3782 2.6138-1.3782 2.6138-8.697v-4.9425h-30.938zm6.8435-1.4733h25.616v-34.36z" fill="#fff" stroke-width=".4" style="font-variant-position:super" aria-label="4"/>
 </svg>

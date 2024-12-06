@@ -221,10 +221,8 @@ function updateSmartBoxSection() {
 
 async function loadSmartboxSectionPreview() {
     let sectionData = document.getElementById('smart_box_section').value;
-    console.log(sectionData);
     if ( '' !== sectionData) {
         let smartBoxArray = JSON.parse(sectionData);
-        console.log(smartBoxArray);
         for (let i = 0 ; i < smartBoxArray.length; i++) {
             let boxObject = smartBoxArray[i];
             let elemId = insertSmartBox(boxObject.id);

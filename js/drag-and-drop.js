@@ -4,7 +4,6 @@ jQuery(function() {
 });
 
 function dragInit() {
-    console.log('drag init');
     if (document.body.classList.contains('wp-customizer')) {
 
         let draggable = document.querySelectorAll('div.section-frame');;

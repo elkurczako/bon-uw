@@ -17,7 +17,7 @@ add_action('widgets_init', 'register_bon_widgets');
 
 
 /**
- *  Widget to display number of posts from the same category
+ *  Widget to display menu of sibling pages
  */
 class Sibling_Pages extends WP_Widget
 {
@@ -58,12 +58,10 @@ class Sibling_Pages extends WP_Widget
 	        // Check if the post has any child
 	        if ( ! empty($children) ) {
 		        extract( $args );
-		        $title = apply_filters( 'widget_title', $instance['title'] );
 
 		        echo $before_widget;
-		        if ( ! empty( $title ) ) {
-			        echo $before_title . $title . $after_title;
-		        }
+			    echo $before_title . get_post( $top_level_parent )->post_title . $after_title;
+
 		        echo '<!-- Content of Widget -->';
 
 
@@ -74,14 +72,6 @@ class Sibling_Pages extends WP_Widget
 			        'orderby'     => 'menu_order',
 			        'order'       => 'ASC'
 		        );
-		        $is_top_level_page = ( $top_level_parent ===  $current_post_id ) ? 'current' : '';
-		        echo '<h3>';
-                if ( $is_top_level_page ) {
-	                echo '<span class="button button-secondary" >' . get_post( $top_level_parent )->post_title . '</span>';
-                } else {
-	                echo '<a class="button button-secondary" href="' . get_permalink( $top_level_parent ) . '" >' . get_post( $top_level_parent )->post_title . '</a>';
-                }
-                echo '</h3>';
 
 		        $first_children = new WP_Query( $query_args );
 
@@ -110,7 +100,8 @@ class Sibling_Pages extends WP_Widget
 					        while ( $second_children->have_posts() ) {
 						        $second_children->the_post();
 						        $current_child = ( $current_post_id === get_the_ID() );
-						        $link_class    = ( $current_child ) ? 'class="current" aria-current="page"' : '';
+								$class_parent = ( bon_page_has_children( get_the_ID() ) ) ? "page-has-children" : "";
+						        $link_class    = ( $current_child ) ? 'class="current ' . $class_parent . '" aria-current="page"' : 'class="' . $class_parent . '"';
 						        echo '<li><a href="' . get_permalink() . '" ' . $link_class . '>' . get_the_title() . '</a></li>';
 					        }
 					        echo '</ul>';
@@ -126,31 +117,6 @@ class Sibling_Pages extends WP_Widget
 		        echo $after_widget;
 	        }
         endif;
-	}
-
-	public function form($instance)
-	{
-		if (isset($instance['title'])) {
-			$title = $instance['title'];
-		} else {
-			$title = __('New title', 'Bon');
-		}
-        ?>
-		<p>
-			<label for="<?php echo $this->get_field_name('title'); ?>"><?php _e('Title:'); ?></label>
-			<input class="widefat" id="<?php echo $this->get_field_id('title'); ?>"
-			       name="<?php echo $this->get_field_name('title'); ?>" type="text"
-			       value="<?php echo esc_attr($title); ?>"/>
-		</p>
-		<?php
-	}
-
-	public function update($new_instance, $old_instance)
-	{
-		$instance = array();
-		$instance['title'] = (!empty($new_instance['title'])) ? strip_tags($new_instance['title']) : '';
-
-		return $instance;
 	}
 }
 

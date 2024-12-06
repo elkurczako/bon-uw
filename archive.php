@@ -11,27 +11,18 @@ get_header();
 the_breadcrumb();
 $content_width = (! is_active_sidebar('sidebar-1')) ? 'full-width' : '';
 echo '<div id="primary" class="container site-main ">';
-echo '<main id="content" tabindex="-1" class="' . $content_width . '">';
-    	if ( have_posts() ) : ?>
-			<div class="archive-header no-thumbnail">
-				<?php
-				echo '<div class="page-title accent"><h1>' . single_cat_title('', false) . '</h1></div>';
-				the_archive_description( '<div class="archive-description">', '</div>' );
-				?>
-			</div><!-- .page-header -->
-			<?php
+echo '<main id="content" tabindex="-1" class="archive-content ' . $content_width . '">';
+    	if ( have_posts() ) :
 			$archive_layout = get_archive_layout();
-			echo archive_control(); ?>
-            <div id="post-list" class="<?php echo esc_attr($archive_layout); ?>">
-                <?php
+			echo archive_control();
+            echo '<div id="post-list" class="' . esc_attr($archive_layout) .'">';
+
                 /* Start the Loop */
                 while ( have_posts() ) :
                     the_post();
                     get_template_part( 'template-parts/content-archive', get_post_type() );
-                endwhile; ?>
-			</div>
-			<?php
-
+                endwhile;
+			echo '</div>';
           the_posts_pagination();
 		else :
 			get_template_part( 'template-parts/content', 'none' );

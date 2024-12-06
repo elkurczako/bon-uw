@@ -7,11 +7,9 @@
  * @package bon
  */
 
-$narrow = get_theme_mod('home_content_layout');
-$narrow_layout = ( $narrow ) ? 'narrow-section' : '';
-$container = ( $narrow ) ? '' : 'container';
-	echo '<section class="home-content-wrap full-width bg-light ' . $narrow_layout . '">';
-        echo '<div class="home-content ' . $container . '">';
+$layout = bon_section_layout('home_content_layout');
+	echo '<section class="home-content-wrap full-width ' . $layout['section_width'] . '">';
+        echo '<div class="home-content ' . $layout['content_width'] . '">';
             the_content();
             /* post edit link */
             if ( get_edit_post_link() ) {

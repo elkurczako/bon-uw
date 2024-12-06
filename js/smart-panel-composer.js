@@ -103,7 +103,6 @@ function constructPanelHTML( panelNo ) {
 }
 
 function initTabEditor(tab) {
-    console.log(`INIT editor for: `, tab);
     let settings = {
         tinymce: {
             wpautop: true,
@@ -119,16 +118,12 @@ function initTabEditor(tab) {
     }
     let tabpanel = document.getElementById(tab.getAttribute('aria-controls'));
     let panelArea = tabpanel.querySelector('textarea');
-    console.log('Panel Area: ', panelArea);
     wp.editor.initialize(panelArea.id, settings);
 }
 
 function initTab( tab ) {
     tab.addEventListener('click', (evt) => {
         activateTab(evt);
-    });
-    tab.addEventListener('keyup', (evt) => {
-        tabKeyEvents(evt);
     });
 }
 
@@ -150,8 +145,4 @@ function deactivateTab() {
         const activePanel = document.getElementById(activeTab.getAttribute('aria-controls'));
         activePanel.classList.remove('active');
     }
-}
-
-function tabKeyEvents(evt) {
-console.log('Keyup EVENT');
 }

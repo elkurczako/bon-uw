@@ -5,64 +5,25 @@
  */
 
 $enabled = get_theme_mod('enable_home_smart_panel', '1');
-$narrow = get_theme_mod('home_smart_panel_layout') ? 'narrow-section' : '';
 if (is_front_page() && !$enabled ) return;
-?>
-<section class="smart-panel-section container <?php echo $narrow; ?>">
-	<?php
-	$smart_panel = get_theme_mod('home_smart_panel', '');
-	if ($smart_panel) {
-		$configuration =  get_the_content( '', false, $smart_panel );
-	if ( $configuration ) {
-		$configuration = unserialize( $configuration );
-		$tab_count     = count( $configuration );
-	} else {
-		$configuration = array( "" => "");
-		$tab_count = 1;
-	}
 
-    echo '<div id="tablist-'.$smart_panel.'" class="smart-panel">';
-		echo '<div id="tab-list-'.$smart_panel.'" role="tablist" aria-label="' . get_the_title($smart_panel) . '" aria-orientation="horizontal">';
-		$tab_no = 1;
-		while ($tab_no <= $tab_count) {
-			foreach ( $configuration as $tab => $tabpanel ) {
-				echo '<a href="#tabpanel-'.$tab_no.'-'.$smart_panel.'" id="tab-'.$tab_no.'-'.$smart_panel.'" class="tab" role="tab" aria-controls="tabpanel-'.$tab_no.'-'.$smart_panel.'" aria-selected="false">'.$tab.'</a>';
-				$tab_no++;
-			}
-		}
-		echo '</div>';
-		$tab_no = 1;
-		while ($tab_no <= $tab_count) {
-			foreach ( $configuration as $tab => $tabpanel ) {
-				echo '<div id="tabpanel-'.$tab_no.'-'.$smart_panel.'" class="tabpanel" role="tabpanel" aria-labelledby="tab-'.$tab_no.'-'.$smart_panel.'">';
-				echo wpautop($tabpanel);
-				echo '</div>';
-				$tab_no++;
-			}
-		}
-    echo '</div>';
-		if ( get_edit_post_link($smart_panel) ) {
-			edit_post_link(
-				sprintf(
-					wp_kses(
-					/* translators: %s: Name of current post. Only visible to screen readers */
-						__( 'Edit smart panel <span class="screen-reader-text">%s</span>', 'bon' ),
-						array(
-							'span' => array(
-								'class' => array(),
-							),
-						)
-					),
-					wp_kses_post( get_the_title($smart_panel) )
-				),
-				'',
-				'',
-				$smart_panel
-			);
-		}
-	} else {
-		echo '<h2>' . esc_html__('No Smart Panel section set', 'bon') . '</h2>';
-		echo '<p>' . esc_html__('Create at least one Smart Panel section in WordPress Admin, Choose which one to display here in Customize menu. ', 'bon') . '</p>';
-	}
-	?>
-</section>
+$smart_panel = get_theme_mod('home_smart_panel', '');
+$background = ( get_theme_mod('home_smart_panel_background') ) ? get_theme_mod('home_smart_panel_background') : '';
+$slider_mode = (get_post_meta($smart_panel, 'slider_mode', true)) ? 'bon-slider' : '';
+$layout = bon_section_layout('home_smart_panel_layout');
+$section_width = $layout['section_width'];
+
+if ($smart_panel) {
+	echo '<section class="smart-panel-section ' . $section_width .' ' . $background . '">';
+	if ( 'main-bgr' === $background ) echo '<div class="main-bgr-overlay"></div>';
+    echo do_shortcode( '[smart_panel panel_id='.$smart_panel.']', );
+	echo '</section>';
+} else {
+	$layout = bon_section_layout('home_smart_panel_layout');
+	echo '<section class="smart-panel-section ' . $layout['section_width'] .'">';
+	echo '<div class="smart-panel-wrapper ' . $layout['content_width'] . ' '. $slider_mode . '">';
+    echo '<h2>' . esc_html__('No Smart Panel section set', 'bon') . '</h2>';
+    echo '<p>' . esc_html__('Create at least one Smart Panel section in WordPress Admin, Choose which one to display here in Customize menu. ', 'bon') . '</p>';
+	echo '</div></section>';
+}
+

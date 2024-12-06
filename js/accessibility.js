@@ -61,19 +61,26 @@ function toggleAccessibilityPanel() {
  *  start observe color scheme button -  aria-pressed
  */
 function handleAccessibilityButtons() {
-    var wcagBtns = document.querySelectorAll('#wcag-schemes button');
+    const wcagBtns = document.querySelectorAll('#wcag-schemes button');
+    const resetButton = document.querySelector('#wcag-reset');
+    resetButton.addEventListener('click', (e) => {
+        colorSchemeBtnAction(e);
+        AccessibilityFontReset();
+    })
     for ( let i = 0; i < wcagBtns.length; i++) {
         if (wcagBtns[i] !== null) {
-            wcagBtns[i].addEventListener("click", colorSchemeBtnAction, true);
+            wcagBtns[i].addEventListener("click", (e) => {colorSchemeBtnAction(e);}, true);
         }
     }
+
 }
 
 /**
  * Handle color scheme button click
  */
-function colorSchemeBtnAction() {
-
+function colorSchemeBtnAction(event) {
+    let actionBtn = event.target;
+    if ( 'wcag-reset' === actionBtn.id ) actionBtn = document.querySelector('#automode');
     let wcagbtn = {
         'dark':document.querySelector('#nightmode'),
         'light':document.querySelector('#lightmode'),
@@ -82,7 +89,7 @@ function colorSchemeBtnAction() {
     };
     Object.entries(wcagbtn).forEach(([scheme, btn])=> {
             let state = btn.getAttribute('aria-pressed');
-            if (this === btn) {
+            if (actionBtn === btn) {
                 if (state === 'false') {
                     btn.setAttribute('aria-pressed', 'true');
                     document.body.classList.remove('nd-dark', 'nd-light', 'nd-contrast','nd-auto');
@@ -128,7 +135,6 @@ function addColorSchemeCookie(scheme = 'auto') {
         document.body.classList.add('nd-' + scheme);
         return;
     }
-    console.log(`Adding scheme ${scheme}`);
     let cookieName = '';
     if (scheme === 'dark') {
         cookieName = 'darkScheme';
@@ -197,10 +203,11 @@ function FontCookieModify(fontCookie) {
 }
 
 function AccessibilitySetZoom(zoom) {
-    console.log(zoom)
     if (parseInt(zoom) === 0 || parseInt(zoom) > 8) return; //max ilość kroków zooma
     AccessibilityFontReset();
     const ShowZoom = document.getElementById('zoom-ratio');
+    const zoomIndicator = document.getElementById('zoom-display');
+    const resetButton = document.getElementById('font-reset');
     let zoomFactor = parseInt(zoom) * 0.2;
     let DOMElements = [ //zmiana elementów tekstowych
         'body',
@@ -217,18 +224,23 @@ function AccessibilitySetZoom(zoom) {
     if (parseInt(zoom) > 0 ) {
         let ratio = parseInt(zoom) * 20 + 100;
         ShowZoom.innerHTML = ratio +'%';
+        zoomIndicator.dataset.zoomRatio = ratio.toString();
+        resetButton.ariaPressed = "false";
     }
 
     let newZoom = parseInt(zoom);
     const zoomDataElem = document.querySelector('body');
-    zoomDataElem.dataset.currentZoom = newZoom;
+    zoomDataElem.dataset.currentZoom = newZoom.toString();
     FontCookieModify(newZoom);
 }
 
 function AccessibilityFontReset() {
+   document.querySelector('#font-reset').ariaPressed = "true";
     const defaultFontSize = getComputedStyle(document.querySelector('body')).getPropertyValue("--basefont-size");
     const ShowZoom = document.getElementById('zoom-ratio');
+    const zoomIndicator = document.getElementById('zoom-display');
     ShowZoom.innerHTML = ' ';
+    zoomIndicator.dataset.zoomRatio = "0";
     let DOMElements = [
         'body',
     ];

@@ -9,14 +9,23 @@
 
 $current_layout = get_theme_mod('home_layout', '["content","smart-boxes","promo","latest","smart-panel"]');
 $layout = json_decode($current_layout);
-$narrow = ( get_theme_mod('home_smart_panel_layout') ||
-            get_theme_mod('home_smart_box_layout') ||
-            get_theme_mod('home_news_layout') ||
-            get_theme_mod('home_promo_layout') ||
-            get_theme_mod('home_promo_layout') ||
-            get_theme_mod('home_content_layout')
+
+$sections = array(
+        'home_smart_panel_layout',
+        'home_smart_box_layout',
+        'home_news_layout',
+        'home_promo_layout',
+        'home_content_layout'
 );
-$has_narrow_section = ( $narrow ) ? "has-narrow-section" : '';
+
+$has_narrow_section = '';
+foreach ($sections as $section) {
+    if ( get_theme_mod($section) === 'narrow-section') {
+	    $has_narrow_section = "has-narrow-section";
+        break;
+    }
+}
+
 get_header();
 the_breadcrumb();
 	 ?>

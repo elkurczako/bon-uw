@@ -5,11 +5,10 @@
  */
 
 $enabled = get_theme_mod('enable_home_promo', '1');
-$narrow = get_theme_mod('home_promo_layout') ? 'narrow-section' : '';
+$layout = bon_section_layout('home_promo_layout');
 if (is_front_page() && !$enabled ) return;
-?>
-<section class="promo container <?php echo $narrow; ?>">
-    <?php
+echo '<section class="promo container ' . $layout['section_width'] .'">';
+
     $promo = get_theme_mod('home_promo', '');
     if ($promo) {
 	    /* Polylang support */
@@ -43,5 +42,4 @@ if (is_front_page() && !$enabled ) return;
         echo '<h2>' . esc_html__('No promotional section set', 'bon') . '</h2>';
         echo '<p>' . esc_html__('Create at least one promotional section in WordPress Admin, Choose which one to display here in Customize menu. ', 'bon') . '</p>';
     }
-    ?>
-</section>
+echo '</section>';

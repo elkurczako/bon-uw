@@ -8,34 +8,47 @@
  */
 
 
-$head_img = get_theme_mod('404_image', '');
-if ($head_img !== '') {
-	$title_img = wp_get_attachment_image( $head_img, 'full', false, array( 'class)' => '404-thumbnail' ) );
+$head_img = get_theme_mod( '404_image', '' );
+if ( $head_img !== '' ) {
+	$title_img = wp_get_attachment_image( $head_img, 'full', false, array( 'class' => 'thumbnail-404' ) );
 } else {
-	$title_img = '<img src="' . get_template_directory_uri() . '/images/sad-panda.png" alt="' . esc_html__( 'I\'m sorry', 'bon' ) . '">' ;
+	$title_img = '<img src="' . get_template_directory_uri() . '/images/sad-panda.png" alt="' . esc_html__( 'I\'m sorry', 'bon' ) . '">';
 }
 get_header();
-	 ?>
-	<main id="content" class="container site-main" tabindex="-1">
-	<?php
+
 ?>
-		<section class="error-404 not-found">
-			<header class="page-header" >
-				<?php	echo '<div class="post-thumbnail">' . $title_img . '</div>'; ?>
-                <div class="page-title"><h1><span class="e404"><?php esc_html_e( 'Error 404!', 'bon' ); ?></span></h1></div>
-			</header><!-- .page-header -->
-			<div class="page-content">
-                <h2><?php esc_html_e( 'Oops! That page can&rsquo;t be found.', 'bon' ); ?></h2>
-				<p>
-                    <?php esc_html_e( 'It looks like nothing was found at this location. Maybe try one of the links below or a search?', 'bon' ); ?>
-                </p>
-				<?php
-				get_template_part('template-parts/section', 'smart-boxes');
-				?>
+    <div id="primary" class="container site-main ">
+        <main id="content" class="container site-main" tabindex="-1">
+            <?php
+            ?>
+            <section class="error-404 not-found">
+                <header class="page-header">
+                    <div class="page-title"><h1><span class="e404"><?php esc_html_e( 'Error 404!', 'bon' ); ?></span></h1>
+                    </div>
+                </header><!-- .page-header -->
+                <div class="content-not-found">
+                    <h2><?php esc_html_e( 'Oops! That page can&rsquo;t be found.', 'bon' ); ?></h2>
+                    <p class="content-404">
+                        <?php echo $title_img;
+                        esc_html_e( 'It looks like nothing was found at this location. Maybe try one of the links below or a search?', 'bon' );
 
-			</div><!-- .page-content -->
-		</section><!-- .error-404 -->
-	</main><!-- #main -->
-
+                        ?>
+                    </p>
+                    <section class="smart-boxes full-width main-bgr">
+                        <div class="main-bgr-overlay"></div>
+                        <?php
+                        $smart_box_section = get_theme_mod('home_smart_box', '');
+                        if ($smart_box_section) {
+                            echo do_shortcode( '[smart_boxes box_id=' . $smart_box_section . ' width=content]' );
+                        } else {
+                            echo '<h2>' . esc_html__('No Smart Boxes section set', 'bon') . '</h2>';
+                            echo '<p>' . esc_html__('Create at least one Smart Boxes section in WordPress Admin, Choose which one to display here in Customize menu. ', 'bon') . '</p>';
+                        }
+                        ?>
+                    </section>
+                </div><!-- .page-content -->
+            </section><!-- .error-404 -->
+        </main><!-- #main -->
+    </div>
 <?php
 get_footer();
