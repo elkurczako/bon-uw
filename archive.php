@@ -23,6 +23,18 @@ echo '<main id="content" tabindex="-1" class="archive-content ' . $content_width
                     get_template_part( 'template-parts/content-archive', get_post_type() );
                 endwhile;
 			echo '</div>';
+		    //project logos / info
+		    $project    = false;
+		    $project_id = get_post_meta( get_the_ID(), 'project', true );
+		    if ( $project_id > 0 ) {
+			    $project = get_post( $project_id );
+		    }
+		    if ( $project ) {
+			    $content_p = $project->post_content;
+			    echo '<div class="project-contents">';
+			    echo $content_p;
+			    echo '</div>';
+		    } // end project logos / info
           the_posts_pagination();
 		else :
 			get_template_part( 'template-parts/content', 'none' );

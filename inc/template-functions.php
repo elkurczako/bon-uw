@@ -78,3 +78,51 @@ function bon_section_layout( $section ): array {
 	return array( 'section_width' => $section_width, 'content_width' => $content_width);
 
 }
+
+/** Renders HTML Sitemap page content
+ * @return string
+ */
+function bon_sitemap() {
+
+	$main_page_id = get_option('page_on_front');
+	$args = array (
+		'sort_order' => 'asc',
+		'sort_column' => 'menu_order',
+		'parent' => 0,
+		'exclude' => $main_page_id
+	);
+
+	$pages = get_pages( $args );
+
+	$list = "<ul>";
+	$list .= "<li><a href='".home_url()."'>" . esc_html__('Home page', 'bon') . "</a></li>";
+	foreach ( $pages as $el ) {
+
+		$list .= "<li><a href='".get_permalink($el->ID)."'>".$el->post_title."</a>";
+		if ($children = bon_get_children($el->ID)) {
+			$list .=  "<ul>";
+			foreach ($children as $child) {
+				$list .=  "<li><a href='".get_permalink($child->ID)."'>".$child->post_title."</a></li>";
+			}
+			$list .= "</ul>";
+		}
+		$list .=  "</li>";
+	}
+	$list .= "</ul>";
+
+
+	return $list;
+}
+
+function bon_get_children($id) {
+	$args = array (
+		'sort_order' => 'asc',
+		'sort_column' => 'menu_order',
+		'parent' => $id
+	);
+
+	return get_pages( $args );
+}
+
+add_shortcode('bon-sitemap', 'bon_sitemap');
+

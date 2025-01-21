@@ -57,8 +57,8 @@ function prepare_latest_posts( $atts = array(), $content = null ) {
 	$latest_html .= '<span id="news-loading" class="sr-only" aria-live="assertive" aria-atomic="true"></span>';
 	$latest_html .= '<div id="post-list" class="' . esc_attr($archive_layout) . '">';
 
-	$cats = implode(',', $cats_arr);
-	$latest_html .= bon_get_latest_posts_part( $cats[0], $posts_per_page );
+	//$cats = implode(',', $cats_arr);
+	$latest_html .= bon_get_latest_posts_part( $cats_arr[0], $posts_per_page );
 
 	$latest_html .= '</div>';
 	$latest_html .= '<style>.home #post-list.grid article, .search #post-list.grid article {width: calc((100% - '. $cols - 1 .'em) / ' . $cols . ');}</style>';
@@ -81,7 +81,6 @@ function prepare_latest_posts( $atts = array(), $content = null ) {
 }
 
 function bon_get_latest_posts_part( $cat_id = 0, $posts_per_page = 3 ) {
-	global $wpdb;
 	$args = array(
 		'cat' => $cat_id,
 		'posts_per_page' => $posts_per_page,

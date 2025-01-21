@@ -104,7 +104,7 @@ function smartpanel_composer_html( $post ) {
 	$configuration = get_the_content($post->ID);
     if ( $configuration ) {
 	    $configuration = unserialize( $configuration );
-	    $tab_count     = count( $configuration );
+	    $tab_count     = ($configuration !== false) ? count( $configuration ) : 1;
     } else {
         $configuration = array( "" => "");
 	    $tab_count = 1;
@@ -121,7 +121,7 @@ function smartpanel_composer_html( $post ) {
         <button class="tab-shift" type="button" data-shift="left"><?php esc_html_e( 'Move left', 'bon' );?><?php printf($moveIco, 180); ?></button>
         <button class="tab-shift" type="button" data-shift="right"><?php esc_html_e( 'Move right', 'bon' );?><?php printf($moveIco, 0) ?></button>
         <button id="tab-remove" type="button"><?php esc_html_e( 'Remove this Tab', 'bon' ); ?><?php echo $removeIco; ?></button>
-        <span><?php esc_html_e( 'Shortcode for this Smart Panel (click to copy to clipboard)', 'bon' );?>:
+        <span class="tabpanel-info"><?php esc_html_e( 'Shortcode for this Smart Panel (click to copy to clipboard)', 'bon' );?>:
             <button type="button" style="width: unset;" onclick="(() => {
                     const button = this;
                     button.classList.add('shortcode-copied');

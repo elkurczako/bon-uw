@@ -92,3 +92,25 @@ $wp_customize->add_control(new WP_Customize_Media_Control(
 	) ) );
 //end 404 image
 
+//accessibility panel style
+$wp_customize->add_setting( 'accessibility_panel' , array(
+	'type'		=> 'theme_mod',
+	'default'	=> 'nice',
+	'transport'	=> 'refresh',
+) );
+$wp_customize->add_control( new WP_Customize_Control(
+	$wp_customize,
+	'archive_view_ext',
+	array(
+		'label'		=> __( 'Accessibility panel style:', 'bon' ),
+		'description'	=> __( 'Choose the panel icons. ', 'bon' ),
+		'section'	=> 'bon_theme',
+		'type'		=> 'radio',
+		'choices'	=> array(
+			'nice' => __('Modern style', 'bon'),
+			'ugly' => __('Classic style', 'bon'),
+		),
+		'settings' => 'accessibility_panel'
+	) ) );
+
+//end accessibility panel style

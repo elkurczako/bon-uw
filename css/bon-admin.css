@@ -1,7 +1,17 @@
 /*
 * Stylesheet for BON-UW Theme Admin components
+* Version: 1.1.10
 */
 
+:root {
+    --main: #103a60;
+    --accent: #1f71b1;
+    --text: #24292d;
+    --light: #f2f2f2;
+    --bgr: transparent;
+    --white: #fff;
+    --gray: #a1adb6;
+}
 
 .screen-reader-text,
 .sr-only {
@@ -174,6 +184,15 @@
 /*
 *  Tablist composer
  */
+
+.tabpanel-info {
+    display: inline-block;
+    margin: 1em;
+    vertical-align: top;
+    border: 1px dotted;
+    padding: 0.3em;
+}
+
 .smart-panel {
     position: relative;
     height: 55em;
@@ -182,30 +201,27 @@
     margin: 0;
 }
 .tab {
-    border: 1px solid #c3c4c7;
+    border: 1px solid black;
     display: inline-block;
     max-width: 20em;
     height: 3em;
-    border-radius: 0.5em 0.5em 0 0;
     border-bottom-color: white;
     position: relative;
     text-align: center;
     padding-top: 0.5em;
     margin: 0 0 0 10px;
     outline: 2px solid white;
-    border-top-width: 5px;
-    top: -5px;
     background-color: #f0f0f1;
 }
 #tab-list .tab:first-child {
     margin-left: 0;
 }
-.tab[aria-selected="true"] {
+.tab[aria-selected="true"],
+a.tab[aria-selected="true"]:focus {
     z-index: 30;
-    border-top-color: #2271b1;
     background-color: #fff;
-    box-shadow: 0 -2px 3px 0px gray;
     outline: none;
+    box-shadow:none;
 }
 .tab [type="text"] {
     width: calc(100% - 1em);
@@ -227,17 +243,16 @@
     width: auto;
 }
 .tabpanel {
-    border-top: 1px solid #c3c4c7;
+    border-top: 1px solid black;
     position: absolute;
     width: 100%;
     top: 3.5em;
     padding-top: 3px;
-    border-left: 1px solid #c3c4c7;
+    border-left: 1px solid black;
     background-color: #fff;
 }
 .tabpanel.active {
     z-index: 20;
-    box-shadow: 0 2px 3px 0px lightgray;
 }
 .tabpanel-title {
     text-align: center;
@@ -247,8 +262,8 @@
 .tabpanel-image-controls {
     display: flex;
     gap: 1em;
-    padding: 0 1em;
-    justify-content: center;
+    padding: 0 4em;
+    justify-content: end;
 }
 div[id^="wp-tabeditor"] {
     display: inline-block;

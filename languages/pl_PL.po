@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: BON-UW\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/bon-uw\n"
-"POT-Creation-Date: 2024-12-03 15:01+0100\n"
-"PO-Revision-Date: 2024-12-04 15:42+0100\n"
+"POT-Creation-Date: 2025-01-07 15:47+0100\n"
+"PO-Revision-Date: 2025-01-17 13:44+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: pl_PL\n"
@@ -27,15 +27,15 @@ msgstr ""
 msgid "I'm sorry"
 msgstr "Przepraszam"
 
-#: 404.php:25
+#: 404.php:26
 msgid "Error 404!"
 msgstr "Błąd 404!"
 
-#: 404.php:28
+#: 404.php:30
 msgid "Oops! That page can&rsquo;t be found."
 msgstr "Treść której szukasz, nie została znaleziona pod tym adresem."
 
-#: 404.php:30
+#: 404.php:33
 msgid ""
 "It looks like nothing was found at this location. Maybe try one of the links "
 "below or a search?"
@@ -43,169 +43,217 @@ msgstr ""
 "Żadna strona nie znajduje się pod tym adresem. Sprawdź, czy wpisany adres "
 "jest poprawny, lub skorzystaj z wyszukiwarki."
 
+#: 404.php:44 template-parts/section-smart-boxes.php:19
+msgid "No Smart Boxes section set"
+msgstr "Nie ustawiono sekcji Smart Box"
+
+#: 404.php:45 template-parts/section-smart-boxes.php:20
+msgid ""
+"Create at least one Smart Boxes section in WordPress Admin, Choose which one "
+"to display here in Customize menu. "
+msgstr ""
+"Utwórz co najmniej jedną sekcję Smart Boxów w administracji WordPress. "
+"Wybierz, która ma tutaj być wyświetlana w menu Dostosuj."
+
 #: footer.php:17 footer.php:29
 msgid "bottom menu"
 msgstr "menu dolne"
 
-#: functions.php:30
+#: functions.php:31
+msgid "Add Info Icon"
+msgstr "Ikona informacji"
+
+#: functions.php:41
+msgid "Add Number 1"
+msgstr "Dodaj numer 1"
+
+#: functions.php:51
+msgid "Add Number 2"
+msgstr "Dodaj numer 2"
+
+#: functions.php:61
+msgid "Add Number 3"
+msgstr "Dodaj numer 3"
+
+#: functions.php:71
+msgid "Add Number 4"
+msgstr "Dodaj numer 4"
+
+#: functions.php:95
 msgid "Primary"
 msgstr "Podstawowy"
 
-#: functions.php:31 functions.php:32
+#: functions.php:96 functions.php:97
 msgid "Bottom"
 msgstr "Dolny"
 
-#: functions.php:97
-msgid "Sidebar"
-msgstr "Pasek boczny"
+#: functions.php:162
+msgid "Top widgets"
+msgstr "Górny obszar widżetów"
 
-#: functions.php:99 functions.php:110 functions.php:121 functions.php:132
-#: functions.php:143
+#: functions.php:164 functions.php:175 functions.php:186 functions.php:197
+#: functions.php:208 functions.php:219
 msgid "Add widgets here."
 msgstr "Tutaj dodaj widgety."
 
-#: functions.php:108
+#: functions.php:173
+msgid "Sidebar"
+msgstr "Pasek boczny"
+
+#: functions.php:184
 msgid "Footer address"
 msgstr "Adres w stopce"
 
-#: functions.php:119
+#: functions.php:195
 msgid "Footer left"
 msgstr "Stopka lewa"
 
-#: functions.php:130
+#: functions.php:206
 msgid "Footer center"
 msgstr "Stopka środek"
 
-#: functions.php:141
+#: functions.php:217
 msgid "Footer right"
 msgstr "Stopka prawa"
 
-#: functions.php:167
+#: functions.php:243
 msgid "Close Accessibility Tools"
 msgstr "Zamknij narzędzia dostępności"
 
-#: functions.php:168 inc/accessibility.php:10
+#: functions.php:244 inc/accessibility.php:31
 msgid "Open Accessibility Tools"
 msgstr "Otwórz narzędzia dostępności"
 
-#: functions.php:169
+#: functions.php:245
 msgid "active"
 msgstr "aktywny"
 
-#: functions.php:172
+#: functions.php:248
 msgctxt "News section - like All News, ajax string"
 msgid "All "
 msgstr "Wszystkie "
 
-#: functions.php:173
+#: functions.php:249
 msgctxt "News section - like All News, ajax string"
 msgid "Loading "
 msgstr "Ładowanie "
 
-#: functions.php:176
+#: functions.php:252
 msgid "file format"
 msgstr "format pliku"
 
-#: functions.php:177
+#: functions.php:253
 msgid "file size"
 msgstr "wielkość pliku"
 
-#: functions.php:205
+#: functions.php:254
+msgid "Show big image."
+msgstr "Pokaż duży obraz."
+
+#: functions.php:285
 msgid "Move Box to left"
 msgstr "Przesuń Box w lewo"
 
-#: functions.php:206
+#: functions.php:286
 msgid "Move Box to right"
 msgstr "Przesuń Box w prawo"
 
-#: functions.php:207
+#: functions.php:287
 msgid "Remove Box"
 msgstr "Usuń Box"
 
-#: functions.php:208
+#: functions.php:288
 msgid "Edit Box"
 msgstr "Edytuj Smart-Box"
 
-#: functions.php:209 inc/bon_smart_box_section_post_type.php:128
-#: inc/bon_smart_panel_post_type.php:171
+#: functions.php:289 inc/bon_smart_box_section_post_type.php:128
+#: inc/bon_smart_panel_post_type.php:169
 msgid "Add Image"
 msgstr "Dodaj obrazek"
 
-#: functions.php:210 inc/bon_smart_box_section_post_type.php:130
-#: inc/bon_smart_panel_post_type.php:172
+#: functions.php:290 inc/bon_smart_box_section_post_type.php:130
+#: inc/bon_smart_panel_post_type.php:170
 msgid "Remove Image"
 msgstr "Usuń obrazek"
 
-#: functions.php:211
+#: functions.php:291
 msgid "Add text here"
 msgstr "Tutaj dodaj tekst."
 
-#: functions.php:214
+#: functions.php:294
 msgid "Image not found"
 msgstr "Nie znaleziono obrazu"
 
-#: functions.php:369
+#: functions.php:338
+msgid "Couldn't copy theme language files."
+msgstr "Nie można skopiować plików językowych motywu."
+
+#: functions.php:342
+msgid "BON UW Theme block translations successfully installed."
+msgstr "Tłumaczenia bloków motywu BON UW zostały pomyślnie zainstalowane."
+
+#: functions.php:471
 msgid "Read More"
 msgstr "Czytaj dalej"
 
-#: functions.php:387
+#: functions.php:489
 msgid "Breadcrumbs"
 msgstr "Okruszki"
 
-#: functions.php:390
+#: functions.php:492
 msgid "You are here:"
 msgstr "Jesteś tutaj:"
 
-#: functions.php:422 functions.php:426 functions.php:430
+#: functions.php:524 functions.php:528 functions.php:532
 #, php-format
 msgid "%s"
 msgstr "%s"
 
-#: functions.php:426
+#: functions.php:528
 msgctxt "monthly archives date format"
 msgid "F Y"
 msgstr "Y M"
 
-#: functions.php:430
+#: functions.php:532
 msgctxt "yearly archives date format"
 msgid "Y"
 msgstr "Y"
 
-#: functions.php:434
+#: functions.php:536
 msgid "Content tagged with"
 msgstr "Treści z tagiem"
 
-#: functions.php:437
+#: functions.php:539
 #, php-format
 msgid "\"%s\""
-msgstr ""
+msgstr "\"%s\""
 
-#: functions.php:457
+#: functions.php:559
 msgid "Search results"
 msgstr "Wyniki wyszukiwania"
 
-#: functions.php:619 template-parts/content-page.php:28
-#: template-parts/content.php:71
+#: functions.php:722 template-parts/content-page.php:40
+#: template-parts/content.php:85
 msgid "Pages:"
 msgstr "Strony:"
 
-#: functions.php:621
+#: functions.php:724
 msgid "Page "
 msgstr "Strona "
 
-#: functions.php:626
+#: functions.php:729
 msgid "Next Page"
 msgstr "Następna strona"
 
-#: functions.php:627
+#: functions.php:730
 msgid "Previous Page"
 msgstr "Poprzednia strona"
 
-#: functions.php:641
+#: functions.php:744
 msgid "Pages"
 msgstr "Strony"
 
-#: functions.php:649
+#: functions.php:752
 msgid "Page"
 msgstr "Strona"
 
@@ -217,11 +265,11 @@ msgstr "Skocz do treści"
 msgid "Skip to main menu"
 msgstr "Skocz do menu"
 
-#: header.php:52 header.php:56
+#: header.php:53 header.php:57
 msgid " Home page"
 msgstr " Strona główna"
 
-#: header.php:80 header.php:85
+#: header.php:81 header.php:86
 msgid "Primary Menu"
 msgstr "Menu Główne"
 
@@ -238,51 +286,47 @@ msgstr "podwójne stuknięcie otwiera link"
 msgid "Expand %1$s"
 msgstr "Rozwiń %1$s"
 
-#: inc/accessibility.php:15
+#: inc/accessibility.php:36
 msgid "Zoom: "
 msgstr "Powiększenie: "
 
-#: inc/accessibility.php:20
+#: inc/accessibility.php:41
 msgid "Increase font size"
 msgstr "Powiększ czcionkę"
 
-#: inc/accessibility.php:26
-msgid "Default font size – 16px"
-msgstr "Domyślny rozmiar czcionki – 16px"
+#: inc/accessibility.php:47
+msgid "Default font size"
+msgstr "Domyślny rozmiar czcionki"
 
-#: inc/accessibility.php:32
+#: inc/accessibility.php:53
 msgid "Decrease font size"
 msgstr "Zmniejsz czcionkę"
 
-#: inc/accessibility.php:35
-msgid "Color Scheme"
-msgstr "Schemat kolorów"
-
-#: inc/accessibility.php:41
-msgid "System – default"
-msgstr "Domyślny – systemowy"
-
-#: inc/accessibility.php:47
-msgid "Light"
-msgstr "Jasny"
-
-#: inc/accessibility.php:53
-msgid "Dark"
-msgstr "Ciemny"
-
-#: inc/accessibility.php:59
-msgid "Contrast"
-msgstr "Kontrastowy (żółty na niebieskim)"
+#: inc/accessibility.php:60
+msgid "Default – system colors"
+msgstr "Domyślne - kolor systemu"
 
 #: inc/accessibility.php:66
-msgid "Reset Settings"
-msgstr "Przywróć ustawienia domyślne"
+msgid "Light color scheme"
+msgstr "Jasna kolorystyka"
 
-#: inc/bon_customizer_colors.php:5
+#: inc/accessibility.php:72
+msgid "Dark color scheme"
+msgstr "Ciemna kolorystyka"
+
+#: inc/accessibility.php:78
+msgid "Yellow on blue scheme"
+msgstr "Tryb żółty na niebieskim"
+
+#: inc/accessibility.php:85
+msgid "Reset display Settings"
+msgstr "Resetuj ustawienia"
+
+#: inc/bon_customizer_colors.php:4
 msgid "Theme color settings"
 msgstr "Ustawienia kolorów motywu"
 
-#: inc/bon_customizer_colors.php:6
+#: inc/bon_customizer_colors.php:5
 msgid ""
 "Additional visual customization for the theme. Carefully choose the color "
 "set to meet "
@@ -290,71 +334,71 @@ msgstr ""
 "Dodatkowe dostosowanie wizualne motywu. Starannie wybierz zestaw kolorów, "
 "aby spełnić"
 
-#: inc/bon_customizer_colors.php:6
+#: inc/bon_customizer_colors.php:5
 msgid "WCAG Success Criterion 1.4.3 – Contrast (Minimum) (Level AA) "
 msgstr "Kryterium sukcesu WCAG 1.4.3 - Kontrast (minimalny) (poziom AA)"
 
-#: inc/bon_customizer_colors.php:20
+#: inc/bon_customizer_colors.php:14
 msgid "Text Color"
 msgstr "Kolor tekstu"
 
-#: inc/bon_customizer_colors.php:21
+#: inc/bon_customizer_colors.php:15
 msgid "Content text color "
 msgstr "Kolor tekstu treści"
 
-#: inc/bon_customizer_colors.php:33
+#: inc/bon_customizer_colors.php:27
 msgid "Main Color"
 msgstr "Kolor główny"
 
-#: inc/bon_customizer_colors.php:34
+#: inc/bon_customizer_colors.php:28
 msgid "Color used in menu, buttons "
 msgstr "Kolor używany w menu, przyciskach"
 
-#: inc/bon_customizer_colors.php:46
+#: inc/bon_customizer_colors.php:40
 msgid "Accent Color"
 msgstr "Kolor wyróżnień"
 
-#: inc/bon_customizer_colors.php:47
+#: inc/bon_customizer_colors.php:41
 msgid "Color used for headings, links, icons, button borders etc. "
 msgstr "Kolor używany do nagłówków, linków, ikon, obramowań przycisków itp."
 
-#: inc/bon_customizer_colors.php:59
+#: inc/bon_customizer_colors.php:53
 msgid "Light Color"
 msgstr "Kolor jasny"
 
-#: inc/bon_customizer_colors.php:60
+#: inc/bon_customizer_colors.php:54
 msgid "Color used for section and panel backgrounds "
 msgstr "Kolor używany dla tła sekcji i paneli"
 
-#: inc/bon_customizer_colors.php:72
+#: inc/bon_customizer_colors.php:62
 msgid "Site background - default transparent "
 msgstr "Tło witryny - domyślnie przezroczyste"
 
-#: inc/bon_customizer_controls.php:51
+#: inc/bon_customizer_controls.php:50
 msgid "header"
 msgstr "nagłówek strony"
 
-#: inc/bon_customizer_controls.php:56
+#: inc/bon_customizer_controls.php:55
 msgid "page content"
 msgstr "treść strony"
 
-#: inc/bon_customizer_controls.php:57
+#: inc/bon_customizer_controls.php:56
 msgid "navigation boxes"
 msgstr "panele nawigacji"
 
-#: inc/bon_customizer_controls.php:58
+#: inc/bon_customizer_controls.php:57
 msgid "promotion"
 msgstr "promocja"
 
-#: inc/bon_customizer_controls.php:59
+#: inc/bon_customizer_controls.php:58
 msgid "latest posts"
 msgstr "ostatnie wpisy"
 
-#: inc/bon_customizer_controls.php:60
+#: inc/bon_customizer_controls.php:59
 msgid "link panel"
 msgstr "panel linków"
 
-#: inc/bon_customizer_controls.php:70
+#: inc/bon_customizer_controls.php:69
 msgid "footer"
 msgstr "stopka strony"
 
@@ -620,6 +664,22 @@ msgstr "Obraz strony błędu 404:"
 msgid "Adds custom image to 404 page content header. "
 msgstr "Dodaje własny obrazek do nagłówka treści strony 404. "
 
+#: inc/bon_customizer_theme_settings.php:105
+msgid "Accessibility panel style:"
+msgstr "Styl panelu dostępności:"
+
+#: inc/bon_customizer_theme_settings.php:106
+msgid "Choose the panel icons. "
+msgstr "Wybierz ikony panelu."
+
+#: inc/bon_customizer_theme_settings.php:110
+msgid "Modern style"
+msgstr "Nowoczesny styl"
+
+#: inc/bon_customizer_theme_settings.php:111
+msgid "Classic style"
+msgstr "Klasyczny styl"
+
 #: inc/bon_person_post_type.php:8 inc/bon_person_post_type.php:43
 msgid "Persons"
 msgstr "Osoby"
@@ -855,6 +915,14 @@ msgstr "Projekt został zaktualizowany."
 #: inc/bon_projects_post_type.php:138
 msgid "Select project"
 msgstr "Wybierz projekt"
+
+#: inc/bon_projects_post_type.php:166 inc/bon_projects_post_type.php:195
+msgid "Select Project"
+msgstr "Wybierz projekt"
+
+#: inc/bon_projects_post_type.php:191
+msgid "Projekt"
+msgstr "Projekt"
 
 #: inc/bon_promo_post_type.php:13 inc/bon_promo_post_type.php:14
 msgid "Promo"
@@ -1263,42 +1331,42 @@ msgstr "Slajd"
 msgid "Panel"
 msgstr "ZakładkiŹ"
 
-#: inc/bon_smart_panel_post_type.php:165
+#: inc/bon_smart_panel_post_type.php:163
 #, php-format
 msgctxt "slide or tab image"
 msgid "%1$s image"
 msgstr "obraz %1$s"
 
-#: inc/bon_smart_panel_post_type.php:169
+#: inc/bon_smart_panel_post_type.php:167
 #, php-format
 msgid "%1$s %2$d Image"
 msgstr "%1$s %2$d Obraz"
 
-#: inc/bon_theme_functions.php:17
+#: inc/bon_theme_functions.php:18
 msgid "Display list of child pages"
 msgstr "Wyświetlanie listy stron podrzędnych"
 
-#: inc/bon_theme_functions.php:30
+#: inc/bon_theme_functions.php:31
 msgid "Canonical URL"
 msgstr "Kanoniczny adres URL"
 
-#: inc/bon_theme_functions.php:38
+#: inc/bon_theme_functions.php:39
 msgid "No content caching"
 msgstr "Nie buforuj zawartości"
 
-#: inc/bon_theme_functions.php:50
+#: inc/bon_theme_functions.php:51
 msgid "Event - schedule displaying"
 msgstr "Wydarzenie - harmonogram wyświetlania"
 
-#: inc/bon_theme_functions.php:66
+#: inc/bon_theme_functions.php:67
 msgid "Display the list of child pages under the page header?"
 msgstr "Wyświetlać listę stron podrzędnych pod nagłówkiem strony?"
 
-#: inc/bon_theme_functions.php:74
+#: inc/bon_theme_functions.php:75
 msgid "Custom canonical URL"
 msgstr "Własny kanoniczny adres URL"
 
-#: inc/bon_theme_functions.php:75
+#: inc/bon_theme_functions.php:76
 msgid ""
 "You can set this URL to tell search engines that the remote version of the "
 "content should be indexed. If this is the original version of your content, "
@@ -1308,27 +1376,27 @@ msgstr ""
 "indeksowana wersja treści pod podanym adresem. Jeśli tutaj jest oryginalna "
 "wersja treści, pozostaw to pole puste."
 
-#: inc/bon_theme_functions.php:82
+#: inc/bon_theme_functions.php:83
 msgid "No cache for this Post / Page"
 msgstr "Brak pamięci podręcznej dla tego wpisu / strony"
 
-#: inc/bon_theme_functions.php:83
+#: inc/bon_theme_functions.php:84
 msgid "Adds no cache headers for this post"
 msgstr "Dodaje nagłówki no-cache dla tego wpisu"
 
-#: inc/bon_theme_functions.php:97
+#: inc/bon_theme_functions.php:98
 msgid "global option \"Days to display Event...\""
 msgstr "opcję globalną „Dni wyświetlania wydarzenia…”"
 
-#: inc/bon_theme_functions.php:113
+#: inc/bon_theme_functions.php:114
 msgid "Information about Events functionality"
 msgstr "Informacje o Wydarzeniach"
 
-#: inc/bon_theme_functions.php:113
+#: inc/bon_theme_functions.php:114
 msgid "Click to learn more"
 msgstr "Kliknij, aby dowiedzieć się więcej"
 
-#: inc/bon_theme_functions.php:114
+#: inc/bon_theme_functions.php:115
 msgid ""
 "Events are just normal WordPress posts, but their behavior differs from "
 "other posts. They are displayed for a chosen number of days and then "
@@ -1338,7 +1406,7 @@ msgstr ""
 "innych wpisów. Są one wyświetlane przez wybraną liczbę dni, a następnie "
 "automatycznie usuwane pod koniec dnia ustawionego jako \"Data wydarzenia\"."
 
-#: inc/bon_theme_functions.php:115
+#: inc/bon_theme_functions.php:116
 #, php-format
 msgid ""
 "To set up an Event properly, one must set the \"Event' Date\". It has to be "
@@ -1362,43 +1430,43 @@ msgstr ""
 "ich wyświetlania, musisz je edytować i zapisać ponownie (nawet bez zmiany "
 "czegokolwiek)."
 
-#: inc/bon_theme_functions.php:117
+#: inc/bon_theme_functions.php:118
 msgid "Make this post an Event"
 msgstr "Ustaw ten wpis jako wydarzenie"
 
-#: inc/bon_theme_functions.php:118
+#: inc/bon_theme_functions.php:119
 msgid "Event Dates"
 msgstr "Daty wydarzenia"
 
-#: inc/bon_theme_functions.php:120
+#: inc/bon_theme_functions.php:121
 msgid "Event's Date (end date): "
 msgstr "Data wydarzenia (data zakończenia wyświetlania): "
 
-#: inc/bon_theme_functions.php:120
+#: inc/bon_theme_functions.php:121
 msgid "Required"
 msgstr "Wymagane"
 
-#: inc/bon_theme_functions.php:121
+#: inc/bon_theme_functions.php:122
 msgid "Date earlier than now will be saved as today."
 msgstr "Data wcześniejsza niż aktualna zostanie zapisana jako dzisiaj."
 
-#: inc/bon_theme_functions.php:123
+#: inc/bon_theme_functions.php:124
 msgid "Start displaying on: "
 msgstr "Rozpocznij wyświetlanie: "
 
-#: inc/bon_theme_functions.php:125
+#: inc/bon_theme_functions.php:126
 msgid "Move to trash when expires"
 msgstr "Przenieś do kosza po zakończeniu"
 
-#: inc/bon_theme_functions.php:246
+#: inc/bon_theme_functions.php:247
 msgid "Days to display Event posts before event's end date"
 msgstr "Ile dni wyświetlać Wydarzenia przed ich data końcową."
 
-#: inc/bon_theme_functions.php:262
+#: inc/bon_theme_functions.php:263
 msgid "Set expired Events as Drafts."
 msgstr "Ustaw zakończone wydarzenia jako szkice."
 
-#: inc/bon_theme_functions.php:273
+#: inc/bon_theme_functions.php:274
 msgid ""
 "This setting is added by the BON-UW Theme. Sets standard number of days to "
 "display posts with Event functionality. You can override this for individual "
@@ -1408,7 +1476,7 @@ msgstr ""
 "dni wyświetlania wpisów z funkcją Wydarzenia. Możesz zastąpić tę opcję dla "
 "poszczególnych wpisów na ekranie edycji."
 
-#: inc/bon_theme_functions.php:281
+#: inc/bon_theme_functions.php:282
 msgid ""
 "You can change default Event expiring action. Instead moving to Trash, "
 "expired Events will be saved as drafts. That way they can be reusable."
@@ -1495,7 +1563,7 @@ msgctxt "Category name for News section categories selector"
 msgid "%s"
 msgstr "%s"
 
-#: inc/shortcodes/bon_latest_posts.php:112
+#: inc/shortcodes/bon_latest_posts.php:111
 msgid "Invalid category ID"
 msgstr "Nieprawidłowy identyfikator kategorii"
 
@@ -1548,6 +1616,10 @@ msgstr "Edytuj %1$s <span class=\"screen-reader-text\">%2$s</span>"
 msgid "Slider navigation"
 msgstr "Nawigacja pokazu slajdów"
 
+#: inc/template-functions.php:98 inc/template-tags.php:144
+msgid "Home page"
+msgstr "Strona główna"
+
 #: inc/template-tags.php:28
 #, php-format
 msgctxt "post date"
@@ -1577,10 +1649,6 @@ msgstr "w %1$s"
 msgid "Tagged %1$s"
 msgstr "Tagi: %1$s"
 
-#: inc/template-tags.php:144
-msgid "Home page"
-msgstr "Strona główna"
-
 #: inc/template-tags.php:174
 msgid "Grid view"
 msgstr "Widok siatki"
@@ -1593,7 +1661,7 @@ msgstr "Widok listy"
 msgid "In this topic:"
 msgstr "W tym temacie:"
 
-#: inc/template-tags.php:188
+#: inc/template-tags.php:190
 msgid "Change view"
 msgstr "Zmień widok"
 
@@ -1663,7 +1731,7 @@ msgstr ""
 "z wyszukiwarki."
 
 #. translators: %s: Name of current post. Only visible to screen readers
-#: template-parts/content-page.php:39
+#: template-parts/content-page.php:51
 #, php-format
 msgid "Edit <span class=\"screen-reader-text\">%s</span>"
 msgstr "Edytuj <span class=\"screen-reader-text\">%s</span>"
@@ -1674,11 +1742,11 @@ msgstr "Edytuj <span class=\"screen-reader-text\">%s</span>"
 msgid "Continue reading<span class=\"screen-reader-text\"> \"%s\"</span>"
 msgstr "Czytaj dalej<span class=\"screen-reader-text\"> \"%s\"</span>"
 
-#: template-parts/content.php:63
+#: template-parts/content.php:77
 msgid "Previous article"
 msgstr "Poprzedni artykuł"
 
-#: template-parts/content.php:64
+#: template-parts/content.php:78
 msgid "Next article"
 msgstr "Następny artykuł"
 
@@ -1698,18 +1766,6 @@ msgid ""
 "to display here in Customize menu. "
 msgstr ""
 "Utwórz co najmniej jedną sekcję promocyjną w administracji WordPress. "
-"Wybierz, która ma tutaj być wyświetlana w menu Dostosuj."
-
-#: template-parts/section-smart-boxes.php:19
-msgid "No Smart Boxes section set"
-msgstr "Nie ustawiono sekcji Smart Box"
-
-#: template-parts/section-smart-boxes.php:20
-msgid ""
-"Create at least one Smart Boxes section in WordPress Admin, Choose which one "
-"to display here in Customize menu. "
-msgstr ""
-"Utwórz co najmniej jedną sekcję Smart Boxów w administracji WordPress. "
 "Wybierz, która ma tutaj być wyświetlana w menu Dostosuj."
 
 #. Theme Name of the plugin/theme
@@ -1737,11 +1793,29 @@ msgstr ""
 
 #. Author of the plugin/theme
 msgid "Krzysztof Busłowicz"
-msgstr ""
+msgstr "Krzysztof Busłowicz"
 
 #. Author URI of the plugin/theme
 msgid "https://bon.uw.edu.pl"
 msgstr "https://bon.uw.edu.pl"
+
+#~ msgid "Home Page"
+#~ msgstr "Strona główna"
+
+#~ msgid "Color Scheme"
+#~ msgstr "Schemat kolorów"
+
+#~ msgid "System – default"
+#~ msgstr "Domyślny – systemowy"
+
+#~ msgid "Light"
+#~ msgstr "Jasny"
+
+#~ msgid "Dark"
+#~ msgstr "Ciemny"
+
+#~ msgid "Contrast"
+#~ msgstr "Kontrastowy (żółty na niebieskim)"
 
 #~ msgid "BON UW"
 #~ msgstr "BON UW"

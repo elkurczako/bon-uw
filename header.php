@@ -44,6 +44,7 @@ add_filter( 'body_class', function( $classes ) {
 	<header id="masthead" class="site-header">
 			
 		<div id="header-main">
+            <div class="site-top-widgets"><?php dynamic_sidebar( 'top-widgets' ); ?></div>
 			<div class="site-branding container">
 				<div id="btranding-title">
 				<?php
@@ -91,7 +92,7 @@ add_filter( 'body_class', function( $classes ) {
                         $top_items = wp_get_nav_menu_items( 'menu-glowne', $args );
                         wp_nav_menu(
                             array(
-                                'walker'         => new BON_Nav_Walker,
+//                                'walker'         => new BON_Nav_Walker,
                                 'theme_location' => 'menu-glowne',
                                 'menu_id'        => 'primary-menu',
                                 'items_wrap' => '<style>:root {--menuitems:'. count($top_items) .';}</style><ul id="%1$s" class="%2$s"><li class="home-button"><a href="' . get_home_url() . '" >' . $homeIcon . '</a></li>%3$s</ul>'

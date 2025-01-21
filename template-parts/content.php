@@ -56,7 +56,21 @@
 				wp_kses_post( get_the_title() )
 			)
 		);
-    echo '</div><!-- .entry-content -->';
+
+        // Project logotypes / info
+        $project    = false;
+        $project_id = get_post_meta( get_the_ID(), 'project', true );
+        if ( $project_id > 0 ) {
+            $project = get_post( $project_id );
+        }
+        if ( $project ) {
+            $content_p = $project->post_content;
+            echo '<div class="project-contents">';
+            echo $content_p;
+            echo '</div>';
+        } // end Project logotypes / info
+            echo '</div><!-- .entry-content -->';
+
     echo '<div class="entry-footer">';
         the_post_navigation(
             array(

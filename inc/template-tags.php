@@ -135,6 +135,12 @@ if ( ! function_exists('the_bon_custom_logo') ) {
     function the_bon_custom_logo( $theme_mod = '' ) {
 	    $logo_img_id = get_theme_mod($theme_mod, '');
 	    $logo_img_id_inv = get_theme_mod($theme_mod . '_inv', ''); //logo for dark color scheme
+	    if ( 'custom_logo' === $theme_mod && function_exists('pll_current_language') ) {
+            if ( pll_current_language() !== pll_default_language() ) {
+	            $logo_img_id = get_theme_mod( $theme_mod . '_lang', '' );    //logo for light/auto
+	            $logo_img_id_inv = get_theme_mod( $theme_mod . '_lang_inv', '' ); //logo for dark color scheme
+            }
+	    }
 	    if ($logo_img_id !== '') {
 		    $logo_link = '';
 		    $image_alt = '';
@@ -172,7 +178,7 @@ if ( ! function_exists('archive_control')) {
     function archive_control( $post_id = false , $title = '') {
 
         $grid_icon = '<svg role="img" aria-label="' . esc_html__('Grid view', 'bon') . '" width="9.2mm" height="9.2mm" viewBox="0 0 9.2e5 9.2e5" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"><path d="m108262 104283v145159h145159v-145159h-145159zm186087 0v145159h145211v-145159h-145211zm186087 0v145159h145211v-145159h-145211zm186138 0v145159h145211v-145159h-145211zm-558312 188722v145211h145159v-145211h-145159zm186087 0v145211h145211v-145211h-145211zm186087 0v145211h145211v-145211h-145211zm186138 0v145211h145211v-145211h-145211zm-558312 188774v145211h145159v-145211h-145159zm186087 0v145211h145211v-145211h-145211zm186087 0v145211h145211v-145211h-145211zm186138 0v145211h145211v-145211h-145211zm-558312 188774v145159h145159v-145159h-145159zm186087 0v145159h145211v-145159h-145211zm186087 0v145159h145211v-145159h-145211zm186138 0v145159h145211v-145159h-145211z"/></svg>';
-        $list_icon = '<svg role="img" aria-label="' . esc_html__('List view', 'bon') . '" width="9.2mm" height="9.2mm" viewBox="0 0 9.2e5 9.2e5" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"><path id="b" d="m108262 104283v115600h703523v-115600h-703523zm0 198593v115652h703523v-115652h-703523zm0 198644v115600h703523v-115600h-703523zm0 198593v115600h703523v-115600h-703523z"/></svg>';
+        $list_icon = '<svg role="img" aria-label="' . esc_html__('List view', 'bon') . '" width="9.2mm" height="9.2mm" viewBox="0 0 9.2e5 9.2e5" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"><path d="m108262 104283v115600h703523v-115600h-703523zm0 198593v115652h703523v-115652h-703523zm0 198644v115600h703523v-115600h-703523zm0 198593v115600h703523v-115600h-703523z"/></svg>';
 	    $archive_layout = get_archive_layout();
         $listView = ($archive_layout === 'list') ? 'true' : 'false';
         $gridView = ($archive_layout !== 'list') ? 'true' : 'false';
@@ -182,6 +188,8 @@ if ( ! function_exists('archive_control')) {
 		    $control .= '<h2 class="page-children-title">' . esc_html__( 'In this topic:', 'bon' ) . '</h2>';
 	    } else if ( is_archive() ){
 		    $control .= '<h1 class="page-title">' . single_cat_title( '', false ) . '</h1>';
+        } else if ( is_front_page() ) {
+		    $control .= '<h2 class="section-title page-children-title">' . $title . '</h2>';
         } else {
 		    $control .= '<h1 class="page-children-title">' . $title . '</h1>';
         }

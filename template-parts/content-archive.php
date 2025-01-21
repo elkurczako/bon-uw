@@ -7,9 +7,9 @@
  * @package bon
  */
 
-
+$is_event = (get_post_meta(get_the_ID(), 'event_post', true) === '1') ? "bon-event" : '';
 echo '<article id="post-'. get_the_ID() . '" ';
-post_class();
+post_class( $is_event );
 echo'>';
 	echo '<a href="' . esc_url( get_permalink() ) . '" rel="bookmark" class="archive-entry ';
 	if (!has_post_thumbnail()) echo 'no-thumbnail';
@@ -32,7 +32,7 @@ echo'>';
 		echo '</span>';
 		echo '<span class="archive-entry-content">';
 			echo '<h2 class="archive-entry-title">' . bon_trim_words( get_the_title(), 7, "...", 68). '</h2>';
-			if ( !is_page() ) echo '<span class="archive-entry-date">' . get_the_date() . '</span>';
+			if ( !is_page(get_the_ID()) ) echo '<span class="archive-entry-date">' . get_the_date() . '</span>';
 			echo  '<p class="archive-excerpt">' . bon_trim_words(get_the_excerpt(), 12, "...", 140) . '</p>';
 		echo '</span>';
 	echo '</a>';

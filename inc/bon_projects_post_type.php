@@ -147,3 +147,87 @@ function project_box_html($post)
 
 	<?php
 }
+
+/**
+ * Adds project field to Category add screen
+ *
+ */
+add_action('category_add_form_fields', 'bon_add_category_project', 10, 2);
+function bon_add_category_project($taxonomy)
+{
+	$project_args = array(
+		'post_type' => 'dodatek',
+		'posts_per_page' => -1
+	);
+	$projects = get_posts($project_args);
+	?>
+    <div class="form-field term-group">
+        <select name="project" id="project">
+            <option value="0">-- <?php _e('Select Project', 'bon'); ?> --</option>
+			<?php
+			foreach ($projects as $project) {
+				echo '<option value="'.esc_attr($project->ID).'">'.$project->post_title.'</option>';
+			} ?>
+        </select></div>
+	<?php
+}
+
+/**
+ * Add project field to Category edit screen
+ *
+ */
+add_action('category_edit_form_fields', 'bon_update_category_project', 10, 2);
+function bon_update_category_project($term, $taxonomy)
+{
+	$project_args = array(
+		'post_type' => 'dodatek',
+		'posts_per_page' => -1
+	);
+	$projects = get_posts($project_args);
+	$selectedproject = get_term_meta($term->term_id, 'project', true);
+	?>
+    <tr class="form-field term-group-wrap">
+        <th scope="row">
+            <label for="project"><?php _e('Projekt', 'bon'); ?></label>
+        </th>
+        <td>
+            <select name="project" id="project">
+                <option value="0">-- <?php _e('Select Project', 'bon'); ?> --</option>
+				<?php
+				foreach ($projects as $project) {
+					?>
+                    <option value="<?php echo(esc_attr($project->ID)); ?>" <?php if (intval(esc_attr($project->ID)) === intval($selectedproject)) echo 'selected="selected"'; ?> ><?php echo(esc_attr($project->post_title)); ?></option>
+					<?php
+					//}
+				} ?>
+            </select>
+        </td>
+    </tr>
+	<?php
+}
+
+/**
+ * Saving category project
+ */
+add_action('created_category', 'bon_save_category_project', 10, 2);
+function bon_save_category_project($term_id, $tt_id)
+{
+	if (isset($_POST['project']) && '' !== $_POST['project']) {
+		$image = sanitize_key($_POST['project']);
+		add_term_meta($term_id, 'project', $image, true);
+	}
+}
+
+/**
+ * Updating saved category project
+ */
+add_action('edited_category', 'bon_updated_category_project', 10, 2);
+function bon_updated_category_project($term_id, $tt_id)
+{
+	if (isset($_POST['project']) && '' !== $_POST['project']) {
+		$image = sanitize_key($_POST['project']);
+		update_term_meta($term_id, 'project', $image);
+	} else {
+		update_term_meta($term_id, 'project', '');
+	}
+}

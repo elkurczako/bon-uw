@@ -12,6 +12,23 @@ function prepare_smart_panel( $atts ) {
 	);
 	$smart_panel = $atts['panel_id'];
 
+
+	$content_width = '';
+	if (get_theme_mod('home_smart_panel') === $smart_panel) {
+		$layout = bon_section_layout('home_smart_panel_layout');
+
+		if ( is_front_page() ) $content_width = $layout['content_width'];
+	}
+
+	/* Polylang support */
+	if ( get_option('WPLANG') !== get_locale() ) {
+		if ( function_exists( 'pll_get_post' ) ) {
+			$translation = pll_get_post($smart_panel);
+			if ($translation > 0 ) $smart_panel = $translation;
+		}
+	}
+
+
 	$panel = '<h2>' . esc_html__('No Smart Panel section set', 'bon') . '</h2>';
 	$panel .= '<p>' . esc_html__('Create at least one Smart Panel section in WordPress Admin, Choose which one to display here in Customize menu. ', 'bon') . '</p>';
 
@@ -26,14 +43,7 @@ function prepare_smart_panel( $atts ) {
 		}
 		$slider_mode = get_post_meta($smart_panel, 'slider_mode', true);
 		$tab_no = 1;
-		$content_width = '';
 
-
-		if (get_theme_mod('home_smart_panel') === $smart_panel) {
-			$layout = bon_section_layout('home_smart_panel_layout');
-
-			if ( is_front_page() ) $content_width = $layout['content_width'];
-		}
 
 		$panel = '<div class="smart-panel-wrapper ">';
 		if ( get_edit_post_link($smart_panel) ) {
@@ -81,24 +91,26 @@ function prepare_smart_panel( $atts ) {
 				}
 			}
 			$panel .= '</div>';
-
-			$tab_no = 1;
-			$panel  .= '<div id="slider-nav-' . $smart_panel . '" class="slider-nav" role="navigation" aria-label="' . esc_html__( 'Slider navigation', 'bon') . '">';
-			while ( $tab_no <= $tab_count ) {
-				foreach ( $configuration as $tab => $tabpanel ) {
-					$current = ( $tab_no <= 1 ) ? 'true' : 'false';
-					$panel    .= '<a href="#slide-' . $tab_no . '-' . $smart_panel . '" id="slide-link-' . $tab_no . '-' . $smart_panel . '" class="slide-nav-link" aria-controls="slide-' . $tab_no . '-' . $smart_panel . '" aria-current="' . $current . '">' . $tab . '</a>';
-					$tab_no ++;
+			if ($tab_count > 1) {
+				$tab_no = 1;
+				$panel  .= '<div id="slider-nav-' . $smart_panel . '" class="slider-nav" role="navigation" aria-label="' . esc_html__( 'Slider navigation', 'bon' ) . '">';
+				while ( $tab_no <= $tab_count ) {
+					foreach ( $configuration as $tab => $tabpanel ) {
+						$current = ( $tab_no <= 1 ) ? 'true' : 'false';
+						$panel   .= '<a href="#slide-' . $tab_no . '-' . $smart_panel . '" id="slide-link-' . $tab_no . '-' . $smart_panel . '" class="slide-nav-link" aria-controls="slide-' . $tab_no . '-' . $smart_panel . '" aria-current="' . $current . '">' . $tab . '</a>';
+						$tab_no ++;
+					}
 				}
+				$panel .= '</div>';
 			}
-			$panel .= '</div>';
 			$panel .= '</div>';
 
 		} else {
 			/*
 			 * TABPANEL
 			 */
-			$panel .= '<div id="tablist-' . $smart_panel . '" class="smart-panel ' . $content_width . '">';
+			$xcxcx = $layout['content_width'];
+			$panel .= '<div id="tablist-' . $smart_panel . '" class="smart-panel ' . $content_width . ' ' . $xcxcx.'">';
 			$panel .= '<div id="tab-list-' . $smart_panel . '" role="tablist" aria-label="' . get_the_title( $smart_panel ) . '" aria-orientation="horizontal">';
 
 			while ( $tab_no <= $tab_count ) {
@@ -113,10 +125,11 @@ function prepare_smart_panel( $atts ) {
 			while ( $tab_no <= $tab_count ) {
 				foreach ( $configuration as $tab => $tabpanel ) {
 					$panel_content  = ( isset( $tabpanel['content'] ) ) ? $tabpanel['content'] : "";
-					$tabpanel_image = ( isset( $tabpanel['image'] ) && $tabpanel['image'] > 0 ) ? wp_get_attachment_image_url( $tabpanel['image'], 'full' ) : "";
+					$tabpanel_image = ( isset( $tabpanel['image'] ) && $tabpanel['image'] > 0 ) ? wp_get_attachment_image_url( $tabpanel['image'], 'full' ) : false;
+					$tabpanel_content_width = ( $tabpanel_image ) ? '' : "full-width";
 					$panel          .= '<div id="tabpanel-' . $tab_no . '-' . $smart_panel . '" class="tabpanel" role="tabpanel" aria-labelledby="tab-' . $tab_no . '-' . $smart_panel . '">';
-					$panel          .= '<div class="tabpanel-content">' . wpautop( $panel_content ) . '</div>';
-					$panel          .= '<div class="tabpanel-image" style="background-image:url(' . $tabpanel_image . ');"></div>';
+					$panel          .= '<div class="tabpanel-content ' . $tabpanel_content_width . '">' . wpautop( $panel_content ) . '</div>';
+					if ( $tabpanel_image ) $panel .= '<div class="tabpanel-image" style="background-image:url(' . $tabpanel_image . ');"></div>';
 					$panel          .= '</div>';
 					$tab_no ++;
 				}

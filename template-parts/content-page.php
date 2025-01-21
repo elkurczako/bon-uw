@@ -23,13 +23,25 @@ echo '">';
 	page_children_list();
 	echo '<div class="page-content">';
 		the_content();
+		// Project logotypes / info
+		$project    = false;
+		$project_id = get_post_meta( get_the_ID(), 'project', true );
+		if ( $project_id > 0 ) {
+			$project = get_post( $project_id );
+		}
+		if ( $project ) {
+			$content_p = $project->post_content;
+			echo '<div class="project-contents">';
+			echo $content_p;
+			echo '</div>';
+		} // end Project logotypes / info
 		wp_link_pages(
 			array(
 				'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'bon' ),
 				'after'  => '</div>',
 			)
 		);
-	echo '</div><!-- .entry-content -->';
+	echo '</div><!-- .page-content -->';
 	if ( get_edit_post_link() ) :
 		echo '<footer class="entry-footer">';
 			edit_post_link(

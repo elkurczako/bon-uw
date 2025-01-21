@@ -16,6 +16,13 @@
           </mappings>
         </serverdata>
       </paths>
+      <paths name="Nowy BON">
+        <serverdata>
+          <mappings>
+            <mapping deploy="/var/www/bon/public_html/wp-content/themes/bon-uw" local="$PROJECT_DIR$" web="/" />
+          </mappings>
+        </serverdata>
+      </paths>
       <paths name="XamppBon">
         <serverdata>
           <mappings>

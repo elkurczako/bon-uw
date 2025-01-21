@@ -9,8 +9,24 @@
 
 if ( ! defined( '_S_VERSION' ) ) {
 	// Replace the version number of the theme on each release.
-	define( '_S_VERSION', '1.1.3' );
+	define( '_S_VERSION', '1.2.1' );
 }
+
+
+/**
+ * Allow HTML in term (category, tag) descriptions - thanks to WooCommerce Team
+ */
+foreach ( array( 'pre_term_description' ) as $filter ) {
+	remove_filter( $filter, 'wp_filter_kses' );
+	if ( ! current_user_can( 'unfiltered_html' ) ) {
+		add_filter( $filter, 'wp_filter_post_kses' );
+	}
+}
+
+foreach ( array( 'term_description' ) as $filter ) {
+	remove_filter( $filter, 'wp_kses_data' );
+}
+
 
 if ( ! function_exists( 'bon_setup' ) ) :
 	/**
@@ -94,6 +110,17 @@ add_action( 'after_setup_theme', 'bon_content_width', 0 );
 function bon_widgets_init() {
 	register_sidebar(
 		array(
+			'name'          => esc_html__( 'Top widgets', 'bon' ),
+			'id'            => 'top-widgets',
+			'description'   => esc_html__( 'Add widgets here.', 'bon' ),
+			'before_widget' => '<div id="%1$s" class="widget %2$s">',
+			'after_widget'  => '</div>',
+			'before_title'  => '<h2 class="widget-title">',
+			'after_title'   => '</h2>',
+		)
+	);
+	register_sidebar(
+		array(
 			'name'          => esc_html__( 'Sidebar', 'bon' ),
 			'id'            => 'sidebar-1',
 			'description'   => esc_html__( 'Add widgets here.', 'bon' ),
@@ -175,6 +202,7 @@ if ( !defined('ONLINE_ICON' ) ) { //file icon for scripts
 			'onlineIcon'      => ONLINE_ICON,
 			'fileFormatLabel' => esc_html__( 'file format', 'bon'),
 			'fileSizeLabel' => esc_html__( 'file size', 'bon'),
+            'bigimage' => esc_html__('Show big image.', 'bon'),
     );
 
 	wp_enqueue_style( 'bon-style', get_stylesheet_uri(), array(), _S_VERSION );
@@ -190,9 +218,11 @@ if ( !defined('ONLINE_ICON' ) ) { //file icon for scripts
 
 	wp_localize_script( 'bon-main', 'phpStrings', $translation_array );
 	wp_localize_script('accessibility', 'phpStrings', $translation_array);
+
+	wp_enqueue_style('lightbox2-css', get_template_directory_uri() . '/js/lightbox/css/lightbox.css');
+	wp_enqueue_script('lightbox-js', get_template_directory_uri() . '/js/lightbox/js/lightbox.js');
 }
 add_action( 'wp_enqueue_scripts', 'bon_scripts' );
-
 
 
 /** Enqueue and localize back-end scripts and styles.
@@ -244,7 +274,7 @@ function bon_blocks_scripts_translations() {
 }
 add_action('admin_enqueue_scripts', 'bon_blocks_scripts_translations');
 
-/** Tries to copy block translations to default languages directory.
+/** Copies block translations to default WordPress languages directory on theme activation.
  * @return void
  */
 function bon_install_language_files () {
@@ -303,6 +333,11 @@ require get_template_directory() . '/inc/template-functions.php';
 require get_template_directory() . '/inc/custom-menu.php';
 
 /**
+ * Custom styles for core gutenberg blocks
+ */
+require get_template_directory() . '/inc/bon_core_block_styles.php';
+
+/**
  * Load Jetpack compatibility file.
  */
 if ( defined( 'JETPACK__VERSION' ) ) {
@@ -316,7 +351,7 @@ if ( defined( 'JETPACK__VERSION' ) ) {
 add_filter('allowed_block_types_all', 'bon_person_allowed_block_types', 10, 2);
 function bon_person_allowed_block_types( $allowed_block_types, $editor_context )
 {
-	if ( 'person' === $editor_context->post->post_type ) {
+	if ( null !== $editor_context->post && 'person' === $editor_context->post->post_type ) {
 		return array(
 			null,
 		);
@@ -516,7 +551,8 @@ function the_breadcrumb() {
 /**
  *  MAIN NAVIGATION customized for WCAG compliance
  */
-require get_template_directory(). '/inc/BON_Nav_Walker.php';
+
+// require get_template_directory(). '/inc/BON_Nav_Walker.php';
 
 
 

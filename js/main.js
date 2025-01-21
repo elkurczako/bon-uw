@@ -70,6 +70,8 @@ docReady(function(){
     initSlider();
     initNews();
     markDocLinks();
+    setTimeout(()=>{AddLightboxLinks();},500);
+    lightbox.option({ 'albumLabel': "Obraz %1 z %2" })
 });
 
 /**
@@ -239,14 +241,16 @@ function initSlider() {
             if ( null !== slides ) {
                 for (let k = 0; k < slides.length; k++) {
                     slides[k].addEventListener('focusin', (event) => {
-                        let newSlide = event.target.parentNode;
-                        while (!newSlide.classList.contains('slide-wrapper')) {
-                            newSlide = newSlide.parentNode;
+                        let newSlide = event.target;
+                        if (!newSlide.classList.contains('slide-wrapper')) {
+                            while (!newSlide.classList.contains('slide-wrapper')) {
+                                newSlide = newSlide.parentNode;
+                            }
                         }
                         const newLink = slider[i].querySelector('a[aria-controls="' + newSlide.id + '"]');
                         const clickSlideLink = new Event('click', { bubbles: true });
                         newLink.dispatchEvent( clickSlideLink );
-                        slides[k].focus();
+                        //slides[k].focus();
                     });
                 }
             }
@@ -364,5 +368,79 @@ function markDocLinks() {
                 }
             }
         }
+    }
+}
+
+function createBigImageLabel(){
+    var label = document.createElement('SPAN');
+    label.classList.add('sr-only');
+    label.innerHTML = phpStrings.bigimage;
+    return label;
+}
+function createBigImageOverlay(){
+    var overlay = document.createElement('SPAN');
+    overlay.classList.add('lightbox-img-overlay');
+    return overlay;
+}
+
+/**
+ *
+ * @constructor
+ */
+function AddLightboxLinks() {
+    console.log('Adding lightbox links');
+    //  var images = document.querySelectorAll('#primary:not(.homepage) img');
+    let images = document.querySelectorAll('#primary:not(.homepage) .entry-content img:not([class^="wp-block-cover"]), #primary:not(.homepage) .page-content img:not([class^="wp-block-cover"])');
+
+    if (images !== null) {
+        console.log(images);
+
+        images.forEach((image) => {
+                let parent = image.parentNode;
+                let parentHref = parent.href;
+                const wUrl = new URL(window.location);
+                const wOrigin = wUrl.origin;
+                if (  parentHref  !== null && parentHref !== undefined ) {
+                    let aUrl = new URL(parentHref);
+                    let aOrigin = aUrl.origin;
+                    if ( wOrigin !== aOrigin ) return;
+                }
+
+                if (parent.tagName !== 'A') {
+
+                    if (image.dataset.srcset !== undefined) {
+                        let sources = image.dataset.srcset.split(',');
+                        let imgsrcstr = sources[sources.length - 1];
+                        let imgsrc = imgsrcstr.trim().split(' ')[0];
+                        let isWebp = imgsrc.lastIndexOf('.webp');
+                        if (isWebp > -1) imgsrc = imgsrc.slice(0, isWebp);
+                        let imglink = document.createElement('A');
+                        let label = createBigImageLabel();
+                        let overlay = createBigImageOverlay();
+                        imglink.href = imgsrc;
+                        imglink.setAttribute('data-lightbox', 'lightbox-1');
+                        imglink.classList.add('lightbox-link');
+                        parent.insertBefore(imglink, image);
+                        let newimg = parent.removeChild(image);
+
+                        overlay.appendChild(newimg);
+                        imglink.appendChild(overlay);
+                        imglink.appendChild(label);
+                    }
+                } else {
+                    if (parent.dataset.lightbox === undefined) {
+                        let label = createBigImageLabel();
+                        let overlay = createBigImageOverlay();
+                        parent.setAttribute('data-lightbox', 'lightbox-1');
+                        parent.classList.add('lightbox-link');
+                        let newimg = parent.removeChild(image);
+
+                        overlay.appendChild(newimg);
+                        parent.appendChild(overlay);
+                        parent.appendChild(label);
+                    }
+                }
+            }
+        );
     }
 }

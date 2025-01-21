@@ -76,6 +76,51 @@ function bon_customize_register( $wp_customize ) {
 		) ) );
 	//end additional logo image
 
+	//Poloylang support. Only if Polylang installed and activated
+	if ( function_exists('pll_current_language') ) {
+
+		//custom logo image for secondary languages
+		$wp_customize->add_setting( 'custom_logo_lang', array(
+			'type'      => 'theme_mod',
+			'default'   => '',
+			'transport' => 'refresh',
+		) );
+
+		$wp_customize->add_control( new WP_Customize_Media_Control(
+			$wp_customize,
+			'custom_logo_lang_ext',
+			array(
+				'label'       => __( 'Logo for secondary site language:', 'bon' ),
+				'description' => __( 'Optional. Can contain text in other language.', 'bon' ),
+				'section'     => 'title_tagline',
+				'settings'    => 'custom_logo_lang',
+				'mime_type'   => 'image',
+				'priority'    => 9,
+			) ) );
+		//end  logo image for secondary languages
+
+
+		////custom logo image for secondary languages for dark shemes
+		$wp_customize->add_setting( 'custom_logo_lang_inv' , array(
+			'type'		=> 'theme_mod',
+			'default'	=> '',
+			'transport'	=> 'refresh',
+		) );
+
+		$wp_customize->add_control(new WP_Customize_Media_Control(
+			$wp_customize,
+			'custom_logo_lang_inv_ext',
+			array(
+				'label'		=> __( 'Logo for secondary site language:', 'bon' ),
+				'description'	=> __( 'Optional. Can contain text in other language for dark color schemes.', 'bon' ),
+				'section'	=> 'title_tagline',
+				'settings'  => 'custom_logo_lang_inv',
+				'mime_type' => 'image',
+				'priority'  => 9,
+			) ) );
+		//end  logo image for secondary languages for dark shemes
+	} // end Polylang support.
+
 	// organization
 	$wp_customize->add_setting('schema_organization', array(
 		'type'       => 'theme_mod',

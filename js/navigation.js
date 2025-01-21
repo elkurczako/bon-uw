@@ -2,7 +2,10 @@
  * File navigation.js.
  *
  * Handles toggling the navigation menu for small screens and enables TAB key
- * navigation support for dropdown menus.
+ * navigation support for dropdown menus. Accessibility - aria messages
+ * when opening/closing
+ * Handles dropdown menu closing timeout in case non precise
+ * mouse movement - accessibility
  */
 ( function() {
 	const siteNavigation = document.getElementById( 'site-navigation' );
@@ -68,6 +71,7 @@
 	 for (let i = 0; i < subMenus.length; i++) {
 		 const grandPa = subMenus[i].parentNode.parentNode;
 		 if ( grandPa.id === 'primary-menu' ) {
+			 subMenus[i].classList.add('top-level-sub');
 			 const elemChildren = subMenus[i].querySelectorAll(':scope > li');
 			 let childrenCounter = elemChildren.length;
 			 const elemSubmenus = subMenus[i].querySelectorAll('ul');
@@ -84,7 +88,6 @@
 		 }
 	 }
 
-
 	// Toggle focus each time a menu link with children receive a touch event.
 	// Toggle opened class when menu link with children is activated by keyboard ENTER or SPACE
 	// Add aria-haspopup to links with children
@@ -100,8 +103,10 @@
 	Array.prototype.forEach.call(menuItems, function(elem){
 
 		elem.addEventListener("mouseenter", function(event){
+			if ('primary-menu' === this.parentNode.id) return; //top level menu doesn't open on hover
 			let openEl = this;
 			openEl.classList.add("opening");
+			rightOrLeft(openEl);
 			showTheSubmenu(openEl);
 		});
 
@@ -115,36 +120,44 @@
 		});
 	});
 
-
-function showTheSubmenu( openEl ) {
-	openEl.classList.add("opened");
-	const ulElem = openEl.querySelector('ul');
-	ulElem.style.display = "initial";
-	ulElem.style.overflow = "hidden";
-	setTimeout(function () {
-		ulElem.style.height = ulElem.dataset.height;
-	}, 30);
-	setTimeout(function () {
-		ulElem.style.overflow = "visible";
-		openEl.classList.remove('opening');
-	}, 550);
-
-}
-
-function hideTheSubmenu( openEl  ) {
-	const ulElem = openEl.querySelector('ul');
-	setTimeout(function () {
-		if ( null === ulElem || openEl.classList.contains('opening') ) return;
+	/**
+	 * Opens dropdown submenu
+	 * @param openEl - list item with children
+	 */
+	function showTheSubmenu( openEl ) {
+		openEl.classList.add("opened");
+		const ulElem = openEl.querySelector('ul');
+		ulElem.style.display = "initial";
 		ulElem.style.overflow = "hidden";
-		ulElem.style.height = "0";
-	}, 300);
+		setTimeout(function () {
+			ulElem.style.height = ulElem.dataset.height;
+		}, 30);
+		setTimeout(function () {
+			ulElem.style.overflow = "visible";
+			openEl.classList.remove('opening');
+		}, 550);
 
-	setTimeout(function () {
-		if ( null === ulElem || openEl.classList.contains('opening')) return;
-		ulElem.style.display = "none";
-		ulElem.classList.remove("opened");
-	}, 700);
-}
+	}
+
+	/**
+	 * Closes submenu with timeout
+	 * Timeout prevents closing if submenu loses hover accidentally for a while
+	 * @param openEl - list item with children
+	 */
+	function hideTheSubmenu( openEl  ) {
+		const ulElem = openEl.querySelector('ul');
+		setTimeout(function () {
+			if ( null === ulElem || openEl.classList.contains('opening') ) return;
+			ulElem.style.overflow = "hidden";
+			ulElem.style.height = "0";
+		}, 300);
+
+		setTimeout(function () {
+			if ( null === ulElem || openEl.classList.contains('opening')) return;
+			ulElem.style.display = "none";
+			ulElem.classList.remove("opened");
+		}, 700);
+	}
 	/**
 	 * Sets or removes .focus class on an element.
 	 */
@@ -202,6 +215,7 @@ function hideTheSubmenu( openEl  ) {
 				case 'Space':
 				case 'ArrowDown':
 					listItem.classList.add('opening');
+					rightOrLeft(listItem);
 					changeOpenState(thisElem, 'true');
 					redFlag = true;
 					showTheSubmenu(listItem);
@@ -209,6 +223,7 @@ function hideTheSubmenu( openEl  ) {
 			}
 			if ( (evt.type === 'click' || evt.type === 'touchstart') && evt.code === undefined && redFlag === false) { // handle event when screen reader is on
 				listItem.classList.add('opening');
+				rightOrLeft(listItem);
 				changeOpenState(thisElem, 'true');
 				showTheSubmenu(listItem);
 			}
@@ -217,7 +232,6 @@ function hideTheSubmenu( openEl  ) {
 			switch (eventKey) {// handle event when screen reader is off
 				case 'Space':
 				case 'ArrowUp':
-					//listItem.classList.remove('opened');
 					changeOpenState(thisElem, 'false');
 					redFlag = true;
 					hideTheSubmenu( listItem );
@@ -228,7 +242,6 @@ function hideTheSubmenu( openEl  ) {
 				break;
 			}
 			if ((evt.type === 'click' || evt.type === 'touchstart') && evt.code === undefined && redFlag === false) { // handle event when screen reader is on
-				//listItem.classList.remove('opened');
 				changeOpenState(thisElem, 'false');
 				hideTheSubmenu( listItem );
 				setTimeout(function () {
@@ -241,6 +254,7 @@ function hideTheSubmenu( openEl  ) {
 	}
 
 	/**
+	 * Hides submenu when it loses focus
 	 */
 	function IsFocusOnExpandedElem() {
 		const openElements = menu.querySelectorAll( '.opened' );
@@ -265,6 +279,17 @@ function hideTheSubmenu( openEl  ) {
 		}
 	}
 
+	/**
+	 * Prevents expanding right side menu items offscreen
+	 * @param element - top level menu list item
+	 */
+	function rightOrLeft( element ) {
+		if ( 'primary-menu' === element.parentNode.id ){
+			const viewportWidth = document.documentElement.clientWidth;
+			let elemX = element.getBoundingClientRect().x;
+			if ( viewportWidth / 2 < elemX ) element.classList.add('expand-me-to-left');
+		}
+	}
 
 		
 }() );
