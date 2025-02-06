@@ -12,7 +12,7 @@ function prepare_latest_posts( $atts = array(), $content = null ) {
 	$latest_args = shortcode_atts(
 		array(
 			'title' => '',
-			'categories' => '', //expecting comma separated category IDs in attribute
+			'categories' => get_option('default_category'), //expecting comma separated category IDs in attribute
 			'count' => 0,
 			'cols' => 0,
 		),
@@ -46,36 +46,44 @@ function prepare_latest_posts( $atts = array(), $content = null ) {
 		}
 	}
 	$layout = bon_section_layout('home_news_layout');
-	$content_width = 'container';
+	$content_width = '';
 	if ( is_front_page() ) $content_width = $layout['content_width'];
 
 
 	// *********** preparing HTML ***************
 	$latest_html = '<div class="latest-posts-wrapper ' .$content_width . '">';
 
-	$latest_html .= archive_control(false,  $section_title );
-	$latest_html .= '<span id="news-loading" class="sr-only" aria-live="assertive" aria-atomic="true"></span>';
-	$latest_html .= '<div id="post-list" class="' . esc_attr($archive_layout) . '">';
+		$latest_html .= archive_control(false,  $section_title );
+		$latest_html .= '<span id="news-loading" class="sr-only" aria-live="assertive" aria-atomic="true"></span>';
+		$latest_html .= '<div id="post-list" class="' . esc_attr($archive_layout) . '">';
 
-	//$cats = implode(',', $cats_arr);
-	$latest_html .= bon_get_latest_posts_part( $cats_arr[0], $posts_per_page );
+		//$cats = implode(',', $cats_arr);
 
-	$latest_html .= '</div>';
-	$latest_html .= '<style>.home #post-list.grid article, .search #post-list.grid article {width: calc((100% - '. $cols - 1 .'em) / ' . $cols . ');}</style>';
-	$latest_html .= '<div class="post-list-category_links">';
+		$latest_html .= bon_get_latest_posts_part( $cats_arr[0], $posts_per_page );
 
-	$link = get_category_link( $cats_arr[0] );
-	$name = get_category( $cats_arr[0] )->name;
-	$latest_html .= '<a class="button button-primary section-button news-section-button" href="' . $link . '">' . sprintf(esc_html_x( 'All %s', 'Category name from News section - like All News' ,'bon' ), $name) . '</a>';
+		$latest_html .= '</div><!-- post list -->';
+		$latest_html .= '<style>.home #post-list.grid article, .search #post-list.grid article {width: calc((100% - '. $cols - 1 .'em) / ' . $cols . ');}</style>';
 
-	$latest_html .= '<div class="slider-nav news-nav" role="navigation" aria-label="' . esc_html__( 'Choose Category', 'bon') . '">';
-	foreach ($cats_arr as $cat) {
-		$current = ( $cat === $cats_arr[0] ) ? "true" : "false";
-		$link = '#cat-' . get_category( $cat )->slug ;
-		$name = get_category( $cat )->name;
-		$latest_html .= '<a class="slide-nav-link" href="' . $link . '" aria-current="' . $current . '" data-category="' . $cat . '">' . sprintf(esc_html_x( '%s', 'Category name for News section categories selector' ,'bon' ), $name) . '</a>';
-	}
-	$latest_html .= '<div></div></div>';
+		$latest_html .= '<div class="post-list-category_links">';
+		if (is_front_page() || $latest_args['count'] > 0) {
+			$link        = get_category_link( $cats_arr[0] );
+			$name        = get_category( $cats_arr[0] )->name;
+			$latest_html .= '<a class="button button-primary section-button news-section-button" href="' . $link . '">' . sprintf( esc_html_x( 'All %s', 'Category name from News section - like All News', 'bon' ), $name ) . '</a>';
+		}
+		if (count($cats_arr) > 1 ) {
+			$latest_html .= '<div class="slider-nav news-nav" role="navigation" aria-label="' . esc_html__( 'Choose Category', 'bon' ) . '">';
+
+			foreach ( $cats_arr as $cat ) {
+				$current     = ( $cat === $cats_arr[0] ) ? "true" : "false";
+				$link        = '#cat-' . get_category( $cat )->slug;
+				$name        = get_category( $cat )->name;
+				$latest_html .= '<a class="slide-nav-link" href="' . $link . '" aria-current="' . $current . '" data-category="' . $cat . '">' . sprintf( esc_html_x( '%s', 'Category name for News section categories selector', 'bon' ), $name ) . '</a>';
+			}
+			$latest_html .= '<div><!-- slider/news nav -->';
+		}
+		$latest_html .= '</div><!--category links -->';
+
+	$latest_html .= '</div><!--posts-wrapper-->';
 
     return $latest_html;
 }

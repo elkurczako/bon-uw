@@ -20,9 +20,10 @@ echo '">';
         echo '</div><!-- .post-thumbnail -->';
 	echo '</header><!-- .entry-header -->';
 	endif;
-	page_children_list();
+
 	echo '<div class="page-content">';
 		the_content();
+		page_children_list();
 		// Project logotypes / info
 		$project    = false;
 		$project_id = get_post_meta( get_the_ID(), 'project', true );

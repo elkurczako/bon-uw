@@ -9,7 +9,7 @@
 
 if ( ! defined( '_S_VERSION' ) ) {
 	// Replace the version number of the theme on each release.
-	define( '_S_VERSION', '1.2.1' );
+	define( '_S_VERSION', '1.2.5' );
 }
 
 
@@ -26,12 +26,35 @@ foreach ( array( 'pre_term_description' ) as $filter ) {
 foreach ( array( 'term_description' ) as $filter ) {
 	remove_filter( $filter, 'wp_kses_data' );
 }
+/**
+ *  Shortening term descriptions on admin categories list
+ */
+function bon_create_bon_description_column( $columns ) {
+	if ( $_GET[ 'taxonomy' ] == 'category' ) {
+		unset( $columns[ 'description' ] );
+		// create new description column
+		$columns[ 'bon_description' ] = esc_html__('Short Description', 'bon');
+		return $columns;
+	}
+	return $columns;
+}
+add_filter('manage_edit-category_columns','bon_create_bon_description_column' );
 
+function bon_bon_description_column_content( $deprecated, $column_name,	$term_id ) {
+	if ( $column_name == 'bon_description' ) {
+		$bon_description =	wp_trim_words( term_description( $term_id, $_GET[ 'taxonomy' ]), 12, ' [...]' );
+		echo $bon_description;
+	}
+}
+add_filter('manage_category_custom_column', 'bon_bon_description_column_content',10,3);
 
+// Enabling shortcodes in term descriptions
+add_filter( 'term_description', 'do_shortcode' );
+
+/**
+ * THEME SETUP Sets up theme defaults and registers support for various WordPress features.
+ */
 if ( ! function_exists( 'bon_setup' ) ) :
-	/**
-	 * Sets up theme defaults and registers support for various WordPress features.
-	 */
 	function bon_setup() {
 		load_theme_textdomain( 'bon', get_template_directory() . '/languages' );
 
@@ -77,8 +100,6 @@ if ( ! function_exists( 'bon_setup' ) ) :
 
 		/**
 		 * Add support for core custom logo.
-		 *
-		 * @link https://codex.wordpress.org/Theme_Logo
 		 */
 		add_theme_support(
 			'custom-logo',
@@ -89,6 +110,46 @@ if ( ! function_exists( 'bon_setup' ) ) :
 				'flex-height' => true,
 			)
 		);
+
+
+		/**
+		 *  Theme colors in block editor
+		 */
+		$text = get_theme_mod('normal_text_color', '#24292d');
+		$main = get_theme_mod('normal_main_color', '#103a60');
+		$accent = get_theme_mod('normal_accent_color', '#1f71b1');
+		$light = get_theme_mod('normal_light_color', '#f2f2f2');
+		$white = '#ffffff';
+
+
+		add_theme_support( 'editor-color-palette', array(
+			array(
+				'name'  => esc_attr__( 'Text Color', 'bon' ),
+				'slug'  => 'text-color',
+				'color' => $text,
+			),
+			array(
+				'name'  => esc_attr__( 'Main Color', 'bon' ),
+				'slug'  => 'main-color',
+				'color' => $main,
+			),
+			array(
+				'name'  => esc_attr__( 'Accent Color', 'bon' ),
+				'slug'  => 'accent-color',
+				'color' => $accent,
+			),
+			array(
+				'name'  => esc_attr__( 'Light Color', 'bon' ),
+				'slug'  => 'light-color',
+				'color' => $light,
+			),
+			array(
+				'name'  => esc_attr__( 'White', 'niewi' ),
+				'slug'  => 'white-color',
+				'color' => $white,
+			),
+		) );
+
 	}
 endif;
 add_action( 'after_setup_theme', 'bon_setup' );

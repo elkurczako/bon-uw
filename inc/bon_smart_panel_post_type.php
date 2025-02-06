@@ -103,8 +103,9 @@ function smartpanel_composer_html( $post ) {
     $slider_mode = get_post_meta($post->ID, 'slider_mode', true);
 	$configuration = get_the_content($post->ID);
     if ( $configuration ) {
-	    $configuration = unserialize( $configuration );
-	    $tab_count     = ($configuration !== false) ? count( $configuration ) : 1;
+        $configuration = unserialize( base64_decode($configuration) );
+//        $configuration = unserialize( $configuration );
+	    $tab_count     = ( is_array($configuration ) ) ? count( $configuration ) : 1;
     } else {
         $configuration = array( "" => "");
 	    $tab_count = 1;
@@ -227,7 +228,7 @@ function bon_save_smart_panel($post_id) {
 		        }
 	        }
 
-        $post_content = serialize($tab_list);
+        $post_content = base64_encode(serialize($tab_list));
 		remove_action('save_post', 'bon_save_smart_panel');
 
         wp_update_post(array(

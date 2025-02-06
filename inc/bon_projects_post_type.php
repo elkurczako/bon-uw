@@ -160,16 +160,16 @@ function bon_add_category_project($taxonomy)
 		'posts_per_page' => -1
 	);
 	$projects = get_posts($project_args);
-	?>
-    <div class="form-field term-group">
-        <select name="project" id="project">
-            <option value="0">-- <?php _e('Select Project', 'bon'); ?> --</option>
-			<?php
-			foreach ($projects as $project) {
-				echo '<option value="'.esc_attr($project->ID).'">'.$project->post_title.'</option>';
-			} ?>
-        </select></div>
-	<?php
+	echo '<hr>';
+	echo '<div class="form-field term-group">';
+	echo '<h2>'.esc_html__( 'Project logos displayed on this category pages', 'bon' ).'</h2>';
+    echo '<select name="project" id="project">';
+    echo '<option value="0">-- '. esc_html__('Select Project', 'bon') .' --</option>';
+    foreach ($projects as $project) {
+        echo '<option value="'.esc_attr($project->ID).'">'.$project->post_title.'</option>';
+    }
+    echo '</select></div>';
+
 }
 
 /**

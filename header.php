@@ -10,6 +10,18 @@
  */
 $gtag_inserter = get_theme_mod('gtag_block', '');
 $gtag_body = get_theme_mod('gtag_body_block', '');
+$meta_description = get_theme_mod( 'meta_description', '' );
+// Polylang support
+if ( function_exists('pll_current_language') && pll_current_language() !== pll_default_language() ) {
+	$meta_description = get_theme_mod( 'meta_description_lang', '' );
+}
+if ( is_single() ) {
+	$postID = get_queried_object_id();
+    setup_postdata( $postID );
+    $meta_description = wp_strip_all_tags( get_the_excerpt( $postID ) , true );
+    wp_reset_postdata();
+}
+
 // accessibility panel
 $scheme_data = bon_get_wcag_scheme();
 $text_zoom = $scheme_data->zoom;
@@ -28,6 +40,7 @@ add_filter( 'body_class', function( $classes ) {
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="<?php echo $meta_description; ?>">
 	<link rel="profile" href="https://gmpg.org/xfn/11">
 	<?php
     wp_head();

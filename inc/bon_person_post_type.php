@@ -54,7 +54,7 @@ function register_bon_persons() {
 		"show_in_menu" => true,
 		"show_in_nav_menus" => true,
 		"delete_with_user" => false,
-		"exclude_from_search" => false,
+		"exclude_from_search" => true,
 		"capability_type" => "post",
 		"map_meta_cap" => true,
 		"hierarchical" => false,
@@ -102,5 +102,120 @@ if (!function_exists('bon_render_person_content')) {
 		$person_block .= '</div>';
 
 		return $person_block;
+	}
+}
+
+/**
+ * Adds person field to Category add screen
+ *
+ */
+add_action('category_add_form_fields', 'bon_add_category_person', 10, 2);
+function bon_add_category_person($taxonomy)
+{
+	$person_args = array(
+		'post_type' => 'person',
+		'posts_per_page' => -1,
+		'order' => 'ASC'
+	);
+	$persons = get_posts($person_args);
+
+    echo '<hr>';
+	echo '<div class="form-field term-group">';
+	echo '<h2>'.esc_html__( 'Team members related to this category', 'bon' ).'</h2>';
+	echo '<p><label for="people_widget_title">';
+	echo '<strong>'.esc_html__( 'Sidebar widget title', 'bon' ).'</strong></label>';
+	echo '<input type="text" id="people_widget_title" name="people_widget_title" value="" </p>';
+	echo '</p><p>';
+	echo '<select aria-describedby="people_list" id="people_list" name="people_list[]" multiple>';
+    echo '<option>--'.esc_html__('Select Person', 'bon').'--</option>';
+	foreach ($persons as $person) {
+		echo '<option value="'.esc_attr($person->ID).'">'.$person->post_title.'</option>';
+	}
+    echo '</select></div>';
+    echo '<hr>';
+}
+
+/**
+ * Add person field to Category edit screen
+ *
+ */
+add_action('category_edit_form_fields', 'bon_update_category_person', 10, 2);
+function bon_update_category_person($term, $taxonomy)
+{
+		$people_posts = get_posts(
+		array(
+			'post_type' => 'person',
+			'posts_per_page'=>-1,
+			'order' => 'ASC'
+		)
+	);
+
+	$current_people = get_term_meta($term->term_id, 'bon_people', true);
+	$config =  ( is_array($current_people) ) ? $current_people : array( 'title' => '', 'people' => array() );
+
+	$people = array();
+	foreach ( $people_posts as $person_post ) {
+		$people[$person_post->ID] = $person_post->post_title;
+	}
+	echo '<tr class="form-field term-group-wrap">';
+	echo '<th scope="row">';
+	echo '<label for="people_widget_title">';
+	echo '<strong>'.esc_html__( 'Team members widget title', 'bon' ).'</strong></label>';
+	echo '</th>';
+    echo '<td>';
+	echo '<input type="text" id="people_widget_title" name="people_widget_title" value="' . $config['title'] . '">';
+	echo '</td>';
+	echo '</tr>';
+	echo '<tr class="form-field term-group-wrap">';
+	echo '<th scope="row">';
+	echo '<label id="people_list">' . esc_html__( 'Team members related to this category', 'bon' ) . '</labe';
+	echo '</th>';
+	echo '<td>';
+	echo '<select aria-describedby="people_list" id="people_list" name="people_list[]" multiple>';
+	echo '<option>--'.esc_html__('Select Person', 'bon').'--</option>';
+
+	foreach ( $people as $person_id => $person_name ) {
+	$selected = ( in_array( $person_id,  $config['people']  )) ? 'selected' : '';
+	echo '<option value="' . $person_id . '" ' . $selected . '>' . $person_name . '</option>';
+	}
+	echo '</select>';
+	echo '</td>';
+	echo '</tr>';
+
+}
+
+/**
+ * Saving category person
+ */
+add_action('created_category', 'bon_save_category_person', 10, 2);
+function bon_save_category_person($term_id, $tt_id)
+{
+	if (array_key_exists('people_list', $_POST)) {
+		$people_title = (array_key_exists('people_widget_title', $_POST)) ? sanitize_text_field( $_POST['people_widget_title']) : '';
+		$people_ids = $_POST['people_list'];
+		$people = array(
+			'title' => $people_title,
+			'people' => $people_ids
+		);
+		add_term_meta($term_id, 'bon_people', $people, true);
+	}
+}
+
+/**
+ * Updating saved category person
+ */
+add_action('edited_category', 'bon_updated_category_person', 10, 2);
+function bon_updated_category_person($term_id, $tt_id)
+{
+	if (array_key_exists('people_list', $_POST)) {
+		$people_title = (array_key_exists('people_widget_title', $_POST)) ? sanitize_text_field( $_POST['people_widget_title']) : '';
+		$people_ids = $_POST['people_list'];
+		$people = array(
+			'title' => $people_title,
+			'people' => $people_ids
+		);
+		update_term_meta( $term_id, 'bon_people', $people);
+	} else {
+		update_term_meta( $term_id, 'bon_people', '' );
 	}
 }

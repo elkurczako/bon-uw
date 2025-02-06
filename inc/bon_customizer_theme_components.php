@@ -245,11 +245,12 @@ $wp_customize->add_setting( 'home_smart_panel', array(
 	'transport'	=> 'refresh',
 ));
 
-$smartpanels = array(0 => '--' . esc_html__( 'choose Smart Panel', 'bon' ) . '--');
+$smartpanels = array( 0 => '--' . esc_html__( 'choose Smart Panel', 'bon' ) . '--');
 $found_smartpanels = get_posts(array(
 	'posts_per_page'    => -1,
 	'post_type'         => 'smart_panel'
 ));
+
 foreach ($found_smartpanels as $smartpanel) {
 	$smartpanels[$smartpanel->ID] = $smartpanel->post_title;
 }

@@ -105,7 +105,7 @@ class MultiSelect extends WP_Customize_Control {
         <select id="<?php echo esc_attr( $input_id ); ?>" <?php echo $describedby_attr; ?> <?php $this->link(); ?> multiple aria-multiselectable="true">
 			<?php
 			foreach ( $this->choices as $value => $label ) {
-                $selected = (in_array($value, $current_selection)) ? 'selected' : '';
+                $selected = (is_array($value) && in_array($value, $current_selection)) ? 'selected' : '';
 				echo '<option value="' . esc_attr( $value ) . '" ' . $selected . '>' . esc_html( $label ) . '</option>';
 			}
 			?>

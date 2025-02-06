@@ -37,10 +37,24 @@
           </mappings>
         </serverdata>
       </paths>
+      <paths name="dev-niewi">
+        <serverdata>
+          <mappings>
+            <mapping local="$PROJECT_DIR$" web="/" />
+          </mappings>
+        </serverdata>
+      </paths>
       <paths name="elkurczako.atthost24.pl">
         <serverdata>
           <mappings>
             <mapping deploy="/home/elkurczako/websites/bon/wp-content/themes/bon-uw" local="$PROJECT_DIR$" web="/" />
+          </mappings>
+        </serverdata>
+      </paths>
+      <paths name="xampp2">
+        <serverdata>
+          <mappings>
+            <mapping deploy="\" local="$PROJECT_DIR$" web="/" />
           </mappings>
         </serverdata>
       </paths>

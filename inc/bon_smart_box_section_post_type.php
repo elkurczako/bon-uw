@@ -121,6 +121,23 @@ function smartbox_composer_html( $post ) {
 			<?php esc_html_e('Add selected Smart-Box', 'bon'); ?>
 		</button>
         <!-- End Not implemented yet -->
+        <span class="tabpanel-info"><?php esc_html_e( 'Shortcode for this Smart Boxes (click to copy to clipboard)', 'bon' );?>:
+            <button type="button" style="width: unset;" onclick="(() => {
+                    const button = this;
+                    button.classList.add('shortcode-copied');
+                    navigator.clipboard.writeText(button.innerText).then(function() {
+                        const button = document.querySelector('.shortcode-copied');
+                        const response = document.createElement('SPAN');
+                        response.innerHTML = 'OK';
+                        response.style.color = 'darkgreen';
+                        response.style.fontWeight = '700';
+                        button.parentNode.insertBefore(response, button);
+                        button.classList.remove('shortcode-copied');
+                    });
+                })();">
+                [smart_boxes box_id=<?php echo $post->ID ?> width=]
+            </button>
+        </span>
 	</div>
     <div id="smart-boxes-composer">
         <div id="composer-tools">

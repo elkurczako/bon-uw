@@ -11,8 +11,6 @@ function prepare_smart_panel( $atts ) {
 		"smart_panel"
 	);
 	$smart_panel = $atts['panel_id'];
-
-
 	$content_width = '';
 	if (get_theme_mod('home_smart_panel') === $smart_panel) {
 		$layout = bon_section_layout('home_smart_panel_layout');
@@ -34,9 +32,13 @@ function prepare_smart_panel( $atts ) {
 
 	if ( $smart_panel > 0 ) {
 		$configuration = get_the_content(null, false, sanitize_key($smart_panel));
+
+
 		if ( $configuration ) {
-			$configuration = unserialize( $configuration );
-			$tab_count     = count( $configuration );
+				$configuration = @unserialize( base64_decode($configuration) );
+			if (is_array($configuration)) {
+				$tab_count     = count( $configuration );
+			} else return $panel;
 		} else {
 			$configuration = array( "" => "");
 			$tab_count = 1;
@@ -111,7 +113,7 @@ function prepare_smart_panel( $atts ) {
 			 */
 			$xcxcx = $layout['content_width'];
 			$panel .= '<div id="tablist-' . $smart_panel . '" class="smart-panel ' . $content_width . ' ' . $xcxcx.'">';
-			$panel .= '<div id="tab-list-' . $smart_panel . '" role="tablist" aria-label="' . get_the_title( $smart_panel ) . '" aria-orientation="horizontal">';
+			$panel .= '<div id="bon-tabs-' . $smart_panel . '" role="tablist" aria-label="' . get_the_title( $smart_panel ) . '" aria-orientation="horizontal">';
 
 			while ( $tab_no <= $tab_count ) {
 				foreach ( $configuration as $tab => $tabpanel ) {

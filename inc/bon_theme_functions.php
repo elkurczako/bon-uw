@@ -42,6 +42,14 @@ function bon_add_meta_boxes() {
 			'side',
 			'high'
 		);
+        add_meta_box(
+			'bon-people',   // Unique ID
+			__( 'Related team members', 'bon' ),      // Box title
+			'people_box_html',  // Content callback, must be of type callable
+			$screen,              // Post type
+			'side',
+			'high'
+		);
 	}
     /* Posts as Events functionality
      *
@@ -51,7 +59,7 @@ function bon_add_meta_boxes() {
 		'<span></span><span style="font-size:1.5em; font-weight: 700;"><span style="color:darkred;">&#128970;&#128970;&#128970; </span>' .esc_html__( 'Event - schedule displaying', 'bon'). '<span style="color:darkred;"> &#128970;&#128970;&#128970; </span></span><span></span>',
 		'bon_post_event_metabox_html',
 		'post',
-		'advanced', // change to something other then normal, advanced or side
+		'side', // change to something other then normal, advanced or side
 		'high'
 	);
 }
@@ -82,6 +90,47 @@ function nocache_box_html($post) {
 	echo '<input type="checkbox" id="bon_no_cache" name="bon_no_cache" value="1" aria-describedby="bon_no_cache_help" '.$checked.'>';
 	echo '<strong>'.esc_html__('No cache for this Post / Page', 'bon').'</strong></label></p>';
 	echo '<p id="bon_no_cache_help">'.esc_html__('Adds no cache headers for this post', 'bon').'</p>';
+}
+function people_box_html($post) {
+	$current_people = get_post_meta($post->ID, 'bon_people', true);
+
+	$config =  ( is_array($current_people) ) ? $current_people : array( 'title' => '', 'people' => array() );
+    $people_posts = get_posts(
+            array(
+                'post_type' => 'person',
+                'posts_per_page'=>-1,
+                'order' => 'ASC'
+            )
+    );
+    $people = array();
+
+	echo '<p><label for="people_widget_title">';
+	echo '<strong>'.esc_html__( 'Sidebar widget title', 'bon' ).'</strong></label>';
+    echo '<input type="text" id="people_widget_title" name="people_widget_title" value="' . $config['title'] . '" </p>';
+    echo '<div id="person-images">';
+	foreach ( $people_posts as $person_post ) {
+		$people[$person_post->ID] = $person_post->post_title;
+		if (in_array($person_post->ID, $config['people'])) {
+			$blocks = parse_blocks($person_post->post_content);
+			foreach ( $blocks as $block ) {
+				echo '<div class="selected-person" data-selected-person="'.$person_post->ID.'">';
+		        echo $block['innerBlocks'][0]['innerBlocks'][0]['innerHTML'];
+                echo '</div>';
+	        }
+		}
+	}
+    echo '</div>';
+    echo '<p><label id="people_list">' . esc_html__( 'Selected team members', 'bon' ) . '</label></p>';
+    echo '<p>';
+    echo '<select aria-describedby="people_list" id="people_list" name="people_list[]" multiple>';
+    echo '<option>--'.esc_html__('Select Person', 'bon').'--</option>';
+
+    foreach ( $people as $person_id => $person_name ) {
+		    $selected = ( in_array( $person_id,  $config['people']  )) ? 'selected' : '';
+		    echo '<option value="' . $person_id . '" ' . $selected . '>' . $person_name . '</option>';
+	    }
+    echo '</select>';
+    echo '</p>';
 }
 
 /** Renders metabox for posts Event functionality
@@ -117,15 +166,17 @@ function bon_post_event_metabox_html($post) {
     echo '</details>';
 	echo '<p><input type="checkbox" name="bon_event_enabled" id="bon_event_enabled" value="1" ' . $checked . '><label for="bon_event_enabled" class="components-checkbox-control__label"><strong>'.esc_html__( 'Make this post an Event', 'bon').'</strong></label></p>';
 	echo '<details id="bon-sub-options" ' . $open . '><summary>' . esc_html__( 'Event Dates', 'bon' ) . '</summary>';
-    echo '<table style="text-align: left;"><tbody>';
-	echo '<tr><th scope="row"><label for="bon_event_end" class="bon-opt-label">'.esc_html__( 'Event\'s Date (end date): ', 'bon').'<span style="color:darkred;">* ' . esc_html__( 'Required', 'bon' ) . '</span></label>';
-    echo '<br><i style="font-weight: 400;">' . esc_html__( 'Date earlier than now will be saved as today.', 'bon' ) . '</i></th>';
-    echo '<td><input type="date" name="bon_event_end" id="bon_event_end" value="' . $e_date . '" ' . $required . '></td></tr>';
-	echo '<tr><th scope="row"><label for="bon_event_start" class="bon-opt-label">'.esc_html__( 'Start displaying on: ', 'bon').'</label></th>';
-    echo '<td><input type="date" name="bon_event_start" id="bon_event_start" value="' . $e_start .'"></td></tr>';
-    echo '<tr><th scope="row"><label for="bon_event_expire_action" class="bon-opt-label">'.esc_html__( 'Move to trash when expires', 'bon').'</label></th>';
-    echo '<td><input type="checkbox" name="bon_event_expire_action" id="bon_event_expire_action" value="1" '.$expire_checked.'></td></tr>';
-	echo '</tbody></table></details>';
+    echo '<p>';
+	echo '<label for="bon_event_end" class="bon-opt-label">'.esc_html__( 'Event\'s Date (end date): ', 'bon').'<span style="color:darkred;">* ' . esc_html__( 'Required', 'bon' ) . '</span></label>';
+    echo '<br><i style="font-weight: 400;">' . esc_html__( 'Date earlier than now will be saved as today.', 'bon' ) . '</i>';
+    echo '<input type="date" name="bon_event_end" id="bon_event_end" value="' . $e_date . '" ' . $required . '>';
+    echo '</p><p>';
+	echo '<label for="bon_event_start" class="bon-opt-label">'.esc_html__( 'Start displaying on: ', 'bon').'</label>';
+    echo '<input type="date" name="bon_event_start" id="bon_event_start" value="' . $e_start .'">';
+	echo '</p><p>';
+    echo '<label for="bon_event_expire_action" class="bon-opt-label">'.esc_html__( 'Move to trash when expires', 'bon').'</label>';
+    echo '<input type="checkbox" name="bon_event_expire_action" id="bon_event_expire_action" value="1" '.$expire_checked.'>';
+	echo '</p></details>';
     echo "<script>document.getElementById('bon_event_enabled').addEventListener('click', (e)=>{const sub = document.getElementById('bon-sub-options'); const eDate= document.getElementById('bon_event_end'); sub.open = (e.target.checked); eDate.required = (e.target.checked); if ('' === eDate.value) eDate.valueAsDate = new Date();})</script>";
 }
 
@@ -161,6 +212,17 @@ function bon_save_post( $post_id , $post ) {
 	} else {
 		update_post_meta( $post_id, 'bon_no_cache', '' );
 	}
+    if (array_key_exists('people_list', $_POST)) {
+        $people_title = (array_key_exists('people_widget_title', $_POST)) ? sanitize_text_field( $_POST['people_widget_title']) : '';
+        $people_ids = $_POST['people_list'];
+        $people = array(
+                'title' => $people_title,
+                'people' => $people_ids
+        );
+        update_post_meta( $post_id, 'bon_people', $people);
+    } else {
+	    update_post_meta( $post_id, 'bon_people', '' );
+    }
 
     if ( 'post' === $post->post_type ) {
         if ( isset( $_POST['bon_event_enabled'] ) ) {

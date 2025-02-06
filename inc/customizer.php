@@ -56,6 +56,52 @@ function bon_customize_register( $wp_customize ) {
 	 *  Controls in Title/tagline section
 	 * ****************************************************************
 	 */
+
+	// meta description
+	$wp_customize->add_setting('meta_description', array(
+		'type'       => 'theme_mod',
+		'default'    => '',
+		'transport' => 'refresh',
+		'sanitize_callback' => ''
+	));
+	$wp_customize->add_control(new WP_Customize_Control(
+		$wp_customize,
+		'meta_description_ext',
+		array(
+			'label'      => __('Meta Description', 'bon'),
+			'description'	=> __( 'Short description of your site for search engines. Used on home page.', 'bon' ),
+			'section'    => 'title_tagline',
+			'settings'   => 'meta_description',
+			'type'       => 'text',
+			'priority'   => 8,
+		)
+	));
+	// end meta description
+
+// meta description other lang
+	if ( function_exists('pll_current_language') ) {
+		$wp_customize->add_setting( 'meta_description_lang', array(
+			'type'              => 'theme_mod',
+			'default'           => '',
+			'transport'         => 'refresh',
+			'sanitize_callback' => ''
+		) );
+		$wp_customize->add_control( new WP_Customize_Control(
+			$wp_customize,
+			'meta_description_lang_ext',
+			array(
+				'label'       => __( 'Meta Description for translations', 'bon' ),
+				'description' => __( 'Used when language is other than default. Requires Polylang plugin installed and activated.', 'bon' ),
+				'section'     => 'title_tagline',
+				'settings'    => 'meta_description_lang',
+				'type'        => 'text',
+				'priority'    => 8,
+			)
+		) );
+	}
+	// end meta description other lang
+
+
 	//custom logo image for dark color schemes
 	$wp_customize->add_setting( 'custom_logo_inv' , array(
 		'type'		=> 'theme_mod',
@@ -76,7 +122,7 @@ function bon_customize_register( $wp_customize ) {
 		) ) );
 	//end additional logo image
 
-	//Poloylang support. Only if Polylang installed and activated
+	//Polylang support. Only if Polylang installed and activated
 	if ( function_exists('pll_current_language') ) {
 
 		//custom logo image for secondary languages

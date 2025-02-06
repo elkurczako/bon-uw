@@ -177,7 +177,8 @@ function initTabList() {
             for ( let j = 0; j < tabs.length; j++) {
                 initTab(tabs[j]);
             }
-            if ( tabs.length > 0 ) tabs[0].dispatchEvent(new Event('click'));
+            // if ( tabs.length > 0 ) tabs[0].dispatchEvent(new Event('click'));
+            if ( tabs.length > 0 ) switchTab(tabs[0]);
         }
     }
 }
@@ -192,10 +193,14 @@ function initTab( tab ) {
 }
 
 function activateTab(evt) {
+    console.log(evt);
     evt.preventDefault();
     const tab = evt.currentTarget;
-    let currentSmartPanel = tab.parentNode;
+    switchTab(tab);
+}
 
+function switchTab( tab ) {
+    let currentSmartPanel = tab.parentNode;
     while ( currentSmartPanel.classList.contains('smart-panel') === false ) {
         currentSmartPanel = currentSmartPanel.parentNode;
     }

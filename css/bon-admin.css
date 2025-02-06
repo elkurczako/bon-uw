@@ -380,3 +380,13 @@ input:checked + .checkbox-slider.square {
 input:focus + .checkbox-slider.square {
     box-shadow: 0 0 1px #000000;
 }
+
+/* Post metaboxes  */
+#person-images {
+    display: flex;
+    flex-wrap: wrap;
+}
+.selected-person {
+    width: 49%;
+    min-width: 8em;
+}

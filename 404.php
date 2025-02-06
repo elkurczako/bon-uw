@@ -30,8 +30,9 @@ get_header();
                     <h2><?php esc_html_e( 'Oops! That page can&rsquo;t be found.', 'bon' ); ?></h2>
                     <p class="content-404">
                         <?php echo $title_img;
+                        echo '<span class="text-404">';
                         esc_html_e( 'It looks like nothing was found at this location. Maybe try one of the links below or a search?', 'bon' );
-
+                        echo '</span>';
                         ?>
                     </p>
                     <section class="smart-boxes full-width main-bgr">

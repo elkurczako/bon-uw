@@ -45,8 +45,8 @@ function prepare_smart_boxes( $atts ) {
 					$smart_boxes_section .= '</a>';
 				}
 			}
-			if ( get_edit_post_link( $box_id ) ) {
-				edit_post_link(
+			if ( !is_admin() && get_edit_post_link( $box_id ) ) {
+				$smart_boxes_section .= get_edit_post_link(
 					sprintf(
 						wp_kses(
 						/* translators: %s: Name of current post. Only visible to screen readers */

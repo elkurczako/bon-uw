@@ -121,6 +121,19 @@ function bon_custom_block_styles() {
 				'inline_style' => '.is-style-light-bgr { background-color: #f2f2f2; padding: 0.3em 1em; } ',
 			)
 		);
+
+		register_block_style(
+			array(
+				'core/heading',
+				'core/categories',
+			),
+			array(
+				'name'         => 'hide-on-pages',
+				'label'        => __( 'Hide on pages', 'bon' ),
+				'is_default'   => false,
+				'inline_style' => '.page .is-style-hide-on-pages {display: none;} ',
+			)
+		);
 	}
 
 }

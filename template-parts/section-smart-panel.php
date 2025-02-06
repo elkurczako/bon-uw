@@ -4,10 +4,11 @@
  *
  */
 
-$enabled = get_theme_mod('enable_home_smart_panel', '1');
+$enabled = get_theme_mod('enable_home_smart_panel', 1);
 if (is_front_page() && !$enabled ) return;
 
-$smart_panel = get_theme_mod('home_smart_panel', '');
+$smart_panel = get_theme_mod('home_smart_panel', 0);
+if ( 0 == $smart_panel ) return;
 $background = ( get_theme_mod('home_smart_panel_background') ) ? get_theme_mod('home_smart_panel_background') : '';
 $slider_mode = (get_post_meta($smart_panel, 'slider_mode', true)) ? 'bon-slider' : '';
 $layout = bon_section_layout('home_smart_panel_layout');
