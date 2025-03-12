@@ -314,10 +314,10 @@ function bon_writing_setting() {
 		'writing',
 		'event_expiring',
 		array(
-			'type' => 'text',
+			'type' => 'string',
 			'show_in_rest' => true,
 			'sanitize_callback' => 'sanitize_text_field',
-			'default' => 0,
+			'default' => '',
 		)
 	);
     add_settings_field(
@@ -326,6 +326,30 @@ function bon_writing_setting() {
         'bon_event_expire_type_html',
         'writing',
     );
+
+	/*
+	 * Simple history plugin support
+	 */
+    if (is_plugin_active('simple-history/index.php')) {
+
+		register_setting(
+			'general',
+			'simple_history_emails',
+			array(
+				'type' => 'string',
+				'show_in_rest' => true,
+				'sanitize_callback' => 'sanitize_text_field',
+				'default' => get_option('admin_email'),
+			)
+		);
+		add_settings_field(
+			'bon_simple_history_emails',
+			esc_html__( 'User emails to wiew Simple History plugin.', 'bon'),
+			'simple_history_emails_html',
+			'general',
+		);
+	}
+
 }
 
 /*  Rendering theme option fields
@@ -335,6 +359,11 @@ function event_display_start_html() {
 	echo '<input type="number" name="event_days" id="event_days" size="4" min="1" max="365" step="1" value="' . $e_days . '">';
     echo  '<br>'.esc_html__( 'This setting is added by the BON-UW Theme. Sets standard number of days to display posts with Event functionality. You can override this for individual posts on post edit screen.', 'bon' );
 
+}
+function simple_history_emails_html() {
+    $emails = get_option( 'simple_history_emails', get_option('admin_email') );
+	echo '<input type="text" name="simple_history_emails" id="bon_simple_history_emails" value="' . $emails . '" class="regular-text code">';
+    echo  '<br>'.esc_html__( 'This setting is added by the BON-UW Theme. Sets user emails allowed to see Simple History plugin.', 'bon' );
 }
 
 function bon_event_expire_type_html() {

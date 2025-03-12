@@ -33,13 +33,14 @@
     border: 1px solid gainsboro;
     margin-top: 0.5em;
     margin-bottom: 0;
+}
 fieldset.form-section {
     max-width: calc(100vw - 2em);
 }
 
-.wpcf7-form .form-tip {
-    font-weight: 400;
-    font-size: 0.9em;
+.form-tip {
+    font-size: 0.85em;
+    font-style: italic;
 }
 
 .serviceForm > .row {
@@ -57,21 +58,12 @@ fieldset.form-section {
     font-family: inherit;
     color: #666;
 }
-.wpcf7 form .wpcf7-response-output, form .wpcf7-response-output.wpcf7-validation-errors {
-  font-size: 2em;
-  line-height: 2em;
-  text-align: center;
-  border-width: 1em;
-}
+
 .flex-list .wpcf7-checkbox .wpcf7-list-item-label {
     display: inline-block;
     width: calc(100% - 3em);
     vertical-align: top;
     margin-left: 0.5em;
-}
-.red {
-    font-weight:700;
-    font-size:1.5em;
 }
 .content  .fieldset-cf7mls-wrapper div.wpcf7-validation-errors {
     border: solid;
@@ -148,18 +140,19 @@ fieldset.form-section {
     margin-bottom: 0;
 }
 
-.form-list.long-labels li {
+.long-labels li,
+.long-labels div{
     display: inline-block;
     vertical-align: top;
     margin-right: 1em;
     width: max(16rem, 45%);
 }
-.form-list.long-labels fieldset {
+.long-labels fieldset {
     margin-top: 0;
     margin-bottom: 0;
 }
 
-.form-list.long-labels .form-tip {
+.long-labels .form-tip {
     width: 100%;
     max-width: 20em;
 }

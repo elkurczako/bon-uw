@@ -12,7 +12,7 @@ function prepare_latest_posts( $atts = array(), $content = null ) {
 	$latest_args = shortcode_atts(
 		array(
 			'title' => '',
-			'categories' => get_option('default_category'), //expecting comma separated category IDs in attribute
+			'categories' => array(), //expecting comma separated category IDs in attribute
 			'count' => 0,
 			'cols' => 0,
 		),
@@ -24,7 +24,10 @@ function prepare_latest_posts( $atts = array(), $content = null ) {
 
 	// Categories to display - defaults to categories selected in customizer
 	$cats_arr = ( empty( $latest_args['categories'] ) ) ? get_theme_mod('home_news_section', array() ) : explode( ',' , $latest_args['categories'] );
-
+//	ob_start();
+//	var_dump($cats_arr);
+//	$xsxs = ob_get_contents();
+//	ob_end_clean();
 	// Number of posts to display
 	$posts_per_page = ( $latest_args['count'] === 0 ) ? get_theme_mod('home_news_count', 3) : intval($latest_args['count']);
 
@@ -45,6 +48,7 @@ function prepare_latest_posts( $atts = array(), $content = null ) {
 			$cats_arr = $translations;
 		}
 	}
+
 	$layout = bon_section_layout('home_news_layout');
 	$content_width = '';
 	if ( is_front_page() ) $content_width = $layout['content_width'];
@@ -52,7 +56,7 @@ function prepare_latest_posts( $atts = array(), $content = null ) {
 
 	// *********** preparing HTML ***************
 	$latest_html = '<div class="latest-posts-wrapper ' .$content_width . '">';
-
+//$latest_html .= $xsxs;
 		$latest_html .= archive_control(false,  $section_title );
 		$latest_html .= '<span id="news-loading" class="sr-only" aria-live="assertive" aria-atomic="true"></span>';
 		$latest_html .= '<div id="post-list" class="' . esc_attr($archive_layout) . '">';
@@ -93,6 +97,7 @@ function bon_get_latest_posts_part( $cat_id = 0, $posts_per_page = 3 ) {
 		'cat' => $cat_id,
 		'posts_per_page' => $posts_per_page,
 		'post_status' => 'publish',
+		'ignore_sticky_posts'=> false
 	);
 
 	$html = '';

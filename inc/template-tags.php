@@ -164,9 +164,12 @@ if ( ! function_exists('the_bon_custom_logo') ) {
                 echo '</div></div>';
                 echo '<style>';
                 echo ' #' . $theme_mod . '{ background-image: url("' . $logo_img . '");} ';
+                echo "\n";
                 if ($logo_img_inv) {
-                    echo '.nd-contrast, .nd-dark {' . ' #' . $theme_mod . '{ background-image: url("' . $logo_img_inv . '");} ';
-                    echo '@media (prefers-color-scheme: dark) { #' . $theme_mod . '{ background-image: url("' . $logo_img_inv . '"); }';
+                    echo '.nd-contrast, .nd-dark {' . ' #' . $theme_mod . '{ background-image: url("' . $logo_img_inv . '");} }';
+	                echo "\n";
+                    echo '@media (prefers-color-scheme: dark)  { body:not(.nd-light) #' . $theme_mod . '{ background-image: url("' . $logo_img_inv . '"); } }';
+	                echo "\n";
                 }
                 echo '</style>';
             }

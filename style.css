@@ -4,7 +4,7 @@ Theme URI: http://bon.uw.edu.pl/
 Author: Krzysztof Busłowicz
 Author URI: https://bon.uw.edu.pl
 Description: Fully Accessible and lightweight, fast theme built for University sites. Supports custom colors and layouts. Supports system color settings (light, dark). Meets WCAG success criteria at top levels. Built with respect of WordPress.org coding standards. Developed and maintained by University of Warsaw, Office for Persons with Disabilities
-Version: 1.2.5
+Version: 1.2.11
 Tested up to: 6.6.1
 Requires at least: 5.4
 Requires PHP: 7.4
@@ -739,6 +739,29 @@ textarea {
 /*--------------------------------------------------------------
 # Layouts
 --------------------------------------------------------------*/
+/* Alignments
+--------------------------------------------- */
+.alignleft {
+	float: left;
+
+	margin-right: 1.5em;
+	margin-bottom: 1.5em;
+}
+
+.alignright {
+	float: right;
+	margin-left: 1.5em;
+	margin-bottom: 1.5em;
+}
+
+.aligncenter {
+	clear: both;
+	display: block;
+	margin-left: auto;
+	margin-right: auto;
+	margin-bottom: 1.5em;
+}
+/***********************************/
 
 .full-width {
 	margin:0;
@@ -749,7 +772,7 @@ textarea {
 	width: max(78em, 60vw);
 	margin:0 auto;
 	padding:0;
-	max-width: calc(100vw - 2em);
+	max-width: 100vw;
 	position: relative;
 }
 #primary {
@@ -1102,7 +1125,6 @@ a.slide-nav-link, .button {
 	background-color: var(--white);
 	height: 2px;
 	width: 100%;
-	position: ;
 	position: absolute;
 	bottom: -2px;
 	z-index: 200;
@@ -1140,7 +1162,6 @@ a.slide-nav-link, .button {
 	position: absolute;
 	z-index: 11;
 	background-color: var(--main);
-	left: -1em;
 	width: 100vw;
 }
 .main-navigation.toggled #primary-menu > li::after {
@@ -1680,6 +1701,9 @@ a:focus-visible .nav-title {
 	margin: 0.6rem 0 2rem;
 	font-weight: 400;
 }
+h2.wp-block-heading, h3.wp-block-heading {
+	margin-top: 1.75em;
+}
 .entry-content > h2 {
 	background-color: var(--light);
 	padding: 0.1em 0.5em;
@@ -1694,6 +1718,10 @@ a:focus-visible .nav-title {
 	align-items: center;
 	justify-content: space-between;
 	margin-bottom: 3em;
+}
+
+#content a {
+	text-underline-offset: 1px;
 }
 
 /* Page 404
@@ -1904,6 +1932,20 @@ a.archive-entry {
 	height: 2rem;
 	z-index: 100;
 }
+.bon-sticky .archive-post-thumbnail::before {
+	content: '';
+	background-image: url("./images/info-icon.svg");
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: contain;
+	display: block;
+	position: absolute;
+	width: 1rem;
+	left: 1rem;
+	top: 0.75rem;
+	height: 2rem;
+	z-index: 100;
+}
 
 .archive-entry-content {
 	display: inline-block;
@@ -2017,6 +2059,9 @@ Page children post list
 	margin: 0;
 	font-weight: 400;
 }
+.archive-control.empty-archive .page-title {
+	max-width: 100%;
+}
 
 /*archive view switcher */
 .archive-control {
@@ -2100,7 +2145,8 @@ Page children post list
 	flex-wrap: wrap;
 	justify-content: space-around;
 	position: relative;
-	gap:1em
+	gap:1em;
+	max-width: 100%;
 }
 
 a.smart-box {
@@ -2113,7 +2159,7 @@ a.smart-box {
 	font-weight: 700;
 	transition: all .2s ease-out;
 	background-position: left;
-	background-size: 0% 100%;
+	background-size: 0 100%;
 	background-repeat: no-repeat;
 	background-color: var(--white);
 }
@@ -2236,6 +2282,8 @@ a.smart-box:focus-visible  svg path {
 	display: none;
 	position: relative;
 	width: 100%;
+	max-width: calc(100vw - 1em);
+	margin: 0 auto;
 	top: 0;
 	padding-top: 2em;
 	background-color: var(--white);
@@ -2363,19 +2411,17 @@ a.slide-nav-link:focus-visible {
 		max-width: unset;
 	}
 	.smart-panel {
-		top: -9em;
+		top: -10em;
 	}
 	[id^="bon-tabs-"] {
-		height: 9em;
+		height: 10em;
+		gap: 1px;
+		flex-direction: column;
 	}
 	.tab {
-		height: auto;
+		width: 100%;
+		margin: 0 auto;
 	}
-	.tab[aria-selected="true"] {
-		height: 9em;
-		line-height: initial;
-	}
-
 	.post-list-category_links .news-section-button {
 		margin: 0 auto;
 		display: block;
@@ -2760,8 +2806,8 @@ a.online-link {
 	font-size: 0.85em;
 	font-weight: 400;
 }
-[class ^= "file-type-"]:hover,
-[class ^= "file-type-"]:focus-visible,
+a:hover [class ^= "file-type-"],
+a:focus-visible [class ^= "file-type-"],
 #content .online-link:hover,
 #content .online-link:focus-visible {
 	border-bottom: 1px solid var(--main);
@@ -2772,6 +2818,17 @@ a.online-link {
 a:hover:has(.file-type-pdf), a:hover:has(.file-type-docx) {
 	text-decoration: none;
 	border-bottom:none;
+}
+main#content a.online-link::after {
+	background-color: var(--white) !important;
+}
+main#content a:hover::after,
+main#content a:focus-visible::after {
+	background-color: var(--main)!important;
+}
+main#content a:hover .file-size::after,
+main#content a:focus-visible .file-size::after {
+	background-color: var(--accent);
 }
 /* Pagination
 -------------------------------*/
@@ -2953,10 +3010,10 @@ section .post-edit-link:nth-child(n+2) {
 .wpcf7 form.invalid .wpcf7-response-output,
 .wpcf7 form.unaccepted .wpcf7-response-output,
 .wpcf7 form.payment-required .wpcf7-response-output {
-    background-color: #b11;
+    color: #b11;
 }
 .info {
-	background-color: #666666;
+	background-color: var(--accent);
 }
 
 summary {
@@ -2964,10 +3021,14 @@ summary {
 	list-style: none;
 	margin-bottom: 2em;
 }
-details :not(summary) {
+details {
 	background-color: var(--light);
 	padding:0.5em;
 }
+.wp-block-details {
+	margin-bottom: 1em;
+}
+
 details a {
 	background-color: transparent;
 }
@@ -2983,14 +3044,14 @@ summary::before {
 	mask-size: contain;
 	margin: 0 1em 1em 0;
 	float: left;
-	transform: translateY(-0.5em);
+	transform:  translateY(-0.3em) rotate(-90deg);
 	transition: all 0.3s ease-out;
 }
 details[open] > summary {
 	background-color: var(--light);
 }
 details[open] > summary::before {
-	transform: rotateX(180deg) translateY(-0.25em);
+	transform: rotateX(180deg) translate(0.3em, -0.3em);
 }
 details ul {
 	padding-left: 1.5em;
@@ -3006,9 +3067,13 @@ details ul {
 		width: 100%;
 	}
 	.page-content,
+	.page-title,
 	.entry-content,
 	.entry-summary {
 		padding: 1em;
+	}
+	.archive-control .page-title {
+		max-width: 100%;
 	}
 }
 /* Search forms
@@ -3031,9 +3096,9 @@ div#main-search {
 	max-width: 20em;
 	border-radius: 0;
 }
-#top-tools .search-form .search-field {
-	width: 1.7rem;
-}
+/*#top-tools .search-form .search-field {*/
+/*	width: 1.7rem;*/
+/*}*/
 .search-submit {
 	height: 1.8em;
 	display: inline-block;
@@ -3145,7 +3210,7 @@ footer .wp-block-social-links, .wp-block-social-links.has-normal-icon-size {
 	display: inline-block;
 	position: relative;
 	background-color: transparent;
-	flex: 1 0 0%;
+	flex: 1 0 0;
 	height: 100%;
 	width: 100%;
 	object-fit: cover;
@@ -3362,6 +3427,10 @@ button.lb-next {
 	background-color: var(--accent);
 	outline: 2px solid var(--accent);
 }
+#niewi-accessibility #contrast.wcag-btn[aria-pressed="true"] svg {
+	background: var(--gray);
+	outline-color: yellow;
+}
 #niewi-accessibility .wcag-btn svg path {
 	fill: var(--main);
 }
@@ -3456,15 +3525,14 @@ form.wpcf7-form > fieldset:last-of-type {
 .wpcf7-form > fieldset > legend {
 	font-weight: 700;
 	padding: 0.5em 1em;
-	position: relative;
-	top: -3em;
-	margin-bottom: -3em;
-	left: calc(-1em + 3px);
+	position: absolute;
 	background-color: var(--light);
 	border: 1px solid;
 	border-top: 3px solid var(--main);
 	border-bottom-color: transparent;
 	max-width: fit-content;
+	left: -1px;
+	top: calc(-3em + 0.3em);
 }
 .wpcf7-form .wpcf7-list-item {
 	margin: 0 0 1em 1em;
@@ -3481,11 +3549,11 @@ form.wpcf7-form > fieldset:last-of-type {
 .wpcf7-form li {
 	padding-bottom:0.5em;
 	padding-top:0.5em;
-	max-width: calc(100vw - 7em);
+	max-width: calc(100vw - 11em);
 }
 
-.wpcf7-form .wpcf7-submit,
-.wpcf7-form .file-upload {
+.page-content [type="submit"],
+.wpcf7-form .button {
 	position: relative;
 	padding: 0.5em;
 	background: var(--main);
@@ -3502,10 +3570,10 @@ form.wpcf7-form > fieldset:last-of-type {
 	text-underline-offset: 0.3em;
 	outline-offset: -2px;
 }
-.wpcf7-form button.wpcf7-submit {
+.page-content [type="submit"] {
 	padding-left: 3em;
 }
-.wpcf7-form .wpcf7-submit::before {
+.page-content [type="submit"]::before {
 	content: '✉';
 	display: inline-block;
 	padding: 0 0.3em;
@@ -3526,7 +3594,6 @@ form.wpcf7-form > fieldset:last-of-type {
 .wpcf7-not-valid-tip {
 	border: 5px solid orange;
 	padding: 0.3em;
-	width: max-content;
 	max-width: 100%;
 }
 .chbox-group-btn {
@@ -3571,41 +3638,10 @@ form .wpcf7-response-output.wpcf7-validation-errors { /* due to CF7 conflict */
 	border-radius: 0.3em;
 }
 
-
-
-/* Alignments
---------------------------------------------- */
-.alignleft {
-
-	/*rtl:ignore*/
-	float: left;
-
-	/*rtl:ignore*/
-	margin-right: 1.5em;
-	margin-bottom: 1.5em;
-}
-
-.alignright {
-
-	/*rtl:ignore*/
-	float: right;
-
-	/*rtl:ignore*/
-	margin-left: 1.5em;
-	margin-bottom: 1.5em;
-}
-
-.aligncenter {
-	clear: both;
-	display: block;
-	margin-left: auto;
-	margin-right: auto;
-	margin-bottom: 1.5em;
-}
-/* Formularze CF7 */
 .wpcf7-form ul {
-    margin: 0 0 1.5em 0;
+	margin: 0 0 1.5em 0;
+	max-width: calc(100vw - 8em);
 }
-
-
-/*#primary-menu li.menu-item-has-children.open {background-color: red !important;}*/
+.wpcf7 form .wpcf7-response-output {
+	border-width: 0.5em;
+}

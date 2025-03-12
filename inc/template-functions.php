@@ -54,6 +54,52 @@ function bon_get_theme_colors_css(): string {
 
 }
 
+function bon_get_content_links_css() {
+	$url = get_option( 'home' );
+	$template_uri = get_template_directory_uri();
+	return <<<CSS
+<style>
+#content a:not(
+[href^="$url"],
+[href^="mailto"],
+[href^="tel"],
+[href^="#"],
+.slide-nav-link,
+.smart-box,
+.tab,
+.lightbox-link,
+.button,
+.button-primary,
+a:has(.file-size)
+)::after {
+content: '';
+display: inline-block;
+width: 1em;
+height: 1em;
+mask-image: url("$template_uri/images/external-link.svg");
+background-color: var(--accent);
+mask-position: center;
+mask-repeat: no-repeat;
+mask-size: contain;
+transform: translate(0.25em, 1px);
+}
+#content a:not([href^="$url"], [href^="mailto"], [href^="tel"], [href^="#"], .slide-nav-link, .smart-box, .tab, .lightbox-link) .file-size::after {
+content: '';
+display: inline-block;
+width: 1em;
+height: 1em;
+mask-image: url("$template_uri/images/external-link.svg");
+background-color: var(--white);
+mask-position: center;
+mask-repeat: no-repeat;
+mask-size: contain;
+transform: translate(0.1em, 1px);
+}
+
+</style>
+CSS;
+}
+
 function bon_section_layout( $section ): array {
 
 	$layout = get_theme_mod( $section );

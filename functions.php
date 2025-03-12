@@ -9,7 +9,7 @@
 
 if ( ! defined( '_S_VERSION' ) ) {
 	// Replace the version number of the theme on each release.
-	define( '_S_VERSION', '1.2.5' );
+	define( '_S_VERSION', '1.2.11' );
 }
 
 
@@ -69,6 +69,7 @@ if ( ! function_exists( 'bon_setup' ) ) :
 				'menu-glowne' => esc_html__( 'Primary', 'bon' ),
 				'menu-dolne-1'  => esc_html__( 'Bottom' , 'bon') . ' 1',
 				'menu-dolne-2'  => esc_html__( 'Bottom' , 'bon') . ' 2',
+				'menu-dolne-3'  => esc_html__( 'Bottom middle' , 'bon') . ' 3',
 			)
 		);
 
@@ -213,17 +214,7 @@ function bon_widgets_init() {
 			'after_title'   => '</h2>',
 		)
 	);
-    register_sidebar(
-		array(
-			'name'          => esc_html__( 'Footer center', 'bon' ),
-			'id'            => 'footer-2',
-			'description'   => esc_html__( 'Add widgets here.', 'bon' ),
-			'before_widget' => '<section id="%1$s" class="widget %2$s">',
-			'after_widget'  => '</section>',
-			'before_title'  => '<h2 class="widget-title">',
-			'after_title'   => '</h2>',
-		)
-	);
+
 	register_sidebar(
 		array(
 			'name'          => esc_html__( 'Footer right', 'bon' ),
@@ -388,10 +379,6 @@ require get_template_directory() . '/inc/template-functions.php';
  */
  require get_template_directory() . '/inc/customizer.php';
 
-/**
- * Custom menu
- */
-require get_template_directory() . '/inc/custom-menu.php';
 
 /**
  * Custom styles for core gutenberg blocks
@@ -477,6 +464,19 @@ function init_polylang_support( $post_types, $is_settings ) {
 	return $post_types;
 }
 
+/**
+ *  Simple History support
+ */
+function check_some_other_plugin() {
+	if ( is_admin() && is_plugin_active( 'simple-history/index.php' ) ) {
+		$history_emails = get_option( 'simple_history_emails', get_option( 'admin_email' ) );
+		add_filter( 'simple_history/stealth_mode_allowed_emails', function ( $history_emails ) {
+
+			return $history_emails;
+		} );
+	}
+}
+add_action( 'admin_init', 'check_some_other_plugin' );
 /**
  * Filter the "read more" excerpt string link to the post.
  * @param string $more "Read more" excerpt string.

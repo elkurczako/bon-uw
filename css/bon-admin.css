@@ -27,6 +27,12 @@
     word-wrap: normal !important;
 }
 
+:where(.editor-styles-wrapper) h1, :where(.editor-styles-wrapper) h2 {
+    color: var(--main, #103a60);
+}
+html :where(.editor-styles-wrapper) {
+    font-family: 'Lato', sans-serif;
+}
 /*
 * Smart-Box composer
  */

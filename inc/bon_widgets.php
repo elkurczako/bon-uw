@@ -11,56 +11,13 @@
 function register_bon_widgets()
 {
 	load_theme_textdomain( 'bon', get_template_directory() . '/languages' );
-	register_widget('BON_Widget_Title');
 	register_widget('Sibling_Pages');
 }
 add_action('widgets_init', 'register_bon_widgets');
 
-/**
- *  Really silly widget to display widgets headings/titles
- *  Use this because block headings are compatible with Polylang Pro only
- */
-
-class BON_Widget_Title extends WP_Widget {
-
-	public function __construct()
-	{
-		parent::__construct(
-			'bon_widget_title', // Base ID
-			__('Widget Title', 'bon'), // Name
-			array('description' => esc_html__('Title/Heading you can use on multilingual pages without Polylang Pro', 'bon')) // Args - options
-		);
-	}
-
-	public function widget( $args, $instance ) {
-		echo $args['before_widget'];
-		if ( ! empty( $instance['title'] ) ) {
-			echo $args['before_title'] . apply_filters( 'widget_title', $instance['title'] ) . $args['after_title'];
-		}
-		echo $args['after_widget'];
-	}
-	public function form( $instance ) {
-		$title = ! empty( $instance['title'] ) ? $instance['title'] : esc_html__( 'enter heading text', 'bon' );
-		?>
-		<p>
-			<label for="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>"><?php esc_attr_e( 'Heading:', 'bon' ); ?></label>
-			<input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'title' ) ); ?>" type="text" value="<?php echo esc_attr( $title ); ?>">
-		</p>
-		<?php
-	}
-	public function update( $new_instance, $old_instance ) {
-		$instance = array();
-		$instance['title'] = ( ! empty( $new_instance['title'] ) ) ? sanitize_text_field( $new_instance['title'] ) : '';
-
-		return $instance;
-	}
-} // Class WidgetTitle
-
-
-
 
 /**
- *  Widget to display menu of sibling pages
+ *  Classic Widget to display menu of sibling pages
  */
 class Sibling_Pages extends WP_Widget
 {

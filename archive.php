@@ -20,24 +20,41 @@ echo '<main id="content" tabindex="-1" class="archive-content ' . $content_width
                 /* Start the Loop */
                 while ( have_posts() ) :
                     the_post();
-                    get_template_part( 'template-parts/content-archive', get_post_type() );
+					if ( is_sticky() ) {
+						get_template_part( 'template-parts/content-archive', get_post_type() );
+					}
                 endwhile;
+				while ( have_posts() ) :
+                    the_post();
+					if ( !is_sticky() ) {
+						get_template_part( 'template-parts/content-archive', get_post_type() );
+					}
+                endwhile;
+
+
 			echo '</div>';
-		    //project logos / info
-		    $project    = false;
-		    $project_id = get_post_meta( get_the_ID(), 'project', true );
-		    if ( $project_id > 0 ) {
-			    $project = get_post( $project_id );
-		    }
-		    if ( $project ) {
-			    $content_p = $project->post_content;
-			    echo '<div class="project-contents">';
-			    echo $content_p;
-			    echo '</div>';
-		    } // end project logos / info
-          the_posts_pagination();
-		else :
+	    elseif ( '' !== get_the_archive_description() ) :
+		    echo '<div class="archive-control empty-archive">';
+		    echo '<h1 class="page-title">' . single_cat_title( '', false ) . '</h1>';
+			echo '</div>';
+		    echo '<div class="archive-description">'.get_the_archive_description(). '</div>';
+		else:
 			get_template_part( 'template-parts/content', 'none' );
+		endif;
+		    //project logos / info even when there's no posts
+	    $project    = false;
+	    $project_id = get_term_meta( get_queried_object_id(), 'project', true );
+	    if ( $project_id > 0 ) {
+		    $project = get_post( $project_id );
+	    }
+	    if ( $project ) {
+		    $content_p = $project->post_content;
+		    echo '<div class="project-contents">';
+		    echo $content_p;
+		    echo '</div>';
+	    } // end project logos / info
+		if ( have_posts() ) :
+            the_posts_pagination();
 		endif;
 	echo '</main><!-- #main -->';
 get_sidebar();

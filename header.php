@@ -11,9 +11,16 @@
 $gtag_inserter = get_theme_mod('gtag_block', '');
 $gtag_body = get_theme_mod('gtag_body_block', '');
 $meta_description = get_theme_mod( 'meta_description', '' );
+
+
+
 // Polylang support
-if ( function_exists('pll_current_language') && pll_current_language() !== pll_default_language() ) {
-	$meta_description = get_theme_mod( 'meta_description_lang', '' );
+$lang_class = '';
+if ( function_exists('pll_current_language') ) {
+    if (pll_current_language() !== pll_default_language()) {
+	    $meta_description = get_theme_mod( 'meta_description_lang', '' );
+    }
+    $lang_class = 'polylang-enabled lang-'. pll_current_language();
 }
 if ( is_single() ) {
 	$postID = get_queried_object_id();
@@ -27,6 +34,7 @@ $scheme_data = bon_get_wcag_scheme();
 $text_zoom = $scheme_data->zoom;
 //end accessibility
 $color_styles = bon_get_theme_colors_css();
+$link_styles = bon_get_content_links_css();
 
 
 add_filter( 'body_class', function( $classes ) {
@@ -45,10 +53,13 @@ add_filter( 'body_class', function( $classes ) {
 	<?php
     wp_head();
 	echo $color_styles;
+    echo $link_styles;
+    echo $gtag_inserter;
+    echo $gtag_body;
     ?>
 </head>
 
-<body <?php body_class(); ?> data-current-zoom="<?php echo $text_zoom; ?>">
+<body <?php body_class($lang_class); ?> data-current-zoom="<?php echo $text_zoom; ?>">
 <?php wp_body_open(); ?>
 <div id="page" class="site">
 	<a class="skip-link screen-reader-text" href="#content"><?php esc_html_e( 'Skip to content', 'bon' ); ?></a>

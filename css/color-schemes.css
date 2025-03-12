@@ -4,7 +4,7 @@
 /* AUTO - switches automatically according to system color preference */
 @media (prefers-color-scheme: dark) {
     body.nd-auto {
-        --accent: #42698c;
+        --accent: #1f71b1;
         --text: #eee;
         --light: #1b2028;
         --bgr: #0d121a;
@@ -13,7 +13,7 @@
     }
     .nd-auto {
         /* text colors __________________*/
-        a,
+        a:not(.online-link),
         .tab,
         a.lang-item,
         .button[aria-current="true"],
@@ -66,7 +66,20 @@
         footer a:focus-visible,
         footer a:active ,
         a.smart-box:hover, a.smart-box:focus-visible,
-        .thumbnail-overlay-text
+        .thumbnail-overlay-text,
+        .page-numbers.current,
+        .post-page-numbers.current,
+        a:hover [class^="file-type-"],
+        a:focus-visible [class^="file-type-"],
+        #content .online-link:hover,
+        #content .online-link:focus-visible,
+        .entry-content a:hover,
+        .entry-content a:focus-visible,
+        .entry-content a:active,
+        .promo li a:hover,
+        .smart-panel-wrapper li a:hover,
+        .promo li a:focus-visible,
+        .smart-panel-wrapper li a:focus-visible
         {
             color: var(--text);
         }
@@ -105,7 +118,9 @@
         }
         #primary-menu > li:hover:has(ul.sub-menu) > .menu-item-toggle path,
         #primary-menu ul li:hover:has(ul.sub-menu) > .menu-item-toggle path,
-        #primary-menu > li.opened:has(ul.sub-menu) > .menu-item-toggle path
+        #primary-menu > li.opened:has(ul.sub-menu) > .menu-item-toggle path,
+        #content .online-link:hover,
+        #content .online-link:focus-visible
         {
             fill: var(--gray);
         }
@@ -118,8 +133,9 @@
             color: var(--text);
             fill: var(--text);
         }
-        .menu-toggle span {
-            background: var(--text);
+
+        .main-bgr-overlay {
+            background-color: var(--bgr);
         }
         #footer-top {
             background-image: linear-gradient(to top ,
@@ -138,6 +154,28 @@
         .success {
             background-color: #156415;
         }
+        .menu-toggle span,
+        .is-style-step1::before,
+        .is-style-step2::before,
+        .is-style-step3::before,
+        .is-style-step4::before,
+        .is-style-info-highlight::before,
+        main#content a .file-size::after,
+        .button-primary::after {
+            background-color: var(--text);
+        }
+        main#content a:not(.online-link)::after {
+            background-color: var(--text) !important;
+        }
+        main#content a:hover::after,
+        main#content a:focus-visible::after {
+            background-color: var(--gray) !important;
+        }
+        main#content a:hover .file-size::after,
+        main#content a:focus-visible .file-size::after {
+            background-color: var(--gray);
+        }
+
 
         /* other __________________*/
 
@@ -154,12 +192,9 @@
         .post-thumbnail-overlay {
             color: var(--content);
         }
-        #bonbelki {
-            fill: var(--bgr);
-        }
-        .main-bgr-overlay::after {
-            background-image: linear-gradient(to left,transparent, var(--bgr) 20% 80%, transparent);
-        }
+        /*#bonbelki {*/
+        /*    fill: var(--bgr);*/
+        /*}*/
         a.slide-nav-link, .button {
             color:var(--text);
             outline-color: var(--main);
@@ -181,10 +216,13 @@
         #post-list.grid article:hover {
             box-shadow: 0 3px 5px 3px var(--accent);
         }
-        [class^="file-type-"], .online-link {
+        [class^="file-type-"] {
             border: 1px solid var(--gray);
             color: var(--text);
             fill: var(--text);
+        }
+        .online-link {
+            border: 1px solid var(--gray);
         }
         .wpcf7-form .wpcf7-submit, .wpcf7-form .file-upload {
             color: var(--text);
@@ -193,6 +231,8 @@
         .wpcf7-not-valid-tip {
             color: darkorange;
         }
+        .wpcf7-form > fieldset > legend {
+        border-top-color: var(--text);}
     }
 
 }
@@ -209,20 +249,20 @@ body.nd-dark {
 
 /* HIGH CONTRAST - For people with specific impairments. Not recommended for normal use. */
 body.nd-contrast {
-    --main:    #003c8a;
-    --accent: #b50000;
+    --main: #01238a;
+    --accent: #1518d9;
     --text: #FFEF00;
-    --light: #00193a;
-    --bgr: #001f48;
+    --light: #0d003a;
+    --bgr: #130048;
     --gray: #fff;
-    --white: #00295e;
+    --white: #00065e;
 }
 
 /* Changing Styles that won't look well when colors inverted
 _________________________________________________________________ */
 .nd-contrast, .nd-dark {
     /* text colors __________________*/
-    a,
+    a:not(.online-link),
     .tab,
     a.lang-item,
     .button[aria-current="true"],
@@ -275,7 +315,20 @@ _________________________________________________________________ */
     footer a:focus-visible,
     footer a:active ,
     a.smart-box:hover, a.smart-box:focus-visible,
-    .thumbnail-overlay-text
+    .thumbnail-overlay-text,
+    .page-numbers.current,
+    .post-page-numbers.current,
+    a:hover [class^="file-type-"],
+    a:focus-visible [class^="file-type-"],
+    #content .online-link:hover,
+    #content .online-link:focus-visible,
+    .entry-content a:hover,
+    .entry-content a:focus-visible,
+    .entry-content a:active,
+    .promo li a:hover,
+    .smart-panel-wrapper li a:hover,
+    .promo li a:focus-visible,
+    .smart-panel-wrapper li a:focus-visible
     {
         color: var(--text);
     }
@@ -314,7 +367,9 @@ _________________________________________________________________ */
     }
     #primary-menu > li:hover:has(ul.sub-menu) > .menu-item-toggle path,
     #primary-menu ul li:hover:has(ul.sub-menu) > .menu-item-toggle path,
-    #primary-menu > li.opened:has(ul.sub-menu) > .menu-item-toggle path
+    #primary-menu > li.opened:has(ul.sub-menu) > .menu-item-toggle path,
+    #content .online-link:hover,
+    #content .online-link:focus-visible
     {
         fill: var(--gray);
     }
@@ -327,8 +382,9 @@ _________________________________________________________________ */
         color: var(--text);
         fill: var(--text);
     }
-    .menu-toggle span {
-        background: var(--text);
+
+    .main-bgr-overlay {
+        background-color: var(--bgr);
     }
     #footer-top {
         background-image: linear-gradient(to top ,
@@ -347,6 +403,28 @@ _________________________________________________________________ */
     .success {
         background-color: #156415;
     }
+    .menu-toggle span,
+    .is-style-step1::before,
+    .is-style-step2::before,
+    .is-style-step3::before,
+    .is-style-step4::before,
+    .is-style-info-highlight::before,
+    main#content a .file-size::after,
+    .button-primary::after {
+        background-color: var(--text);
+    }
+    main#content a:not(.online-link)::after {
+        background-color: var(--text) !important;
+    }
+    main#content a:hover::after,
+    main#content a:focus-visible::after {
+        background-color: var(--gray) !important;
+    }
+    main#content a:hover .file-size::after,
+    main#content a:focus-visible .file-size::after {
+        background-color: var(--gray);
+    }
+
 
     /* other __________________*/
 
@@ -363,12 +441,9 @@ _________________________________________________________________ */
     .post-thumbnail-overlay {
         color: var(--content);
     }
-    #bonbelki {
-        fill: var(--bgr);
-    }
-    .main-bgr-overlay::after {
-        background-image: linear-gradient(to left,transparent, var(--bgr) 20% 80%, transparent);
-    }
+    /*#bonbelki {*/
+    /*    fill: var(--bgr);*/
+    /*}*/
     a.slide-nav-link, .button {
         color:var(--text);
         outline-color: var(--main);
@@ -390,10 +465,13 @@ _________________________________________________________________ */
     #post-list.grid article:hover {
         box-shadow: 0 3px 5px 3px var(--accent);
     }
-    [class^="file-type-"], .online-link {
+    [class^="file-type-"] {
         border: 1px solid var(--gray);
         color: var(--text);
         fill: var(--text);
+    }
+    .online-link {
+        border: 1px solid var(--gray);
     }
     .wpcf7-form .wpcf7-submit, .wpcf7-form .file-upload {
         color: var(--text);
@@ -401,6 +479,9 @@ _________________________________________________________________ */
     }
     .wpcf7-not-valid-tip {
         color: darkorange;
+    }
+    .wpcf7-form > fieldset > legend {
+        border-top-color: var(--text);
     }
 }
 

@@ -193,7 +193,6 @@ function initTab( tab ) {
 }
 
 function activateTab(evt) {
-    console.log(evt);
     evt.preventDefault();
     const tab = evt.currentTarget;
     switchTab(tab);
@@ -389,16 +388,13 @@ function createBigImageOverlay(){
 }
 
 /**
- *
+ * Adds lightbox to linked images in content area
  * @constructor
  */
 function AddLightboxLinks() {
-    console.log('Adding lightbox links');
-    //  var images = document.querySelectorAll('#primary:not(.homepage) img');
     let images = document.querySelectorAll('#primary:not(.homepage) .entry-content img:not([class^="wp-block-cover"]), #primary:not(.homepage) .page-content img:not([class^="wp-block-cover"])');
 
     if (images !== null) {
-        console.log(images);
 
         images.forEach((image) => {
                 let parent = image.parentNode;

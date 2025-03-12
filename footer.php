@@ -43,9 +43,16 @@
         </div>
         </div>
 		<div id="footer-bottom" class="widget-area container">
-			<?php dynamic_sidebar( 'footer-1' ); ?>
-			<?php dynamic_sidebar( 'footer-2' ); ?>
-			<?php dynamic_sidebar( 'footer-3' ); ?>
+			<?php
+            dynamic_sidebar( 'footer-1' );
+            wp_nav_menu(
+				array(
+					'theme_location' => 'menu-dolne-3',
+					'menu_id'        => 'footer-bottom-menu',
+				)
+			);
+			dynamic_sidebar( 'footer-3' );
+            ?>
 		</div><!-- #footer-widgets -->
 	</footer><!-- #colophon -->
 </div><!-- #page -->

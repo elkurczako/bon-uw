@@ -8,8 +8,9 @@
  */
 
 $is_event = (get_post_meta(get_the_ID(), 'event_post', true) === '1') ? "bon-event" : '';
+$sticky = ( is_sticky() ) ? 'bon-sticky' : '';
 echo '<article id="post-'. get_the_ID() . '" ';
-post_class( $is_event );
+post_class( array( $is_event, $sticky )	);
 echo'>';
 	echo '<a href="' . esc_url( get_permalink() ) . '" rel="bookmark" class="archive-entry ';
 	if (!has_post_thumbnail()) echo 'no-thumbnail';

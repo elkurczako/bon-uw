@@ -41,7 +41,7 @@ function bon_custom_block_styles() {
 									    background-size: contain;
 									    margin-right: 1em;
 									    float: left;
-									    background-color: #1f71b1;
+									    background-color: var(--accent, #1f71b1);
 									    mask-position: center;
 									    mask-size: contain;
 									}
@@ -118,7 +118,7 @@ function bon_custom_block_styles() {
 				'name'         => 'light-bgr',
 				'label'        => __( 'Light Color Background', 'bon' ),
 				'is_default'   => false,
-				'inline_style' => '.is-style-light-bgr { background-color: #f2f2f2; padding: 0.3em 1em; } ',
+				'inline_style' => '.is-style-light-bgr { background-color: var(--light, #f2f2f2); padding: 0.3em 1em; } ',
 			)
 		);
 
@@ -126,6 +126,7 @@ function bon_custom_block_styles() {
 			array(
 				'core/heading',
 				'core/categories',
+				'core/group',
 			),
 			array(
 				'name'         => 'hide-on-pages',
@@ -134,6 +135,33 @@ function bon_custom_block_styles() {
 				'inline_style' => '.page .is-style-hide-on-pages {display: none;} ',
 			)
 		);
-	}
 
+		/*
+		 * Styles to display widget on selected language only
+		 * Works with Polylang free
+		 */
+		if ( function_exists('pll_languages_list') ) {
+			$languages =  pll_languages_list(array('fields'=> 'name'));
+			$lang_ids = pll_languages_list(array('fields'=> 'slug'));
+			$lang_list = array();
+			for ($i=0 ; $i < count($lang_ids); $i++) {
+				$lang_list[$lang_ids[$i]] = $languages[$i];
+			}
+			foreach ($lang_list as $lang => $lang_name) {
+				register_block_style(
+					array(
+						'core/heading',
+						'core/categories',
+					),
+					array(
+						'name'         => 'display-for-'.$lang,
+						'label'        => sprintf(__( 'Display for %s', 'bon' ), $lang_name),
+						'is_default'   => false,
+						'inline_style' => '.polylang-enabled:not(.lang-'.$lang.') .is-style-display-for-'.$lang.' {display: none;} .polylang-enabled:not(.lang-'.$lang.') .widget_block:has(.is-style-hide-on-pages .is-style-display-for-'.$lang.') {display:none;}',
+					)
+				);
+			}
+		}
+
+	}
 }
