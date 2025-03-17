@@ -9,8 +9,9 @@ add_action('init', 'bon_custom_block_styles');
  * @return void
  */
 function bon_custom_block_styles() {
-	/* Add excerpt support to pages	 */
+	/* Add excerpt support to pages	and persons */
 	add_post_type_support( 'page', 'excerpt' );
+	add_post_type_support( 'person', 'excerpt' );
 
 	/* Custom block styles / variants */
 	if ( function_exists( 'register_block_style' ) ) {
@@ -45,7 +46,11 @@ function bon_custom_block_styles() {
 									    mask-position: center;
 									    mask-size: contain;
 									}
-									.is-style-info-highlight::before { mask-image: url("' . get_template_directory_uri() . '/images/info-icon.svg");}',
+									.is-style-info-highlight::before { mask-image: url("' . get_template_directory_uri() . '/images/info-icon.svg");}
+									.is-style-light-bgr div p:last-child {
+										margin-bottom: 1em;
+									}',
+
 				)
 	);
 		register_block_style(

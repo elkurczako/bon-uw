@@ -9,7 +9,7 @@
 
 if ( ! defined( '_S_VERSION' ) ) {
 	// Replace the version number of the theme on each release.
-	define( '_S_VERSION', '1.2.11' );
+	define( '_S_VERSION', '1.2.12' );
 }
 
 
@@ -348,7 +348,6 @@ function bon_install_language_files () {
 	}
 }
 add_action('after_switch_theme', 'bon_install_language_files');
-
 
 
 /**

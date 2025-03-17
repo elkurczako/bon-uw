@@ -20,7 +20,12 @@ echo'>';
 			if ( !is_page() && !is_front_page() && 0 < count(get_the_category())) {
 				echo esc_html__( 'category:', 'bon'  ) . ' ' . get_the_category()[0]->name ;
 			} else {
-				echo esc_html__( 'page', 'bon'  );
+				$post_type = get_post_type();
+				if ( 'person' === $post_type ) {
+					echo esc_html__( 'person', 'bon'  );
+				} else {
+					echo esc_html__( 'page', 'bon' );
+				}
 			}
 			echo '</span>';
 		}
