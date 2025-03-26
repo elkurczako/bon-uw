@@ -24,10 +24,26 @@ function bon_custom_block_styles() {
 				'name'         => 'info-highlight',
 				'label'        => __( 'Add Info Icon', 'bon' ),
 				'is_default'   => false,
-				'inline_style' => '.is-style-step1, .is-style-step2, .is-style-step3, .is-style-step4, .is-style-highlight {
+				'inline_style' => ' .is-style-step1, 
+									.is-style-step2, 
+									.is-style-step3, 
+									.is-style-step4, 
+									.is-style-highlight, 
+									.is-style-info-highlight {
 									    position: relative;
 									    list-style:none;
-									}					
+									    min-height: 2rem;
+									    margin-left: 2.3rem !important;
+									}
+									li[class^="is-style-step"] {
+										margin-left: initial !important;
+										min-height: 3rem;
+									}
+									.is-layout-flex [class^="is-style-step"],
+									.is-layout-flex [class="is-style-highlight"],
+									.is-layout-flex [class^="is-style-info-highlight"] {
+										margin: 0.5rem;
+									}
 									.is-style-step1::before,
 									.is-style-step2::before,
 									.is-style-step3::before,
@@ -37,18 +53,19 @@ function bon_custom_block_styles() {
 									    display: block;
 									    width: 2rem;
 									    height: 2rem;
-									    position: relative;
+									    position: absolute;
+									    left: -2.3rem;
+                                        top: 0;
 									    background-repeat: no-repeat;
 									    background-size: contain;
-									    margin-right: 1em;
-									    float: left;
+									    margin-right: 1rem;
 									    background-color: var(--accent, #1f71b1);
 									    mask-position: center;
 									    mask-size: contain;
 									}
 									.is-style-info-highlight::before { mask-image: url("' . get_template_directory_uri() . '/images/info-icon.svg");}
 									.is-style-light-bgr div p:last-child {
-										margin-bottom: 1em;
+										margin-bottom: 1rem;
 									}',
 
 				)
@@ -123,7 +140,10 @@ function bon_custom_block_styles() {
 				'name'         => 'light-bgr',
 				'label'        => __( 'Light Color Background', 'bon' ),
 				'is_default'   => false,
-				'inline_style' => '.is-style-light-bgr { background-color: var(--light, #f2f2f2); padding: 0.3em 1em; } ',
+				'inline_style' => '.is-style-light-bgr { 
+										background-color: var(--light, #f2f2f2); 
+										padding: 0.3em; 
+									} ',
 			)
 		);
 
@@ -162,7 +182,8 @@ function bon_custom_block_styles() {
 						'name'         => 'display-for-'.$lang,
 						'label'        => sprintf(__( 'Display for %s', 'bon' ), $lang_name),
 						'is_default'   => false,
-						'inline_style' => '.polylang-enabled:not(.lang-'.$lang.') .is-style-display-for-'.$lang.' {display: none;} .polylang-enabled:not(.lang-'.$lang.') .widget_block:has(.is-style-hide-on-pages .is-style-display-for-'.$lang.') {display:none;}',
+						'inline_style' => '.polylang-enabled:not(.lang-'.$lang.') .is-style-display-for-'.$lang.' {display: none;} 
+											.polylang-enabled:not(.lang-'.$lang.') .widget_block:has(.is-style-hide-on-pages .is-style-display-for-'.$lang.') {display:none;}',
 					)
 				);
 			}
