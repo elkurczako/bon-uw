@@ -1709,6 +1709,23 @@ a:focus-visible .nav-title {
 	margin: 0.6rem 0 2rem;
 	font-weight: 400;
 }
+
+.widget-title a {
+	text-decoration: none;
+	padding-left: 0.3em;
+	display: block;
+	margin-left: -0.3em;
+	padding-right: 0.3em;
+}
+
+.widget-title a:hover, .widget-title a:focus-visible {
+	color: var(--white);
+	background: var(--main);
+}
+.widget-title:has(> a):hover,
+.widget-title:has(> a):focus-visible {
+	border-color: transparent;
+}
 h2.wp-block-heading, h3.wp-block-heading {
 	margin-top: 1.75em;
 }
@@ -1735,8 +1752,9 @@ h2.wp-block-heading, h3.wp-block-heading {
 /* Page 404
  ________________________*/
 
-.error404 #content {
-	width: 100%;
+.error404 #sidebar {
+	margin-top: 3.65rem;
+	border-top: 2px solid var(--main);
 }
 .thumbnail-404 {
 	width: max(10em, 25vw);
@@ -1751,12 +1769,6 @@ h2.wp-block-heading, h3.wp-block-heading {
 .read-more-link {
 display: inline-block;
 margin-left: 1em;
-}
-
-@media (max-width: 37.5em) {
-	.content-404 {
-		width: unset;
-	}
 }
 
 /* section Common Settings
@@ -2633,7 +2645,7 @@ a.page-has-children:before {
 	transition: transform 0.2s ease-out;
 }
 .bon-widget-list > li:has(.current) > a:before {
-	transform: rotate(-90deg);
+	/*transform: rotate(-90deg);*/
 	color: var(--white);
 }
 .wp-block-categories-list [aria-current="page"]::before {

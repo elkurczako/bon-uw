@@ -15,10 +15,10 @@ if ( $head_img !== '' ) {
 	$title_img = '<img src="' . get_template_directory_uri() . '/images/sad-panda.png" alt="' . esc_html__( 'I\'m sorry', 'bon' ) . '">';
 }
 get_header();
-
+$content_width = (! is_active_sidebar('sidebar-1')) ? 'full-width' : '';
 ?>
     <div id="primary" class="container site-main ">
-        <main id="content" class="container site-main" tabindex="-1">
+        <main id="content" class="<?php echo $content_width; ?>" tabindex="-1">
             <?php
             ?>
             <section class="error-404 not-found">
@@ -50,6 +50,7 @@ get_header();
                 </div><!-- .page-content -->
             </section><!-- .error-404 -->
         </main><!-- #main -->
+        <?php get_sidebar();?>
     </div>
 <?php
 get_footer();

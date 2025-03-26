@@ -32,7 +32,7 @@ class Sibling_Pages extends WP_Widget
 
 	public function widget($args, $instance)
 	{
-        if (is_page()) :
+        if (is_page()) : // show sibling pages
 	        $current_post = get_queried_object();
 	        $current_post_id = $current_post->ID;
 
@@ -76,7 +76,7 @@ class Sibling_Pages extends WP_Widget
 		        $first_children = new WP_Query( $query_args );
 
 		        if ( $first_children->have_posts() ) {
-			        echo '<ul class="bon-widget-list">';
+			        echo '<ul class="bon-widget-list"><!-- Sibling Pages -->';
 			        while ( $first_children->have_posts() ) {
 				        global $post;
 				        $first_children->the_post();
@@ -117,14 +117,15 @@ class Sibling_Pages extends WP_Widget
 		        echo $after_widget;
 	        }
         endif;
-		if ( is_archive() || is_single()) :
-			$single = false;
+		if ( is_archive() || is_single()) : // show 2 levels of categories from common top level category
+			$single = 0;
+			$archive = 0;
             if ( is_archive()) $archive = get_queried_object();
             if ( is_single()) {
 				$single = get_queried_object_id();
-				$archive = get_the_category($single)[0];
-
+	            $archive = ( get_post_type( $single ) == 'post' ) ? get_the_category($single)[0] : false;
             }
+
 			if ( ! $archive ) return;
 			$top_level_parent = $archive;
 			$level_parent = $archive->term_id;
@@ -134,63 +135,56 @@ class Sibling_Pages extends WP_Widget
 					$top_level_parent = get_term($level_parent);
 				}
 			}
+
 			extract( $args );
 			echo $before_widget;
-		    echo $before_title . '<a href="' . get_term_link($top_level_parent) . '">' . $top_level_parent->name . '</a>' .  $after_title;
+		    echo $before_title . '<a aria-current="page" href="' . get_term_link($top_level_parent) . '">' . $top_level_parent->name . '</a>' .  $after_title;
 
 			$children = get_term_children($top_level_parent->term_id, $top_level_parent->taxonomy);
+			echo '<ul class="bon-widget-list"><!-- Sibling Categories -->';
 			if ( ! empty($children) ) {
 				rsort($children);
-				echo '<ul class="bon-widget-list">';
 				foreach ( $children as $child ) {
 
 					$child_term = get_term( $child );
 					if ( $child_term->parent === $top_level_parent->term_id ) {
-
-						$inner_children = get_term_children( $child, $child_term->taxonomy );
+						$html = '';
+						$term_class = '';
+						$inner_children = get_term_children( $child, 'category' );
 						if ( ! empty( $inner_children ) ) {
-
-							$html = '<ul>';
+							$html .= '<ul>';
 							foreach ( $inner_children as $inner_child ) {
-
 								$inner_child_term = get_term( $inner_child );
-
-								$term_class = ( $inner_child_term->term_id === $archive->term_id || ( $single && post_is_in_a_subcategory( $inner_child_term->term_id, $single ) ) ) ? 'current' : '';
-								$aria_current = ( 'current' === $term_class ) ? 'aria-current="page"' : '';
+								$term_class = ( $inner_child_term->term_id === $archive->term_id ||  post_is_in_a_subcategory( $inner_child_term->term_id, $single ) ) ? 'current' : '';
+								$aria_current_child = ( 'current' === $term_class ) ? 'aria-current="page"' : '';
 								if ( $inner_child_term->parent === $child_term->term_id ) {
-									$html .= '<li><a class="' . $term_class . '" ' . $aria_current . ' href="' . get_term_link( $inner_child_term ) . '">' . $inner_child_term->name . '</a></li>';
+									$html .= '<li><a class="' . $term_class . '" ' . $aria_current_child . ' href="' . get_term_link( $inner_child_term ) . '">' . $inner_child_term->name . '</a></li>';
 								}
 							}
 							$html .= '</ul>';
 						}
-
-
-						if ( ! isset( $term_class ) || '' === $term_class) {
-							$term_class = ( $child_term->term_id === $archive->term_id || ( $single && post_is_in_a_subcategory( $child_term->term_id, $single ) ) ) ? 'current' : '';
+						if ( '' === $term_class) {
+							$term_class = ( $child_term->term_id === $archive->term_id || post_is_in_a_subcategory( $child_term->term_id, $single  ) ) ? 'current' : '';
 						}
-						$aria_current = ( isset($aria_current) && $aria_current === '' && 'current' === $term_class ) ? 'aria-current="page"' : '';
+						$aria_current = ('current' === $term_class ) ? 'aria-current="page"' : '';
 						echo '<li><a class="' . $term_class . '" ' . $aria_current . ' href="' . get_term_link( $child_term ) . '">' . $child_term->name . '</a>';
-						if ( isset( $term_class ) && '' !== $term_class ) {
-							echo $html;
-						}
+						echo $html;
 						echo '</li>';
 					}
 				}
-				echo '</ul>';
-			} else {
+			} else { //we are in top level category so displaying all top level categories only
 				$top_level_terms = get_terms( array(
 					'taxonomy' => $top_level_parent->taxonomy,
 					'hide_empty' => true,
 					'parent' => 0,
 				));
-				echo '<ul class="bon-widget-list">';
 				foreach ( $top_level_terms as $term ) {
 					$current = ( $term->term_id === $archive->term_id ) ? 'current' : '';
-					echo '<li><a class="'.$current.'" href="' . get_term_link( $term ) . '">' . $term->name . '</a></li>';
+					$aria_current = ('current' === $current ) ? 'aria-current="page"' : '';
+					echo '<li><a class="'.$current.'" '.$aria_current.' href="' . get_term_link( $term ) . '">' . $term->name . '</a></li>';
 				}
-				echo '</ul>';
 			}
-
+			echo '</ul><!-- End of Sibling Categories -->';
         endif;
 	}
 }

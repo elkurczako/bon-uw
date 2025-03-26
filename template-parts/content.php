@@ -13,7 +13,7 @@
 	<div class="entry-header <?php if (!has_post_thumbnail()) echo 'no-thumbnail'; ?>">
 
         <?php
-		if ( is_singular() ) :
+        if ( is_singular() ) :
 			the_title( '<div class="entry-title"><h1>', '</h1></div>' );
 		else :
 			the_title( '<div class="entry-title"><h2><a href="' . esc_url( get_permalink() ) . '" rel="bookmark">', '</a></h2></div>' );

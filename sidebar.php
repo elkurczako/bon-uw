@@ -33,7 +33,7 @@ if ( ! is_active_sidebar( 'sidebar-1' ) ) {
 	    }
 	    $people_array = get_post_meta( $current_id, 'bon_people', true );
     }
-    if ( '' !== $people_array ) {
+    if ( ( is_single() || is_page() || is_category() )  && '' !== $people_array ) {
         $widget_title = ($people_array['title'] === '') ? esc_html__('Team Members', 'bon') : $people_array['title'];
         echo '<section class="widget widget_block">';
         echo '<h2 class="wp-block-heading" >'.$widget_title.'</h2>';

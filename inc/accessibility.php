@@ -28,7 +28,7 @@ if (!function_exists( 'render_accessibility_panel')) {
         <!-- guziczki dostępności -->
         <div id="wcag-buttons">
             <button id="wcag-panel" class="wcag-btn"  aria-expanded="false" aria-controls="niewi-accessibility" aria-haspopup="true">
-                <svg  viewBox="0 0 24 14" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="<?php esc_html_e('Open Accessibility Tools', 'niewi'); ?>">
+                <svg  viewBox="0 0 24 14" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="<?php esc_html_e('Open Accessibility Tools', 'bon'); ?>">
                     <path fill="<?php echo $scheme_data->iconfill; ?>" d="<?php echo ACCESSIBILITY_ICO; ?>" />
                 </svg>
             </button>

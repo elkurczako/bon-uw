@@ -155,6 +155,18 @@ if ( ! function_exists( 'bon_setup' ) ) :
 endif;
 add_action( 'after_setup_theme', 'bon_setup' );
 
+/**
+ *  Redirects all author queries to 404
+ *  Fires early to avoid username leak
+ */
+add_action('template_redirect', 'bon_disable_author_page',9);
+function bon_disable_author_page() {
+	if ( is_author() ) {
+		wp_redirect(home_url('404'), 301);
+		exit;
+	}
+}
+
 
 /**
  * Set the content width in pixels, based on the theme's design and stylesheet.
