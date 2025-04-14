@@ -12,35 +12,44 @@ the_breadcrumb();
 $content_width = (! is_active_sidebar('sidebar-1')) ? 'full-width' : '';
 echo '<div id="primary" class="container site-main ">';
 echo '<main id="content" tabindex="-1" class="archive-content ' . $content_width . '">';
-    	if ( have_posts() ) :
-			$archive_layout = get_archive_layout();
-			echo archive_control();
-            echo '<div id="post-list" class="' . esc_attr($archive_layout) .'">';
+    	if ( have_posts() ) {
+			global $wp_query;
+			$count = $wp_query->found_posts;
+			if ( $count > 1 ) {
+				$archive_layout = get_archive_layout();
+				echo archive_control();
+				echo '<div id="post-list" class="' . esc_attr( $archive_layout ) . '">';
 
-                /* Start the Loop */
-                while ( have_posts() ) :
-                    the_post();
+				/* Start the Loop */
+				while ( have_posts() ) :
+					the_post();
 					if ( is_sticky() ) {
 						get_template_part( 'template-parts/content-archive', get_post_type() );
 					}
-                endwhile;
+				endwhile;
 				while ( have_posts() ) :
-                    the_post();
-					if ( !is_sticky() ) {
+					the_post();
+					if ( ! is_sticky() ) {
 						get_template_part( 'template-parts/content-archive', get_post_type() );
 					}
-                endwhile;
-
-
-			echo '</div>';
-	    elseif ( '' !== get_the_archive_description() ) :
+				endwhile;
+				echo '</div>';
+			} else {
+//				var_dump($wp_query);
+				while ( have_posts() ) :
+					the_post();
+					wp_safe_redirect( get_permalink());
+					//get_template_part( 'template-parts/content', get_post_type() );
+				endwhile;
+			}
+	    } elseif ( '' !== get_the_archive_description() ) {
 		    echo '<div class="archive-control empty-archive">';
 		    echo '<h1 class="page-title">' . single_cat_title( '', false ) . '</h1>';
-			echo '</div>';
-		    echo '<div class="archive-description">'.get_the_archive_description(). '</div>';
-		else:
-			get_template_part( 'template-parts/content', 'none' );
-		endif;
+		    echo '</div>';
+		    echo '<div class="archive-description">' . get_the_archive_description() . '</div>';
+	    } else {
+		    get_template_part( 'template-parts/content', 'none' );
+	    }
 		    //project logos / info even when there's no posts
 	    $project    = false;
 	    $project_id = get_term_meta( get_queried_object_id(), 'project', true );

@@ -74,6 +74,7 @@ a:has(.file-size)
 )::after {
 content: '';
 display: inline-block;
+position: absolute;
 width: 1em;
 height: 1em;
 mask-image: url("$template_uri/images/external-link.svg");
@@ -83,6 +84,11 @@ mask-repeat: no-repeat;
 mask-size: contain;
 transform: translate(0.25em, 1px);
 }
+
+#content a:not([href^="https://bon.uw.edu.pl"], [href^="mailto"], [href^="tel"], [href^="#"], .slide-nav-link, .smart-box, .tab, .lightbox-link, .button, .button-primary, a:has(.file-size)) {
+	margin-right: 1.2em;
+}
+
 #content a:not([href^="$url"], [href^="mailto"], [href^="tel"], [href^="#"], .slide-nav-link, .smart-box, .tab, .lightbox-link) .file-size::after {
 content: '';
 display: inline-block;

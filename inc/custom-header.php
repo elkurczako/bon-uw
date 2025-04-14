@@ -82,8 +82,15 @@ function bon_render_language_switcher() {
             if (!$lang['current_lang'] && !$lang['no_translation'] ) {
                 $url = $lang['url'];
                 $slug = $lang['slug'];
+                $flag = '<img class="lang-flag" src="' . $lang['flag'] . '" alt="" />';
                 $name = sprintf( esc_html__('%s language', 'bon'), $lang['name'] );
-                $switcher_html .= '<a href="' . $url . '" class="button lang-item" target="_self">' . $slug . '<span class="sr-only">' . $name . '</span>' . '</a>';
+                $switcher_html .= sprintf(
+                    '<a href="%s" class="button lang-item" target="_self">%s<span class="sr-only">%s</span>%s</a>',
+                    esc_url( $url ),
+                    $slug,
+                    $name,
+                    $flag
+                    );
             }
         }
         echo '<div class="lang-top">';

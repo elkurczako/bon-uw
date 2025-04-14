@@ -4,7 +4,7 @@ Theme URI: http://bon.uw.edu.pl/
 Author: Krzysztof Busłowicz
 Author URI: https://bon.uw.edu.pl
 Description: Fully Accessible and lightweight, fast theme built for University sites. Supports custom colors and layouts. Supports system color settings (light, dark). Meets WCAG success criteria at top levels. Built with respect of WordPress.org coding standards. Developed and maintained by University of Warsaw, Office for Persons with Disabilities
-Version: 1.3.1
+Version: 1.3.2
 Tested up to: 6.6.1
 Requires at least: 5.4
 Requires PHP: 7.4
@@ -2794,6 +2794,7 @@ ____________________ */
 ______________________________ */
 
 [class ^= "file-type-"], .online-link {
+	position: relative;
 	display: inline-flex;
 	border: 1px solid var(--main);
 	color: var(--white);
@@ -2839,8 +2840,12 @@ a:hover:has(.file-type-pdf), a:hover:has(.file-type-docx) {
 	text-decoration: none;
 	border-bottom:none;
 }
+main#content a.online-link {
+	padding-right: 1.2em;
+}
 main#content a.online-link::after {
 	background-color: var(--white) !important;
+	right: 0.3em;
 }
 main#content a:hover::after,
 main#content a:focus-visible::after {
@@ -2918,9 +2923,9 @@ a.post-page-numbers:hover, a.post-page-numbers:focus-visible {
 --------------------------------------------- */
 
 a.lang-item {
-	display: block;
-	height: 2em;
-	width: 2em;
+	display: flex;
+	height: 2rem;
+	width: 3rem;
 	min-width: unset;
 	padding: 0;
 	margin: 0;
@@ -2930,7 +2935,10 @@ a.lang-item {
 	text-transform: uppercase;
 	font-weight: 700;
 	transition: outline-color 0.2s ease-out, color 0.2s ease-out, border 0.2s ease-out;
+	gap: 3px;
+	align-items: center;
 }
+
 
 #wcag-buttons button:hover,
 #wcag-buttons button:focus-visible,
