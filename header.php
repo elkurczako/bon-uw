@@ -15,12 +15,10 @@ $meta_description = get_theme_mod( 'meta_description', '' );
 
 
 // Polylang support
-$lang_class = '';
 if ( function_exists('pll_current_language') ) {
     if (pll_current_language() !== pll_default_language()) {
 	    $meta_description = get_theme_mod( 'meta_description_lang', '' );
     }
-    $lang_class = 'polylang-enabled lang-'. pll_current_language();
 }
 if ( is_single() ) {
 	$postID = get_queried_object_id();
@@ -51,15 +49,21 @@ add_filter( 'body_class', function( $classes ) {
     <meta name="description" content="<?php echo $meta_description; ?>">
 	<link rel="profile" href="https://gmpg.org/xfn/11">
 	<?php
-    wp_head();
+	if (is_singular()) { //Open Graph support for posts and pages
+		echo '<meta property="og:title" content="' . the_title_attribute( array( 'echo'=>false ) ) .'" />';
+        echo '<meta property="og:description" content="'. bon_trim_words(get_the_excerpt(), 12, "...", 140) .'" />';
+        echo '<meta property="og:url" content="'.  get_permalink() .'" />';
+        echo '<meta property="og:type" content="article" />';
+        echo '<meta property="og:image" content="'.  get_the_post_thumbnail_url() .'" />';
+	}
 	echo $color_styles;
     echo $link_styles;
     echo $gtag_inserter;
     echo $gtag_body;
+	wp_head();
     ?>
 </head>
-
-<body <?php body_class($lang_class); ?> data-current-zoom="<?php echo $text_zoom; ?>">
+<body <?php body_class(); ?> data-current-zoom="<?php echo $text_zoom; ?>">
 <?php wp_body_open(); ?>
 <div id="page" class="site">
 	<a class="skip-link screen-reader-text" href="#content"><?php esc_html_e( 'Skip to content', 'bon' ); ?></a>

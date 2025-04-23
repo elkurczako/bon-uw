@@ -12,6 +12,7 @@ function register_bon_widgets()
 {
 	load_theme_textdomain( 'bon', get_template_directory() . '/languages' );
 	register_widget('Sibling_Pages');
+	register_widget('Team_Members_Widget');
 }
 add_action('widgets_init', 'register_bon_widgets');
 
@@ -29,7 +30,12 @@ class Sibling_Pages extends WP_Widget
 			array('description' => esc_html__('Tree of Child / Sibling pages for currently displayed page.', 'bon')) // Args - options
 		);
 	}
-
+	public function form($instance) {
+		echo '<p>'.esc_html__('Displays the tree of Child / Sibling pages for currently displayed page.', 'bon').'</p>';
+	}
+	public function update($new_instance, $old_instance) {
+		return $new_instance;
+	}
 	public function widget($args, $instance)
 	{
         if (is_page()) : // show sibling pages
@@ -198,5 +204,56 @@ if ( ! function_exists( 'post_is_in_a_subcategory' ) ) {
 				return true;
 		}
 		return false;
+	}
+}
+
+class Team_Members_Widget extends WP_Widget {
+
+	public function __construct() {
+		parent::__construct(
+			'team_members_widget',
+			esc_html__('Team Members Widget', 'bon'),
+			array('description' => esc_html__('Displays a list of team members based on the current post or category.', 'bon'))
+		);
+	}
+
+	public function widget($args, $instance) {
+		$current_id = get_queried_object_id();
+
+		if (is_category()) {
+			if (function_exists('pll_get_term') && get_option('WPLANG') !== get_locale()) {
+				$current_id = pll_get_term($current_id);
+			}
+			$people_array = get_term_meta($current_id, 'bon_people', true);
+		} else {
+			if (function_exists('pll_get_post') && get_option('WPLANG') !== get_locale()) {
+				$current_id = pll_get_post($current_id);
+			}
+			$people_array = get_post_meta($current_id, 'bon_people', true);
+		}
+
+		if ((is_single() || is_page() || is_category()) && !empty($people_array)) {
+			echo $args['before_widget'];
+			$widget_title = empty($people_array['title']) ? esc_html__('Team Members', 'bon') : esc_html($people_array['title']);
+			echo '<section class="widget widget_block">';
+			echo '<h2 class="wp-block-heading">'.$widget_title.'</h2>';
+
+			foreach ($people_array['people'] as $person_id) {
+				$person_post = get_post($person_id);
+				if ($person_post) {
+					echo apply_filters('the_content', $person_post->post_content);
+				}
+			}
+			echo '</section>';
+			echo $args['after_widget'];
+		}
+	}
+
+	public function form($instance) {
+		echo '<p>'.esc_html__('This widget automatically fetches team members based on the current category or post.', 'bon').'</p>';
+	}
+
+	public function update($new_instance, $old_instance) {
+		return $new_instance;
 	}
 }
