@@ -220,7 +220,17 @@ class Team_Members_Widget extends WP_Widget {
 	public function widget($args, $instance) {
 		$current_id = get_queried_object_id();
 
-		if (is_category()) {
+		if ( is_customize_preview() ) {
+			$people_array['people'] = get_posts( array(
+				'post_type'=> 'person',
+				'orderby' => 'rand',
+				'posts_per_page' => '1',
+				'fields' => 'ids',
+			) );
+			$people_array['title'] = esc_html__('Team Members', 'bon');
+			write_log($people_array);
+		}
+		else if (is_category()) {
 			if (function_exists('pll_get_term') && get_option('WPLANG') !== get_locale()) {
 				$current_id = pll_get_term($current_id);
 			}
@@ -232,11 +242,11 @@ class Team_Members_Widget extends WP_Widget {
 			$people_array = get_post_meta($current_id, 'bon_people', true);
 		}
 
-		if ((is_single() || is_page() || is_category()) && !empty($people_array)) {
+		if ( is_customize_preview() || ( (is_single() || is_page() || is_category()) && !empty($people_array) ) ) {
 			echo $args['before_widget'];
-			$widget_title = empty($people_array['title']) ? esc_html__('Team Members', 'bon') : esc_html($people_array['title']);
+			$widget_title = empty( $people_array['title'] ) ? esc_html__('Team Members', 'bon') : esc_html($people_array['title']);
 			echo '<section class="widget widget_block">';
-			echo '<h2 class="wp-block-heading">'.$widget_title.'</h2>';
+			echo $args['before_title'] . apply_filters( 'widget_title', $widget_title ) . $args['after_title'];
 
 			foreach ($people_array['people'] as $person_id) {
 				$person_post = get_post($person_id);
