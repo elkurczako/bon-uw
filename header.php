@@ -15,10 +15,13 @@ $meta_description = get_theme_mod( 'meta_description', '' );
 
 
 // Polylang support
+$pll_classes = '';
 if ( function_exists('pll_current_language') ) {
-    if (pll_current_language() !== pll_default_language()) {
+    $current_language = pll_current_language();
+    if ( $current_language !== pll_default_language() ) {
 	    $meta_description = get_theme_mod( 'meta_description_lang', '' );
     }
+    $pll_classes .= 'polylang-enabled lang-' . $current_language;
 }
 if ( is_single() ) {
 	$postID = get_queried_object_id();
@@ -71,7 +74,7 @@ $top_items = wp_get_nav_menu_items( 'menu-glowne', $args );
 	wp_head();
     ?>
 </head>
-<body <?php body_class(); ?> data-current-zoom="<?php echo $text_zoom; ?>">
+<body <?php body_class( $pll_classes ); ?> data-current-zoom="<?php echo $text_zoom; ?>">
 <a class="skip-link screen-reader-text" href="#content"><?php esc_html_e( 'Skip to content', 'bon' ); ?></a>
 <a class="skip-link screen-reader-text" href="#site-navigation"><?php esc_html_e( 'Skip to main menu', 'bon' ); ?></a>
 <?php wp_body_open(); ?>

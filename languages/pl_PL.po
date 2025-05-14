@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: BON-UW\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/bon-uw\n"
-"POT-Creation-Date: 2025-05-14 10:22+0200\n"
-"PO-Revision-Date: 2025-05-14 10:26+0200\n"
+"POT-Creation-Date: 2025-05-14 13:51+0200\n"
+"PO-Revision-Date: 2025-05-14 13:52+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: pl_PL\n"
@@ -241,7 +241,7 @@ msgstr "Nie znaleziono obrazu"
 
 #: functions.php:329
 msgid "Has children! Read instructions."
-msgstr "Ma podmenu! Przeczytaj instrukcje."
+msgstr "Otwiera menu! Przeczytaj instrukcję."
 
 #: functions.php:330
 msgid "Close"

@@ -494,13 +494,17 @@ remove_action( 'wpcf7_swv_create_schema', 'wpcf7_swv_add_select_enum_rules', 20,
  */
 add_filter( 'pll_get_post_types', 'init_polylang_support', 10, 2 );
 
-function init_polylang_support( $post_types, $is_settings ) {
-		$post_types['promo_section'] = 'promo_section';
-		$post_types['dodatek'] = 'dodatek';
+if ( ! function_exists( 'init_polylang_support' ) ) {
+	function init_polylang_support( $post_types, $is_settings ) {
+		$post_types['promo_section']    = 'promo_section';
+		$post_types['dodatek']          = 'dodatek';
 		$post_types['smartbox_section'] = 'smartbox_section';
-		$post_types['smart_panel'] = 'smart_panel';
-	return $post_types;
+		$post_types['smart_panel']      = 'smart_panel';
+
+		return $post_types;
+	}
 }
+
 
 /**
  *  Simple History support
