@@ -4,7 +4,7 @@ Theme URI: http://bon.uw.edu.pl/
 Author: Krzysztof Busłowicz
 Author URI: https://bon.uw.edu.pl
 Description: Fully Accessible and lightweight, fast theme built for University sites. Supports custom colors and layouts. Supports system color settings (light, dark). Meets WCAG success criteria at top levels. Built with respect of WordPress.org coding standards. Developed and maintained by University of Warsaw, Office for Persons with Disabilities
-Version: 1.3.3
+Version: 1.3.5
 Tested up to: 6.6.1
 Requires at least: 5.4
 Requires PHP: 7.4
@@ -1337,15 +1337,15 @@ body:not([data-cutrrent-zoom="0"]) a {
 	width: 100%;
 	height: 100%;
 }
-.site-branding div.custom-logo-wrapper:has(#custom_logo_additional) {
+.site-branding div.custom-logo-wrapper:has(#custom-logo-additional) {
 	display: none;
 }
-#custom_logo_additional {
+#custom-logo-additional {
 	display: inline-block;
 	max-height: 3.5em;
 	background-position: top left;
 }
-#custom_logo {
+#custom-logo {
 	background-position: top left;
 }
 .site-branding {
@@ -1357,7 +1357,7 @@ body:not([data-cutrrent-zoom="0"]) a {
 	vertical-align: middle;
 	padding: 0 0.8em 0 1.3em;
 }
-.site-branding div.custom-logo-wrapper:nth-child(4) {
+.site-branding div.custom-logo-wrapper:nth-child(3) {
 	border-left: 1px solid var(--gray);
 }
 
@@ -1478,7 +1478,7 @@ footer a:active {
 		top: 150%;
 		transform: translateY(-1.75em);
 	}
-	.custom-logo#custom_logo {
+	.custom-logo#custom-logo {
 		width: unset;
 		height: 5em;
 		background-position: center;
@@ -1511,7 +1511,7 @@ footer a:active {
 	padding: 0;
 	margin: 0;
 	display: flex;
-	flex-wrap: nowrap;
+	flex-wrap: wrap;
 	align-items: baseline;
 }
 .breadcrumb li {
@@ -1615,7 +1615,9 @@ a:focus-visible .nav-title {
 .updated:not(.published) {
 	display: none;
 }
-
+.page .posted-on {
+	display: none;
+}
 .home-content {
 	position: relative;
 	padding: 1em;
@@ -2143,14 +2145,25 @@ Page children post list
 
 /* PROMO section */
 
-.promo.container {
+.promo {
 	position: relative;
-	margin: 1em auto;
-	border: 1px solid var(--accent);
-	padding: 2em 1em;
-	border-radius: 0.5em;
+	overflow: hidden;
+	padding: 1em 0;
+}
+.promo.full-width {
+	padding: 1em;
 }
 
+.promo-title.section-title {
+	margin: 1.5rem 0 1rem;
+}
+
+.full-width .promo-title {
+	margin-left: 1.5rem;
+}
+.full-width .container .promo-title {
+	margin-left: 0;
+}
 /*
 * Smart Box section
  */
@@ -2488,8 +2501,10 @@ a.slide-nav-link:focus-visible {
 	font-size: 1.2em;
 	margin: 2rem 0 0;
 }
-.main-bgr .section-title {
+.main-bgr .section-title,
+.accent-bgr .section-title {
 	color:var(--white);
+	position: relative;
 }
 .promo ul,
 .smart-panel-wrapper ul {
@@ -2514,6 +2529,7 @@ a.slide-nav-link:focus-visible {
 .has-narrow-section .container, .has-narrow-section .smart-boxes {
 	width: 78em;
 }
+
 
 /* Comments
 --------------------------------------------- */
@@ -2662,13 +2678,6 @@ aside .person-block-wrapper {
 	/*border: 3px solid var(--light);*/
 }
 
-
-/*
-*  special class for widgets to hide them on post type "page"
- */
-/*.page .hide-on-pages {*/
-/*	display: none;*/
-/*}*/
 
 /* Media
 --------------------------------------------- */
@@ -2907,6 +2916,13 @@ nav.page-links {
 a.page-numbers:hover, a.page-numbers:focus-visible,
 a.post-page-numbers:hover, a.post-page-numbers:focus-visible {
 	background-color: var(--light);
+}
+
+/* Core blocks
+---------------------------------- */
+.wp-block-embed-spotify {
+	width: 35em;
+	max-width: 100%;
 }
 
 /* Person blocks
@@ -3187,7 +3203,7 @@ div#main-search {
 		display: block;
 		margin: 2em auto;
 	}
-	.site-branding div.custom-logo-wrapper:has(#custom_logo_additional) {
+	.site-branding div.custom-logo-wrapper:has(#custom-logo-additional) {
 		display: inline-block;
 	}
 	#top-tools .search-form .search-field {

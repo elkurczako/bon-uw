@@ -9,7 +9,7 @@
 
 if ( ! defined( '_S_VERSION' ) ) {
 	// Replace the version number of the theme on each release.
-	define( '_S_VERSION', '1.3.3' );
+	define( '_S_VERSION', '1.3.5' );
 }
 
 
@@ -63,6 +63,10 @@ if ( ! function_exists( 'bon_setup' ) ) :
 		add_theme_support( 'title-tag' );
 
 		add_theme_support( 'post-thumbnails' );
+
+		add_theme_support( 'align-wide' );
+
+		add_theme_support( 'appearance-tools');
 
 		register_nav_menus( // Dwa wp_nav_menu() w header i footer.
 			array(
@@ -252,6 +256,11 @@ function bon_scripts() {
 if ( !defined('ONLINE_ICON' ) ) { //file icon for scripts
 		define('ONLINE_ICON', '<svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd" clip-rule="evenodd"><path d="M12.02 0c6.614.011 11.98 5.383 11.98 12 0 6.623-5.376 12-12 12-6.623 0-12-5.377-12-12 0-6.617 5.367-11.989 11.981-12h.039zm3.694 16h-7.427c.639 4.266 2.242 7 3.713 7 1.472 0 3.075-2.734 3.714-7m6.535 0h-5.523c-.426 2.985-1.321 5.402-2.485 6.771 3.669-.76 6.671-3.35 8.008-6.771m-14.974 0h-5.524c1.338 3.421 4.34 6.011 8.009 6.771-1.164-1.369-2.059-3.786-2.485-6.771m-.123-7h-5.736c-.331 1.166-.741 3.389 0 6h5.736c-.188-1.814-.215-3.925 0-6m8.691 0h-7.685c-.195 1.8-.225 3.927 0 6h7.685c.196-1.811.224-3.93 0-6m6.742 0h-5.736c.062.592.308 3.019 0 6h5.736c.741-2.612.331-4.835 0-6m-12.825-7.771c-3.669.76-6.671 3.35-8.009 6.771h5.524c.426-2.985 1.321-5.403 2.485-6.771m5.954 6.771c-.639-4.266-2.242-7-3.714-7-1.471 0-3.074 2.734-3.713 7h7.427zm-1.473-6.771c1.164 1.368 2.059 3.786 2.485 6.771h5.523c-1.337-3.421-4.339-6.011-8.008-6.771"/></svg>');
 	}
+$blog_name = get_bloginfo( 'name' );
+$organization = get_theme_mod( 'schema_organization', $blog_name );
+$organization = ( $organization === '' ) ? $blog_name : $organization;
+$logo_img_id = get_theme_mod('custom_logo');
+$logo_img = wp_get_attachment_image_url($logo_img_id, 'full');
 
 	$translation_array = array(
             'templateUrl'   => get_stylesheet_directory_uri(),
@@ -267,6 +276,9 @@ if ( !defined('ONLINE_ICON' ) ) { //file icon for scripts
 			'fileFormatLabel' => esc_html__( 'file format', 'bon'),
 			'fileSizeLabel' => esc_html__( 'file size', 'bon'),
             'bigimage' => esc_html__('Show big image.', 'bon'),
+            'homeUrl'       => home_url(),
+            'organization'  => $organization,
+			'siteLogo'      => $logo_img,
     );
 
 	wp_enqueue_style( 'bon-style', get_stylesheet_uri(), array(), _S_VERSION );
@@ -278,13 +290,16 @@ if ( !defined('ONLINE_ICON' ) ) { //file icon for scripts
 
 	wp_enqueue_script( 'bon-navigation', get_template_directory_uri() . '/js/navigation.js', array(), _S_VERSION, true );
 	wp_enqueue_script( 'bon-main', get_template_directory_uri() . '/js/main.js', array(), _S_VERSION, true );
-	 wp_enqueue_script('accessibility', get_template_directory_uri() . '/js/accessibility.js', ['jquery'], _S_VERSION, true);
+	wp_enqueue_script('accessibility', get_template_directory_uri() . '/js/accessibility.js', ['jquery'], _S_VERSION, true);
+	wp_enqueue_script( 'schema', get_template_directory_uri() . '/js/post-schema.js', ['jquery'], _S_VERSION, true);
 
 	wp_localize_script( 'bon-main', 'phpStrings', $translation_array );
 	wp_localize_script('accessibility', 'phpStrings', $translation_array);
+	wp_localize_script('schema', 'phpStrings', $translation_array);
 
 	wp_enqueue_style('lightbox2-css', get_template_directory_uri() . '/js/lightbox/css/lightbox.css');
 	wp_enqueue_script('lightbox-js', get_template_directory_uri() . '/js/lightbox/js/lightbox.js');
+
 }
 add_action( 'wp_enqueue_scripts', 'bon_scripts' );
 
@@ -292,8 +307,12 @@ add_action( 'wp_enqueue_scripts', 'bon_scripts' );
 /** Enqueue and localize back-end scripts and styles.
  * @return void
  */
-function bon_admin_scripts() {
-
+function bon_admin_scripts( $hook ) {
+	$menu_help = esc_html__( "Bon UW theme menus have to be properly set! If a menu item has a sub menu, then set it as a custom link with \"#\" as the address. Such an element will open the submenu instead of moving users to another location.", 'bon' ) . "<br>";
+	$menu_help .= esc_html__( "Simple example:", 'bon' ) . "<br>";
+	$menu_help .= esc_html__( "You have some set of pages with information about the University Department. Let them be \"About the Department\" (page with some general information), \"Didactic Staff\", \"Department building\" and so on.", 'bon' ) . "<br>";
+	$menu_help .= esc_html__( "Set the custom menu link with \"#\" address and label \"About the Department\". Then add \"About the Department\" page as a sub element of this menu and change its label to something like , \"About Us\" or \"General info\". Add the Staff and Buildings pages below without changing their labels. ", 'bon' ) . "<br>";
+	$menu_help .= esc_html__( "That's it! You have the proper, accessible and easy to use menu. Those sub menu items can have their own submenus! Set them just the same - with \"#\" opening links.", 'bon' );
 	$translation_array = array(
 		'templateUrl'   => get_stylesheet_directory_uri(),
 		'moveLeft'      => esc_html__( 'Move Box to left', 'bon' ),
@@ -306,6 +325,9 @@ function bon_admin_scripts() {
 		'colorStyles'   => bon_get_theme_colors_css(),
 		'ajaxUrl'       => admin_url( 'admin-ajax.php' ),
 		'imageNotFound' => esc_html__( 'Image not found', 'bon' ),
+		'menuWithChildrenInfo' => $menu_help,
+		'menuWithChildrenLabel' => esc_html__( "Has children! Read instructions.", 'bon' ),
+		'close'         => esc_html__( 'Close', 'bon' ),
 	);
 
 	wp_register_script('bon-person', get_template_directory_uri() . '/inc/blocks/person/index.js', array( 'wp-blocks', 'react', 'wp-i18n', 'wp-block-editor' ) );
@@ -323,6 +345,11 @@ function bon_admin_scripts() {
 	wp_localize_script('smartbox-js', 'phpStrings', $translation_array);
 	wp_enqueue_media();
 	wp_enqueue_editor();
+	if ( 'nav-menus.php' === $hook ) {
+		wp_register_script( 'bon-admin-js', get_template_directory_uri() . '/js/bon-admin.js', array('jquery'), _S_VERSION, true);
+		wp_enqueue_script('bon-admin-js');
+		wp_localize_script( 'bon-admin-js', 'phpStrings', $translation_array );
+	}
 
 }
 add_action('admin_enqueue_scripts', 'bon_admin_scripts');

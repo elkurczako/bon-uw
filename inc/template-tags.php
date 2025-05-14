@@ -133,6 +133,10 @@ endif;
 
 if ( ! function_exists('the_bon_custom_logo') ) {
     function the_bon_custom_logo( $theme_mod = '' ) {
+	    $custom_logo_obj = new stdClass();
+	    $custom_logo_obj->style = '';
+	    $custom_logo_obj->html = '';
+
 	    $logo_img_id = get_theme_mod($theme_mod, '');
 	    $logo_img_id_inv = get_theme_mod($theme_mod . '_inv', ''); //logo for dark color scheme
 	    if ( 'custom_logo' === $theme_mod && function_exists('pll_current_language') ) {
@@ -142,38 +146,41 @@ if ( ! function_exists('the_bon_custom_logo') ) {
             }
 	    }
 	    if ($logo_img_id !== '') {
+
 		    $logo_link = '';
-		    $image_alt = '';
+		    $image_alt = esc_html__( 'Organizational unit', 'bon' );
             switch ($theme_mod) {
                 case 'custom_logo':
+	                $theme_mod = 'custom-logo';
 	                $logo_link = get_home_url();
                     $image_alt = get_bloginfo('name') . ' – ' . esc_html__( 'Home page', 'bon');
                     break;
                 case 'custom_logo_additional':
+	                $theme_mod = 'custom-logo-additional';
 	                $logo_link = get_theme_mod('custom_logo_additional_link', '');
-	                $image_alt = get_post_meta( $logo_img_id, '_wp_attachment_image_alt', true );
+	                $image_alt = ( get_post_meta( $logo_img_id, '_wp_attachment_image_alt', true ) !== '' ) ? get_post_meta( $logo_img_id, '_wp_attachment_image_alt', true ) : esc_html__( 'Organizational unit', 'bon' );
                     break;
             }
 
 		    $logo_img = wp_get_attachment_image_url($logo_img_id, 'full');
 		    $logo_img_inv = wp_get_attachment_image_url($logo_img_id_inv, 'full');
             if ( $logo_img ) { // displaying only when logo image is set
-                echo '<div class="custom-logo-wrapper"><div id="' . $theme_mod . '" class="custom-logo" >';
-                if ( "" !== $logo_link ) echo '<a class="custom-logo-link" href="' . $logo_link . '" aria-label="' . $image_alt . '">';
-                if ( "" !== $logo_link ) echo '</a>';
-                echo '</div></div>';
-                echo '<style>';
-                echo ' #' . $theme_mod . '{ background-image: url("' . $logo_img . '");} ';
-                echo "\n";
-                if ($logo_img_inv) {
-                    echo '.nd-contrast, .nd-dark {' . ' #' . $theme_mod . '{ background-image: url("' . $logo_img_inv . '");} }';
-	                echo "\n";
-                    echo '@media (prefers-color-scheme: dark)  { body:not(.nd-light) #' . $theme_mod . '{ background-image: url("' . $logo_img_inv . '"); } }';
-	                echo "\n";
-                }
-                echo '</style>';
+	            $custom_logo_obj->style = "<style>\n";
+	            $custom_logo_obj->style .= " #" . $theme_mod . "{\n background-image: url(\" $logo_img \");\n}\n";
+	            if ($logo_img_inv) {
+		            $custom_logo_obj->style .= ".nd-contrast #" . $theme_mod . ", .nd-dark #" . $theme_mod . "{ background-image: url(\"" . $logo_img_inv . "\");}\n";
+		            $custom_logo_obj->style .= "@media (prefers-color-scheme: dark)  { body:not(.nd-light) #" . $theme_mod . "{ \nbackground-image: url(\"" . $logo_img_inv . "\");\n}\n}";
+	            }
+	            $custom_logo_obj->style .= "</style>";
+
+	            $custom_logo_obj->html = '<div class="custom-logo-wrapper"><div id="' . $theme_mod . '" class="custom-logo" >';
+                if ( "" !== $logo_link ) $custom_logo_obj->html .= '<a class="custom-logo-link" href="' . $logo_link . '" aria-label="' . $image_alt . '">';
+                if ( "" !== $logo_link ) $custom_logo_obj->html .= '</a>';
+	            $custom_logo_obj->html .= '</div></div>';
             }
-	    }
+        }
+
+        return $custom_logo_obj;
     }
 }
 

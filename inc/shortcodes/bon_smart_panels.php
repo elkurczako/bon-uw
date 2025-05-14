@@ -83,10 +83,12 @@ function prepare_smart_panel( $atts ) {
 			while ( $tab_no <= $tab_count ) {
 				foreach ( $configuration as $tab => $tabpanel ) {
 					$panel_content  = ( isset( $tabpanel['content'] ) ) ? $tabpanel['content'] : "";
+					$panel_content = wpautop( $panel_content );
+					$panel_content = do_shortcode( $panel_content );
 					$tabpanel_image = ( isset( $tabpanel['image'] ) && $tabpanel['image'] > 0 ) ? wp_get_attachment_image_url( $tabpanel['image'], 'full' ) : "";
 					$current = ( $tab_no <= 1 ) ? 'active' : '';
 					$panel          .= '<div id="slide-' . $tab_no . '-' . $smart_panel . '" class="slide-wrapper ' . $current . '" >';
-					$panel          .= '<div class="tabpanel-content">' . wpautop( $panel_content ) . '</div>';
+					$panel          .= '<div class="tabpanel-content">' . $panel_content . '</div>';
 					$panel          .= '<div class="tabpanel-image" style="background-image:url(' . $tabpanel_image . ');"></div>';
 					$panel          .= '</div>';
 					$tab_no ++;
@@ -127,10 +129,12 @@ function prepare_smart_panel( $atts ) {
 			while ( $tab_no <= $tab_count ) {
 				foreach ( $configuration as $tab => $tabpanel ) {
 					$panel_content  = ( isset( $tabpanel['content'] ) ) ? $tabpanel['content'] : "";
+					$panel_content = wpautop( $panel_content );
+					$panel_content = do_shortcode( $panel_content );
 					$tabpanel_image = ( isset( $tabpanel['image'] ) && $tabpanel['image'] > 0 ) ? wp_get_attachment_image_url( $tabpanel['image'], 'full' ) : false;
 					$tabpanel_content_width = ( $tabpanel_image ) ? '' : "full-width";
 					$panel          .= '<div id="tabpanel-' . $tab_no . '-' . $smart_panel . '" class="tabpanel" role="tabpanel" aria-labelledby="tab-' . $tab_no . '-' . $smart_panel . '">';
-					$panel          .= '<div class="tabpanel-content ' . $tabpanel_content_width . '">' . wpautop( $panel_content ) . '</div>';
+					$panel          .= '<div class="tabpanel-content ' . $tabpanel_content_width . '">' . $panel_content . '</div>';
 					if ( $tabpanel_image ) $panel .= '<div class="tabpanel-image" style="background-image:url(' . $tabpanel_image . ');"></div>';
 					$panel          .= '</div>';
 					$tab_no ++;

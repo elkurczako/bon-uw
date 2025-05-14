@@ -396,3 +396,9 @@ input:focus + .checkbox-slider.square {
     width: 49%;
     min-width: 8em;
 }
+
+/* menu editor styles
+ */
+.menu-item-has-children .menu-item-with-children-help {
+    display: inline-block !important;
+}

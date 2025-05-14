@@ -8,9 +8,9 @@
  */
 
 
-echo '<article id="post-' . get_the_ID() . '" class="';
+echo '<article id="post-' . get_the_ID() . '" ';
 post_class();
-echo '">';
+echo '>';
 	if (!is_front_page()) :
 		$thumb = (!has_post_thumbnail()) ? 'no-thumbnail' : '';
 	echo '<header class="page-header ' . $thumb . '">';
@@ -18,7 +18,8 @@ echo '">';
         echo '<div class="post-thumbnail">';
 			the_post_thumbnail();
         echo '</div><!-- .post-thumbnail -->';
-	echo '</header><!-- .entry-header -->';
+		bon_posted_on();
+		echo '</header><!-- .entry-header -->';
 	endif;
 
 	echo '<div class="page-content">';
