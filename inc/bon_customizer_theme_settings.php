@@ -12,6 +12,25 @@ $wp_customize->add_section( 'bon_theme' , array(
 	'capability'    => 'edit_theme_options',
 ) );
 
+
+//mourning mode
+$wp_customize->add_setting( 'mourning_mode' , array(
+	'type'		=> 'theme_mod',
+	'default'	=> 0,
+	'transport'	=> 'refresh',
+) );
+$wp_customize->add_control( new WP_Customize_Control(
+	$wp_customize,
+	'mourning_mode_ext',
+	array(
+		'label'		=> __( 'Mourning Style Active ', 'bon' ),
+		'description'	=> __( 'Adds black ribbon and changes theme colors to grayscale.', 'bon' ),
+		'section'	=> 'bon_theme',
+		'type'		=> 'checkbox',
+		'settings' => 'mourning_mode'
+	) ) );
+
+
 // Custom layout
 $wp_customize->add_setting( 'home_layout' , array(
 	'type'		=> 'theme_mod',

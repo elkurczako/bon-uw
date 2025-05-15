@@ -12,16 +12,16 @@ $gtag_inserter = get_theme_mod('gtag_block', '');
 $gtag_body = get_theme_mod('gtag_body_block', '');
 $meta_description = get_theme_mod( 'meta_description', '' );
 
-
+$body_classes = '';
 
 // Polylang support
-$pll_classes = '';
+
 if ( function_exists('pll_current_language') ) {
     $current_language = pll_current_language();
     if ( $current_language !== pll_default_language() ) {
 	    $meta_description = get_theme_mod( 'meta_description_lang', '' );
     }
-    $pll_classes .= 'polylang-enabled lang-' . $current_language;
+    $body_classes .= 'polylang-enabled lang-' . $current_language;
 }
 if ( is_single() ) {
 	$postID = get_queried_object_id();
@@ -29,7 +29,8 @@ if ( is_single() ) {
     $meta_description = wp_strip_all_tags( get_the_excerpt( $postID ) , true );
     wp_reset_postdata();
 }
-
+$mourning = ( get_theme_mod('mourning_mode', false) ) ? 'mourn' : '';
+if ( $mourning ) $body_classes .= ' ' . $mourning;
 // accessibility panel
 $scheme_data = bon_get_wcag_scheme();
 $text_zoom = $scheme_data->zoom;
@@ -74,7 +75,7 @@ $top_items = wp_get_nav_menu_items( 'menu-glowne', $args );
 	wp_head();
     ?>
 </head>
-<body <?php body_class( $pll_classes ); ?> data-current-zoom="<?php echo $text_zoom; ?>">
+<body <?php body_class( $body_classes ); ?> data-current-zoom="<?php echo $text_zoom; ?>">
 <a class="skip-link screen-reader-text" href="#content"><?php esc_html_e( 'Skip to content', 'bon' ); ?></a>
 <a class="skip-link screen-reader-text" href="#site-navigation"><?php esc_html_e( 'Skip to main menu', 'bon' ); ?></a>
 <?php wp_body_open(); ?>
