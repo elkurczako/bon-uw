@@ -34,6 +34,23 @@ function bon_pingback_header() {
 	}
 }
 add_action( 'wp_head', 'bon_pingback_header' );
+/**
+ * Add noindex to category with slug "redakcyjne" and its posts.
+ * This is the category for posts pending approval
+ */
+add_action('wp_head', function () {
+
+	// Posts in "redakcyjne" category
+	if (is_single() && has_category('redakcyjne')) {
+		echo '<meta name="robots" content="noindex, follow">' . "\n";
+		return;
+	}
+	// Category "redakcyjne" archive
+	if (is_category('redakcyjne')) {
+		echo '<meta name="robots" content="noindex, nofollow">' . "\n";
+	}
+});
+
 
 function bon_get_theme_colors_css(): string {
 	$text_color = get_theme_mod('normal_text_color', '#24292d');
@@ -85,7 +102,7 @@ mask-size: contain;
 transform: translate(0.25em, 1px);
 }
 
-#content a:not([href^="https://bon.uw.edu.pl"], [href^="mailto"], [href^="tel"], [href^="#"], .slide-nav-link, .smart-box, .tab, .lightbox-link, .button, .button-primary, a:has(.file-size)) {
+#content a:not([href^="$url"], [href^="mailto"], [href^="tel"], [href^="#"], .slide-nav-link, .smart-box, .tab, .lightbox-link, .button, .button-primary, a:has(.file-size)) {
 	margin-right: 1.2em;
 }
 

@@ -44,7 +44,8 @@
         .bon-widget-list ul a:hover,
         .bon-widget-list ul a:focus-visible,
         h1, h2,
-        .main-bgr .section-title
+        .main-bgr .section-title,
+        .accent-bgr .section-title
         {
             color: var(--gray);
         }
@@ -134,14 +135,16 @@
             fill: var(--text);
         }
 
-        .main-bgr-overlay {
+        .main-bgr-overlay,
+        .accent-bgr {
             background-color: var(--bgr);
         }
         #footer-top {
             background-image: linear-gradient(to top ,
             var(--bgr),var(--bgr));
         }
-        .site-footer {
+        .site-footer,
+        .accent-bgr .section-title {
             background-color: var(--bgr);
             color:var(--text);
         }
@@ -293,7 +296,8 @@ _________________________________________________________________ */
     .bon-widget-list ul a:hover,
     .bon-widget-list ul a:focus-visible,
     h1, h2,
-    .main-bgr .section-title
+    .main-bgr .section-title,
+    .accent-bgr .section-title
     {
         color: var(--gray);
     }
@@ -383,14 +387,16 @@ _________________________________________________________________ */
         fill: var(--text);
     }
 
-    .main-bgr-overlay {
+    .main-bgr-overlay,
+    .accent-bgr {
         background-color: var(--bgr);
     }
     #footer-top {
         background-image: linear-gradient(to top ,
         var(--bgr),var(--bgr));
     }
-    .site-footer {
+    .site-footer,
+    .accent-bgr .section-title {
         background-color: var(--bgr);
         color:var(--text);
     }

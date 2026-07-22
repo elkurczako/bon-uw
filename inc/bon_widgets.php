@@ -141,7 +141,7 @@ class Sibling_Pages extends WP_Widget
 					$top_level_parent = get_term($level_parent);
 				}
 			}
-
+			if (isset($top_level_parent->slug) && $top_level_parent->slug === 'redakcyjne') return;
 			extract( $args );
 			echo $before_widget;
 		    echo $before_title . '<a aria-current="page" href="' . get_term_link($top_level_parent) . '">' . $top_level_parent->name . '</a>' .  $after_title;
@@ -185,6 +185,7 @@ class Sibling_Pages extends WP_Widget
 					'parent' => 0,
 				));
 				foreach ( $top_level_terms as $term ) {
+					if ( $term->slug === 'redakcyjne' ) continue;
 					$current = ( $term->term_id === $archive->term_id ) ? 'current' : '';
 					$aria_current = ('current' === $current ) ? 'aria-current="page"' : '';
 					echo '<li><a class="'.$current.'" '.$aria_current.' href="' . get_term_link( $term ) . '">' . $term->name . '</a></li>';

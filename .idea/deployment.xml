@@ -2,59 +2,24 @@
 <project version="4">
   <component name="PublishConfigData" remoteFilesAllowedToDisappearOnAutoupload="false">
     <serverData>
-      <paths name="Amnesty deploy">
-        <serverdata>
-          <mappings>
-            <mapping local="$PROJECT_DIR$" web="/" />
-          </mappings>
-        </serverdata>
-      </paths>
-      <paths name="BON - produkcja">
-        <serverdata>
-          <mappings>
-            <mapping local="$PROJECT_DIR$" web="/" />
-          </mappings>
-        </serverdata>
-      </paths>
-      <paths name="BON-TEST">
-        <serverdata>
-          <mappings>
-            <mapping local="$PROJECT_DIR$" web="/" />
-          </mappings>
-        </serverdata>
-      </paths>
-      <paths name="Nowy BON">
+      <paths name="BON produkcja">
         <serverdata>
           <mappings>
             <mapping deploy="/var/www/bon/public_html/wp-content/themes/bon-uw" local="$PROJECT_DIR$" web="/" />
           </mappings>
         </serverdata>
       </paths>
-      <paths name="XamppBon">
+      <paths name="BON test">
         <serverdata>
           <mappings>
-            <mapping deploy="\" local="$PROJECT_DIR$" web="/" />
+            <mapping deploy="/home/bon_www/public_html/test/wp-content/themes/bon-uw" local="$PROJECT_DIR$" web="/" />
           </mappings>
         </serverdata>
       </paths>
-      <paths name="deploy folder">
+      <paths name="xampp2">
         <serverdata>
           <mappings>
             <mapping local="$PROJECT_DIR$" web="/" />
-          </mappings>
-        </serverdata>
-      </paths>
-      <paths name="dev-niewi">
-        <serverdata>
-          <mappings>
-            <mapping local="$PROJECT_DIR$" web="/" />
-          </mappings>
-        </serverdata>
-      </paths>
-      <paths name="elkurczako.atthost24.pl">
-        <serverdata>
-          <mappings>
-            <mapping deploy="/home/elkurczako/websites/bon/wp-content/themes/bon-uw" local="$PROJECT_DIR$" web="/" />
           </mappings>
         </serverdata>
       </paths>

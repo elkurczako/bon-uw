@@ -4,8 +4,8 @@ Theme URI: http://bon.uw.edu.pl/
 Author: Krzysztof Busłowicz
 Author URI: https://bon.uw.edu.pl
 Description: Fully Accessible and lightweight, fast theme built for University sites. Supports custom colors and layouts. Supports system color settings (light, dark). Meets WCAG success criteria at top levels. Built with respect of WordPress.org coding standards. Developed and maintained by University of Warsaw, Office for Persons with Disabilities
-Version: 1.3.6
-Tested up to: 6.6.1
+Version: 1.3.11
+Tested up to: 7.0
 Requires at least: 5.4
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
@@ -592,11 +592,11 @@ table {
 
 /* Links
 --------------------------------------------- */
-a, a:visited
- {
-	color:var(--accent);
-	transition:color 0.3s ease-out;
-}
+/*a, a:visited*/
+/* {*/
+/*	color:var(--accent);*/
+/*	transition:color 0.3s ease-out;*/
+/*}*/
 
 .entry-content a:hover,
 .entry-content a:focus-visible,
@@ -742,7 +742,12 @@ textarea {
 	padding-top: 1em;
 	padding-bottom: 1em;
 }
-
+#content .wp-block-table.is-style-stripes > table tr {
+    background-color: transparent;
+}
+#content .wp-block-table.is-style-stripes > table tr td {
+    border-color: transparent;
+}
 
 /*--------------------------------------------------------------
 # Layouts
@@ -780,7 +785,7 @@ textarea {
 	width: max(78em, 60vw);
 	margin:0 auto;
 	padding:0;
-	max-width: 100vw;
+	max-width: calc(100vw - 2rem);
 	position: relative;
 }
 #primary {
@@ -927,7 +932,7 @@ body.mourn:not(.nd-dark, .nd-contrast) ,.mourn img, .mourn .tabpanel-image {
 	position: absolute;
 	top: 100%;
 	left: -999em;
-	z-index: 11;
+	z-index: 999;
 	display: none;
 	filter: drop-shadow( 0px 6px 3px rgba(0, 0, 0, 0.3));
 	height: 0;
@@ -2520,7 +2525,7 @@ a.slide-nav-link:focus-visible {
 	max-width: 100%;
 }
 aside .widget {
-	margin-bottom: 2em;
+	margin-bottom: 4em;
 }
 /* Sibling Pages widget */
 [id^="sibling_pages"] .button.button-secondary:hover {
@@ -2568,10 +2573,10 @@ aside .widget {
 .bon-widget-list a, .wp-block-categories-list a {
 	display: block;
 	border: 1px solid var(--main);
-	padding: 0.3em 0.5em 0.3em 1em;
+	padding: 0.3em 0.5em 0.5em 1em;
 	border-bottom-color: transparent;
 	min-height: 2.5em;
-	line-height: 1.75em;
+	line-height: 1.55em;
 }
 .bon-widget-list > li:has(ul) > a {
 	padding-left: 0.5em;
@@ -2594,19 +2599,20 @@ aside .widget {
 {
 	outline: 2px solid var(--white);
 	outline-offset: -3px;
-	text-decoration: underline;
+	background-color: var(--accent);
 }
 
 .bon-widget-list > li:has(.current) > a ,
 .wp-block-categories-list [aria-current="page"] {
 	background-color: var(--accent);
 	color: var(--white);
-	padding-left: 0.5em;
+	padding-left: 1.5em;
 }
 
 .bon-widget-list [aria-current="page"] {
 	border: 3px solid var(--accent);
 	border-bottom-color: var(--accent) !important;
+	position: relative;
 }
 
 .bon-widget-list [aria-current="page"]::before,
@@ -2614,15 +2620,17 @@ aside .widget {
 .wp-block-categories-list [aria-current="page"]::before,
 a.page-has-children:before {
 	content: '❯';
-	display: inline-block;
+	display: flex;
 	color: var(--accent);
 	font-size: 1.5em;
-	margin: 0 0.5em 0 0;
 	padding: 0;
-	position: relative;
+	position: absolute;
 	text-align: center;
-	line-height: 1em;
-	top: 0.1em;
+	line-height: 1;
+	align-items: center;
+	top: 0;
+	bottom: 0;
+	left: 0.25em;
 }
 .bon-widget-list [aria-current="page"]::before {
 	margin-top: -0.2em;
@@ -2645,11 +2653,17 @@ a.page-has-children::before {
 /*
 * Person block in sidebar
  */
+aside .widget_team_members_widget .widget-title {
+	margin-bottom: 0;
+	padding-bottom: 0;
+}
 aside .person-block-wrapper {
 	margin: 0 auto 1em;
 	/*border: 3px solid var(--light);*/
 }
-
+aside .widget_team_members_widget .widget-title + .person-block-wrapper {
+	padding-top: 0;
+}
 
 /* Media
 --------------------------------------------- */
@@ -2701,6 +2715,11 @@ aside .person-block-wrapper {
 .wp-caption-text {
 	text-align: center;
 }
+caption {
+    font-size: 1.2em;
+    text-align: left;
+    font-weight: 700;
+}
 
 /* Blockquotes
 ____________________ */
@@ -2709,6 +2728,7 @@ ____________________ */
 	margin: 0;
 	padding: 1em;
 	position: relative;
+    border-left: 2px solid var(--accent);
 }
 .wp-block-quote::before {
 	content: '🙷';
@@ -3036,6 +3056,12 @@ summary {
 	font-size: 1.2em;
 	list-style: none;
 	margin-bottom: 2em;
+	margin-left: 1.5em;
+	position: relative;
+	padding-left: 0.5em;
+}
+summary:hover {
+    cursor: pointer;
 }
 details {
 	background-color: var(--light);
@@ -3050,27 +3076,33 @@ details a {
 }
 summary::before {
 	content: '';
-	display: inline-block;
-	width: 1.2em;
-	height: 2em;
+	display: flex;
+	width: 1em;
+	height: unset;
 	background-color: var(--accent);
 	mask-image: url("./images/arr-down-dark.svg");
 	mask-repeat: no-repeat;
-	mask-position: center bottom;
+	mask-position: center;
 	mask-size: contain;
-	margin: 0 1em 1em 0;
-	float: left;
-	transform:  translateY(-0.3em) rotate(-90deg);
+	align-content: center;
+	position: absolute;
+	transform: rotate(-90deg);
 	transition: all 0.3s ease-out;
+	top: 0;
+	bottom: 0;
+	left: -1em;
 }
 details[open] > summary {
 	background-color: var(--light);
 }
 details[open] > summary::before {
-	transform: rotateX(180deg) translate(0.3em, -0.3em);
+	transform: rotateX(180deg);
 }
 details ul {
-	padding-left: 1.5em;
+	padding-left: 1.4em;
+}
+details ul li {
+	margin-left: 1.4em;
 }
 @media screen and (max-width: 43.15em)  {
 	.error, .success, .info {
@@ -3496,18 +3528,27 @@ svg:has(#contrastscheme) {
 }
 .wpcf7-form fieldset {
 	position: relative;
-	margin-bottom: 3em;
-	background-color: var(--light);
-	border-radius: unset;
-	border: 1px solid;
+	border: none;
+	max-width: 40rem;
 }
 
-.wpcf7-form > fieldset:has(> legend) {
-	margin-top: 4em;
-	margin-bottom: 6em;
+.wpcf7-form > fieldset:has(> legend),
+.wpcf7-form .form-section {
+	margin-top: 2em;
+	border: 1px solid;
+	padding: 0 1rem;
 }
-form.wpcf7-form > fieldset:last-of-type {
-	margin-bottom: 0;
+.form-section fieldset {
+	margin: 0;
+	padding: 0;
+}
+.wpcf7-form > fieldset,
+.wpcf7-form > .form-section,
+.wpcf7-form [data-class="wpcf7cf_group"] .form-section {
+	padding-bottom: 1em;
+}
+.form-section fieldset legend {
+	padding-left: 0;
 }
 .wpcf7-form p {
 	margin-bottom: 0.5em;
@@ -3531,27 +3572,22 @@ form.wpcf7-form > fieldset:last-of-type {
 	gap: 0.5em;
 	align-items: baseline;
 }
-
+.wpcf7-list-item-label {
+	display: inline-block;
+	width: calc(100% - 1.5em);
+	margin-left: 0.5em;
+	vertical-align: top;
+}
 .wpcf7-form legend {
 	font-weight: 700;
-	margin-bottom:1em;
-	float: left;
-	width: 100%;
+	margin-bottom:0;
+	padding-bottom: 0;
+	font-size: 1.2em;
 }
-.wpcf7-form > fieldset > legend {
-	font-weight: 700;
-	padding: 0.5em 1em;
-	position: absolute;
-	background-color: var(--light);
-	border: 1px solid;
-	border-top: 3px solid var(--main);
-	border-bottom-color: transparent;
-	max-width: fit-content;
-	left: -1px;
-	top: calc(-3em + 0.3em);
-}
+
 .wpcf7-form .wpcf7-list-item {
-	margin: 0 0 1em 1em;
+	margin: 0 0 0.3em 0;
+	display: block;
 }
 .wpcf7-list-item.first.last {
 	margin: 0;
@@ -3559,17 +3595,9 @@ form.wpcf7-form > fieldset:last-of-type {
 .wpcf7-form .wpcf7-acceptance .wpcf7-list-item:nth-child(odd) {
 	background-color: transparent;
 }
-.wpcf7-form div {
-	margin-bottom: 2.5em;
-}
-.wpcf7-form li {
-	padding-bottom:0.5em;
-	padding-top:0.5em;
-	max-width: calc(100vw - 11em);
-}
 
 .page-content [type="submit"],
-.wpcf7-form .button {
+.wpcf7-form .button:not(.button-primary) {
 	position: relative;
 	padding: 0.5em;
 	background: var(--main);
@@ -3602,10 +3630,11 @@ form.wpcf7-form > fieldset:last-of-type {
 	border-right: 1px solid;
 	top: -3px;
 }
-[readonly="readonly"] {
+input[readonly="readonly"] {
 	color: #757474;
 	cursor: not-allowed;
 	pointer-events: none;
+	background: var(--light);
 }
 .wpcf7-not-valid-tip {
 	border: 5px solid orange;
@@ -3655,9 +3684,20 @@ form .wpcf7-response-output.wpcf7-validation-errors { /* due to CF7 conflict */
 }
 
 .wpcf7-form ul {
-	margin: 0 0 1.5em 0;
+	padding: 0;
 	max-width: calc(100vw - 8em);
 }
 .wpcf7 form .wpcf7-response-output {
 	border-width: 0.5em;
+}
+
+.wpcf7 .form-tip {
+	font-size: 0.85em;
+}
+
+.wpcf7 details {
+	background-color: unset;
+}
+.wpcf7-form summary {
+	margin-bottom: 0.3em;
 }
