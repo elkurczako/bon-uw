@@ -109,7 +109,32 @@ The theme provides several shortcodes for displaying dynamic content:
 
 ## Changelog
 
-### 1.3.6 (Current)
+### 1.4.1
+- Fixed issue with submenu items not being accessible when zoomed in browsers or with accessibility tools
+
+### 1.4.0
+- Rebuilt theme main menu – now fully accessible, supports submenus, changed visual experience
+- Fixed menu behavior when using screen readers
+- New. Added easy accessible submenu creation
+- New. Added automatic submenu item created when parent has real url
+- New. Added support for custom label for automatically created submenu item
+
+### 1.3.11
+- Minor fixes and improvements
+
+### 1.3.10
+- WordPress compatibility update
+
+### 1.3.9
+- WordPress compatibility update
+
+### 1.3.8
+- Some fixes
+
+### 1.3.7
+- Created README files
+
+### 1.3.6 
 - Added mourning mode in customizer
 - Fixed admin menu help when creating new menu
 - Fixed added body classes when polylang enabled

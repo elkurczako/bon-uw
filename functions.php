@@ -9,7 +9,7 @@
 
 if ( ! defined( '_S_VERSION' ) ) {
 	// Replace the version number of the theme on each release.
-	define( '_S_VERSION', '1.3.11' );
+	define( '_S_VERSION', '1.4.1' );
 }
 
 
@@ -308,11 +308,53 @@ add_action( 'wp_enqueue_scripts', 'bon_scripts' );
  * @return void
  */
 function bon_admin_scripts( $hook ) {
-	$menu_help = esc_html__( "Bon UW theme menus have to be properly set! If a menu item has a sub menu, then set it as a custom link with \"#\" as the address. Such an element will open the submenu instead of moving users to another location.", 'bon' ) . "<br>";
-	$menu_help .= esc_html__( "Simple example:", 'bon' ) . "<br>";
-	$menu_help .= esc_html__( "You have some set of pages with information about the University Department. Let them be \"About the Department\" (page with some general information), \"Didactic Staff\", \"Department building\" and so on.", 'bon' ) . "<br>";
-	$menu_help .= esc_html__( "Set the custom menu link with \"#\" address and label \"About the Department\". Then add \"About the Department\" page as a sub element of this menu and change its label to something like , \"About Us\" or \"General info\". Add the Staff and Buildings pages below without changing their labels. ", 'bon' ) . "<br>";
-	$menu_help .= esc_html__( "That's it! You have the proper, accessible and easy to use menu. Those sub menu items can have their own submenus! Set them just the same - with \"#\" opening links.", 'bon' );
+	$menu_help  = '<strong>';
+	$menu_help .= esc_html__(
+		'How submenu items work',
+		'bon'
+	);
+	$menu_help .= '</strong><br><br>';
+
+	$menu_help .= esc_html__(
+		'A menu item with children is displayed as a button that opens its submenu.',
+		'bon'
+	);
+	$menu_help .= '<br><br>';
+
+	$menu_help .= esc_html__(
+		'If the item has a real address, the theme keeps that address by adding it automatically as the first link in the submenu.',
+		'bon'
+	);
+	$menu_help .= ' ';
+
+	$menu_help .= esc_html__(
+		'Check the highlighted “First submenu link label” field and change it if the default label “General information” is not suitable.',
+		'bon'
+	);
+	$menu_help .= ' ';
+
+	$menu_help .= esc_html__(
+		'You do not need to add the same page, post or category manually as a child item.',
+		'bon'
+	);
+	$menu_help .= '<br><br>';
+
+	$menu_help .= esc_html__(
+		'If the parent item should only group other links and should not lead to a separate page, create it as a Custom Link with “#” as its URL.',
+		'bon'
+	);
+	$menu_help .= ' ';
+
+	$menu_help .= esc_html__(
+		'In that case, the item will only open the submenu and no automatic first link will be added.',
+		'bon'
+	);
+	$menu_help .= '<br><br>';
+
+	$menu_help .= esc_html__(
+		'Nested submenus work in the same way.',
+		'bon'
+	);
 	$translation_array = array(
 		'templateUrl'   => get_stylesheet_directory_uri(),
 		'moveLeft'      => esc_html__( 'Move Box to left', 'bon' ),
@@ -655,7 +697,7 @@ function the_breadcrumb() {
  *  MAIN NAVIGATION customized for WCAG compliance
  */
 
-// require get_template_directory(). '/inc/BON_Nav_Walker.php';
+ require get_template_directory(). '/inc/BON_Nav_Walker.php';
 
 
 

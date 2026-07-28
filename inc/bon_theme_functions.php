@@ -373,3 +373,144 @@ function bon_event_expire_type_html() {
 	echo  '<br>'.esc_html__( 'You can change default Event expiring action. Instead moving to Trash, expired Events will be saved as drafts. That way they can be reusable.', 'bon' );
 }
 
+/**
+ * Adds a custom label field to navigation menu items.
+ *
+ * The value is used for the automatic first link inserted into a submenu
+ * when the parent item has both a valid URL and child items.
+ *
+ * @param string       $item_id           Menu item ID.
+ * @param WP_Post      $menu_item         Menu item object.
+ * @param int          $depth             Menu item depth.
+ * @param stdClass|null $args             Menu item arguments.
+ * @param int          $current_object_id Current menu ID.
+ */
+function bon_nav_menu_overview_label_field(
+        $item_id,
+        $menu_item,
+        $depth,
+        $args,
+        $current_object_id
+) {
+    $label = get_post_meta(
+            (int) $item_id,
+            '_bon_overview_link_label',
+            true
+    );
+    ?>
+    <div class="bon-overview-link-field description-wide field-bon-overview-link-label">
+        <div class="bon-overview-link-heading">
+		<span
+                class="dashicons dashicons-admin-links"
+                aria-hidden="true"
+        ></span>
+
+            <strong>
+                <?php esc_html_e(
+                        'Automatic submenu link',
+                        'bon'
+                ); ?>
+            </strong>
+        </div>
+
+        <label
+                for="edit-menu-item-bon-overview-link-label-<?php echo esc_attr( $item_id ); ?>"
+        >
+		<span class="bon-overview-link-label-text">
+			<?php esc_html_e(
+                    'First submenu link label',
+                    'bon'
+            ); ?>
+		</span>
+
+            <input
+                    type="text"
+                    id="edit-menu-item-bon-overview-link-label-<?php echo esc_attr( $item_id ); ?>"
+                    class="widefat edit-menu-item-bon-overview-link-label"
+                    name="menu-item-bon-overview-link-label[<?php echo esc_attr( $item_id ); ?>]"
+                    value="<?php echo esc_attr( $label ); ?>"
+                    placeholder="<?php echo esc_attr__(
+                            'General information',
+                            'bon'
+                    ); ?>"
+                    aria-describedby="bon-overview-link-description-<?php echo esc_attr( $item_id ); ?>"
+            >
+        </label>
+
+        <p
+                id="bon-overview-link-description-<?php echo esc_attr( $item_id ); ?>"
+                class="description bon-overview-link-description"
+        >
+            <?php esc_html_e(
+                    'This item’s address will be added automatically as the first link in the submenu. Leave this field empty to use “General information”.',
+                    'bon'
+            ); ?>
+        </p>
+    </div>
+    <?php
+}
+
+add_action(
+        'wp_nav_menu_item_custom_fields',
+        'bon_nav_menu_overview_label_field',
+        10,
+        5
+);
+
+/**
+ * Saves the custom overview-link label assigned to a menu item.
+ *
+ * @param int   $menu_id         Menu ID.
+ * @param int   $menu_item_db_id Menu item ID.
+ * @param array $args            Saved menu item arguments.
+ */
+function bon_save_nav_menu_overview_label(
+        $menu_id,
+        $menu_item_db_id,
+        $args
+) {
+    if ( ! current_user_can( 'edit_theme_options' ) ) {
+        return;
+    }
+
+    $field_name = 'menu-item-bon-overview-link-label';
+
+    if (
+            ! isset( $_POST[ $field_name ] ) ||
+            ! is_array( $_POST[ $field_name ] ) ||
+            ! array_key_exists(
+                    $menu_item_db_id,
+                    $_POST[ $field_name ]
+            )
+    ) {
+        return;
+    }
+
+    $label = sanitize_text_field(
+            wp_unslash(
+                    $_POST[ $field_name ][ $menu_item_db_id ]
+            )
+    );
+
+    if ( '' === $label ) {
+        delete_post_meta(
+                $menu_item_db_id,
+                '_bon_overview_link_label'
+        );
+
+        return;
+    }
+
+    update_post_meta(
+            $menu_item_db_id,
+            '_bon_overview_link_label',
+            $label
+    );
+}
+
+add_action(
+        'wp_update_nav_menu_item',
+        'bon_save_nav_menu_overview_label',
+        10,
+        3
+);

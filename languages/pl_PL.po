@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: BON-UW\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/bon-uw\n"
-"POT-Creation-Date: 2025-05-15 15:33+0200\n"
-"PO-Revision-Date: 2025-05-16 08:12+0200\n"
+"POT-Creation-Date: 2026-07-28 11:05+0200\n"
+"PO-Revision-Date: 2026-07-28 11:10+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: pl_PL\n"
@@ -12,14 +12,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 "
 "|| n%100>14) ? 1 : 2);\n"
-"X-Generator: Poedit 3.5\n"
+"X-Generator: Poedit 3.9\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: style.css\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
-"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
-"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-KeywordsList: "
+"__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 
@@ -157,182 +156,190 @@ msgstr "wielkość pliku"
 msgid "Show big image."
 msgstr "Pokaż duży obraz."
 
-#: functions.php:311
-msgid ""
-"Bon UW theme menus have to be properly set! If a menu item has a sub menu, "
-"then set it as a custom link with \"#\" as the address. Such an element will "
-"open the submenu instead of moving users to another location."
-msgstr ""
-"Menu motywu Bon UW musi być prawidłowo ustawione! Jeśli element menu ma "
-"podmenu, ustaw go jako własny odnośnik z \"#\" jako adres URL. Taki element "
-"otworzy podmenu zamiast przenosić użytkowników do innej lokalizacji."
-
-#: functions.php:312
-msgid "Simple example:"
-msgstr "Prosty przykład:"
-
 #: functions.php:313
-msgid ""
-"You have some set of pages with information about the University Department. "
-"Let them be \"About the Department\" (page with some general information), "
-"\"Didactic Staff\", \"Department building\" and so on."
-msgstr ""
-"Masz zestaw stron z informacjami o wydziale uniwersyteckim. Niech będą to "
-"\"O Wydziale\" (strona z ogólnymi informacjami), \"Kadra dydaktyczna\", "
-"\"Budynek Wydziału\" i tak dalej."
+msgid "How submenu items work"
+msgstr "Jak działają pozycje podmenu"
 
-#: functions.php:314
+#: functions.php:319
 msgid ""
-"Set the custom menu link with \"#\" address and label \"About the "
-"Department\". Then add \"About the Department\" page as a sub element of "
-"this menu and change its label to something like , \"About Us\" or \"General "
-"info\". Add the Staff and Buildings pages below without changing their "
-"labels. "
+"A menu item with children is displayed as a button that opens its submenu."
 msgstr ""
-"Ustaw ten element jako własny odnośnik z adresem URL \"#\" i etykietą "
-"nawigacji \"O dziale\". Następnie dodaj stronę \"O wydziale\" jako element "
-"podrzędny tego menu i zmień jej etykietę na coś w rodzaju \"O nas\" lub "
-"\"Informacje ogólne\". Dodaj strony \"Pracownicy\" i \"Budynki\" poniżej bez "
-"zmiany ich etykiet. "
+"Element menu z podrzędnymi jest wyświetlana jako przycisk, który otwiera jej "
+"podmenu."
 
-#: functions.php:315
+#: functions.php:325
 msgid ""
-"That's it! You have the proper, accessible and easy to use menu. Those sub "
-"menu items can have their own submenus! Set them just the same - with \"#\" "
-"opening links."
+"If the item has a real address, the theme keeps that address by adding it "
+"automatically as the first link in the submenu."
 msgstr ""
-"To wszystko! Masz poprawne, dostępne i łatwe w użyciu menu. Te elementy "
-"podmenu mogą mieć własne podmenu! Ustaw je tak samo - z elementami "
-"otwierającymi \"#\"."
+"Jeśli pozycja posiada rzeczywisty adres, motyw zachowuje ten adres, dodając "
+"go automatycznie jako pierwszy link w podmenu."
 
-#: functions.php:318
+#: functions.php:331
+msgid ""
+"Check the highlighted “First submenu link label” field and change it if the "
+"default label “General information” is not suitable."
+msgstr ""
+"Zaznacz pole „Etykieta pierwszego linku w podmenu” i zmień jego treść, jeśli "
+"domyślna etykieta „Informacje ogólne” nie odpowiada twoim potrzebom."
+
+#: functions.php:337
+msgid ""
+"You do not need to add the same page, post or category manually as a child "
+"item."
+msgstr ""
+"Nie ma potrzeby ręcznego dodawania tej samej strony, wpisu lub kategorii "
+"jako elementu podrzędnego."
+
+#: functions.php:343
+msgid ""
+"If the parent item should only group other links and should not lead to a "
+"separate page, create it as a Custom Link with “#” as its URL."
+msgstr ""
+"Jeśli element menu ma służyć wyłącznie do grupowania innych linków i nie "
+"powinien przekierowywać do osobnej strony, utwórz go jako link "
+"niestandardowy, wpisując w polu adresu URL znak „#”."
+
+#: functions.php:349
+msgid ""
+"In that case, the item will only open the submenu and no automatic first "
+"link will be added."
+msgstr ""
+"W takim przypadku pozycja spowoduje jedynie otwarcie podmenu i nie zostanie "
+"dodany żaden automatyczny pierwszy link."
+
+#: functions.php:355
+msgid "Nested submenus work in the same way."
+msgstr "Podmenu kolejnych poziomów działają w ten sam sposób."
+
+#: functions.php:360
 msgid "Move Box to left"
 msgstr "Przesuń Box w lewo"
 
-#: functions.php:319
+#: functions.php:361
 msgid "Move Box to right"
 msgstr "Przesuń Box w prawo"
 
-#: functions.php:320
+#: functions.php:362
 msgid "Remove Box"
 msgstr "Usuń Box"
 
-#: functions.php:321
+#: functions.php:363
 msgid "Edit Box"
 msgstr "Edytuj Smart-Box"
 
-#: functions.php:322 inc/bon_smart_box_section_post_type.php:145
+#: functions.php:364 inc/bon_smart_box_section_post_type.php:145
 #: inc/bon_smart_panel_post_type.php:170
 msgid "Add Image"
 msgstr "Dodaj obrazek"
 
-#: functions.php:323 inc/bon_smart_box_section_post_type.php:147
+#: functions.php:365 inc/bon_smart_box_section_post_type.php:147
 #: inc/bon_smart_panel_post_type.php:171
 msgid "Remove Image"
 msgstr "Usuń obrazek"
 
-#: functions.php:324
+#: functions.php:366
 msgid "Add text here"
 msgstr "Tutaj dodaj tekst"
 
-#: functions.php:327
+#: functions.php:369
 msgid "Image not found"
 msgstr "Nie znaleziono obrazu"
 
-#: functions.php:329
+#: functions.php:371
 msgid "Has children! Read instructions."
 msgstr "Otwiera menu! Przeczytaj instrukcję."
 
-#: functions.php:330
+#: functions.php:372
 msgid "Close"
 msgstr "Zamknij"
 
-#: functions.php:379
+#: functions.php:421
 msgid "Couldn't copy theme language files."
 msgstr "Nie można skopiować plików językowych motywu."
 
-#: functions.php:383
+#: functions.php:425
 msgid "BON UW Theme block translations successfully installed."
 msgstr "Tłumaczenia bloków motywu BON UW zostały pomyślnie zainstalowane."
 
-#: functions.php:529
+#: functions.php:571
 msgid "Read More"
 msgstr "Czytaj dalej"
 
-#: functions.php:547
+#: functions.php:589
 msgid "Breadcrumbs"
 msgstr "Okruszki"
 
-#: functions.php:550
+#: functions.php:592
 msgid "You are here:"
 msgstr "Jesteś tutaj:"
 
-#: functions.php:582 functions.php:586 functions.php:590
+#: functions.php:624 functions.php:628 functions.php:632
 #, php-format
 msgid "%s"
 msgstr "%s"
 
-#: functions.php:586
+#: functions.php:628
 msgctxt "monthly archives date format"
 msgid "F Y"
 msgstr "Y M"
 
-#: functions.php:590
+#: functions.php:632
 msgctxt "yearly archives date format"
 msgid "Y"
 msgstr "Y"
 
-#: functions.php:594
+#: functions.php:636
 msgid "Content tagged with"
 msgstr "Treści z tagiem"
 
-#: functions.php:597
+#: functions.php:639
 #, php-format
 msgid "\"%s\""
 msgstr "\"%s\""
 
-#: functions.php:617
+#: functions.php:659
 msgid "Search results"
 msgstr "Wyniki wyszukiwania"
 
-#: functions.php:780 template-parts/content-page.php:42
+#: functions.php:822 template-parts/content-page.php:42
 #: template-parts/content.php:85
 msgid "Pages:"
 msgstr "Strony:"
 
-#: functions.php:782
+#: functions.php:824
 msgid "Page "
 msgstr "Strona "
 
-#: functions.php:787
+#: functions.php:829
 msgid "Next Page"
 msgstr "Następna strona"
 
-#: functions.php:788
+#: functions.php:830
 msgid "Previous Page"
 msgstr "Poprzednia strona"
 
-#: functions.php:802
+#: functions.php:844
 msgid "Pages"
 msgstr "Strony"
 
-#: functions.php:810
+#: functions.php:852
 msgid "Page"
 msgstr "Strona"
 
-#: header.php:79
+#: header.php:103
 msgid "Skip to content"
 msgstr "Skocz do treści"
 
-#: header.php:80
+#: header.php:104
 msgid "Skip to main menu"
 msgstr "Skocz do menu"
 
-#: header.php:94 header.php:98
+#: header.php:118 header.php:122
 msgid " Home page"
 msgstr " Strona główna"
 
-#: header.php:123 header.php:128
+#: header.php:147 header.php:152
 msgid "Primary Menu"
 msgstr "Menu Główne"
 
@@ -340,14 +347,9 @@ msgstr "Menu Główne"
 msgid "All posts"
 msgstr "Wszystkie wpisy"
 
-#: inc/BON_Nav_Walker.php:53
-msgid "double tap to open"
-msgstr "podwójne stuknięcie otwiera link"
-
-#: inc/BON_Nav_Walker.php:60
-#, php-format
-msgid "Expand %1$s"
-msgstr "Rozwiń %1$s"
+#: inc/BON_Nav_Walker.php:22 inc/bon_theme_functions.php:433
+msgid "General information"
+msgstr "Informacje ogólne"
 
 #: inc/accessibility.php:36
 msgid "Zoom: "
@@ -1622,6 +1624,22 @@ msgstr ""
 "wydarzenia będą zapisywane jako szkice. W ten sposób można je ponownie "
 "wykorzystać."
 
+#: inc/bon_theme_functions.php:410
+msgid "Automatic submenu link"
+msgstr "Automatyczny link w podmenu"
+
+#: inc/bon_theme_functions.php:421
+msgid "First submenu link label"
+msgstr "Etykieta pierwszego linku w podmenu"
+
+#: inc/bon_theme_functions.php:445
+msgid ""
+"This item’s address will be added automatically as the first link in the "
+"submenu. Leave this field empty to use “General information”."
+msgstr ""
+"Adres tej pozycji zostanie automatycznie dodany jako pierwszy link w "
+"podmenu. Aby użyć treści „Informacje ogólne”, pozostaw to pole puste."
+
 #: inc/bon_widgets.php:29
 msgid "Sibling Pages"
 msgstr "Pokrewne strony"
@@ -1638,21 +1656,21 @@ msgstr ""
 "Wyświetla drzewo stron podrzędnych lub równorzędnych dla aktualnie "
 "wyświetlanej strony."
 
-#: inc/bon_widgets.php:215
+#: inc/bon_widgets.php:216
 msgid "Team Members Widget"
 msgstr "Przypisane Osoby"
 
-#: inc/bon_widgets.php:216
+#: inc/bon_widgets.php:217
 msgid "Displays a list of team members based on the current post or category."
 msgstr ""
 "Wyświetla listę wizytówek osób na podstawie ustawień bieżącego wpisu lub "
 "kategorii."
 
-#: inc/bon_widgets.php:230 inc/bon_widgets.php:247
+#: inc/bon_widgets.php:231 inc/bon_widgets.php:248
 msgid "Team Members"
 msgstr "Osoby"
 
-#: inc/bon_widgets.php:263
+#: inc/bon_widgets.php:264
 msgid ""
 "This widget automatically fetches team members based on the current category "
 "or post."
@@ -1820,7 +1838,7 @@ msgstr "Edytuj %1$s <span class=\"screen-reader-text\">%2$s</span>"
 msgid "Slider navigation"
 msgstr "Nawigacja pokazu slajdów"
 
-#: inc/template-functions.php:150 inc/template-tags.php:156
+#: inc/template-functions.php:167 inc/template-tags.php:156
 msgid "Home page"
 msgstr "Strona główna"
 
@@ -2010,6 +2028,57 @@ msgstr "Krzysztof Busłowicz"
 #. Author URI of the plugin/theme
 msgid "https://bon.uw.edu.pl"
 msgstr "https://bon.uw.edu.pl"
+
+#~ msgid ""
+#~ "Bon UW theme menus have to be properly set! If a menu item has a sub "
+#~ "menu, then set it as a custom link with \"#\" as the address. Such an "
+#~ "element will open the submenu instead of moving users to another location."
+#~ msgstr ""
+#~ "Menu motywu Bon UW musi być prawidłowo ustawione! Jeśli element menu ma "
+#~ "podmenu, ustaw go jako własny odnośnik z \"#\" jako adres URL. Taki "
+#~ "element otworzy podmenu zamiast przenosić użytkowników do innej "
+#~ "lokalizacji."
+
+#~ msgid "Simple example:"
+#~ msgstr "Prosty przykład:"
+
+#~ msgid ""
+#~ "You have some set of pages with information about the University "
+#~ "Department. Let them be \"About the Department\" (page with some general "
+#~ "information), \"Didactic Staff\", \"Department building\" and so on."
+#~ msgstr ""
+#~ "Masz zestaw stron z informacjami o wydziale uniwersyteckim. Niech będą to "
+#~ "\"O Wydziale\" (strona z ogólnymi informacjami), \"Kadra dydaktyczna\", "
+#~ "\"Budynek Wydziału\" i tak dalej."
+
+#~ msgid ""
+#~ "Set the custom menu link with \"#\" address and label \"About the "
+#~ "Department\". Then add \"About the Department\" page as a sub element of "
+#~ "this menu and change its label to something like , \"About Us\" or "
+#~ "\"General info\". Add the Staff and Buildings pages below without "
+#~ "changing their labels. "
+#~ msgstr ""
+#~ "Ustaw ten element jako własny odnośnik z adresem URL \"#\" i etykietą "
+#~ "nawigacji \"O dziale\". Następnie dodaj stronę \"O wydziale\" jako "
+#~ "element podrzędny tego menu i zmień jej etykietę na coś w rodzaju \"O "
+#~ "nas\" lub \"Informacje ogólne\". Dodaj strony \"Pracownicy\" i "
+#~ "\"Budynki\" poniżej bez zmiany ich etykiet. "
+
+#~ msgid ""
+#~ "That's it! You have the proper, accessible and easy to use menu. Those "
+#~ "sub menu items can have their own submenus! Set them just the same - with "
+#~ "\"#\" opening links."
+#~ msgstr ""
+#~ "To wszystko! Masz poprawne, dostępne i łatwe w użyciu menu. Te elementy "
+#~ "podmenu mogą mieć własne podmenu! Ustaw je tak samo - z elementami "
+#~ "otwierającymi \"#\"."
+
+#~ msgid "double tap to open"
+#~ msgstr "podwójne stuknięcie otwiera link"
+
+#, php-format
+#~ msgid "Expand %1$s"
+#~ msgstr "Rozwiń %1$s"
 
 #~ msgid "Topic: "
 #~ msgstr "Temat: "

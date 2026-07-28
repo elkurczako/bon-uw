@@ -1,247 +1,9 @@
 /* COLOR SCHEME MODES
  */
 
-/* AUTO - switches automatically according to system color preference */
-@media (prefers-color-scheme: dark) {
-    body.nd-auto {
-        --accent: #1f71b1;
-        --text: #eee;
-        --light: #1b2028;
-        --bgr: #0d121a;
-        --gray: #a4cce8;
-        --white: #000;
-    }
-    .nd-auto {
-        /* text colors __________________*/
-        a:not(.online-link),
-        .tab,
-        a.lang-item,
-        .button[aria-current="true"],
-        .slide-nav-link[aria-current="true"],
-        .entry-content a:hover,
-        .entry-content a:focus-visible,
-        .entry-content a:active,
-        .promo li a:hover,
-        .tabpanel li a:hover,
-        .promo li a:focus-visible,
-        .tabpanel li a:focus-visible,
-        #primary-menu ul li:hover:has(ul.sub-menu) > a,
-        .main-navigation a:hover, .main-navigation a:focus-visible,
-        #primary-menu > li:has(ul.sub-menu) > a:hover,
-        #primary-menu > li:has(ul.sub-menu) > a:focus-visible,
-        #primary-menu > li:has(ul.sub-menu) > a:hover + .menu-item-toggle,
-        #primary-menu > li:has(ul.sub-menu) > a:focus-visible + .menu-item-toggle,
-        #primary-menu > li.opened:has(ul.sub-menu) > .menu-item-toggle,
-        #primary-menu ul li:hover:has(ul.sub-menu) > a,
-        #primary-menu ul li:focus-within:has(ul.sub-menu) > a,
-        #wcag-buttons button.wcag-btn[aria-pressed="true"],
-        .button.lang-item:focus-visible,
-        button.wcag-btn:focus-visible,
-        .button.lang-item:hover,
-        button.wcag-btn:hover,
-        #wcag-buttons #niewi-accessibility button:hover,
-        #wcag-buttons #niewi-accessibility button:focus-visible,
-        .bon-widget-list ul a:hover,
-        .bon-widget-list ul a:focus-visible,
-        h1, h2,
-        .main-bgr .section-title,
-        .accent-bgr .section-title
-        {
-            color: var(--gray);
-        }
-
-        .main-navigation a,
-        #footer-bottom a,
-        .button.button-primary,
-        .button.button-secondary,
-        .comment-navigation .nav-links a,
-        .posts-navigation .nav-links a,
-        .post-navigation .nav-links a,
-        .bon-widget-list a,
-        .wp-block-categories-list a,
-        button.wcag-btn,
-        .entry-content a:hover,
-        .entry-content a:focus-visible,
-        .entry-content a:active,
-        footer a:hover,
-        footer a:focus-visible,
-        footer a:active ,
-        a.smart-box:hover, a.smart-box:focus-visible,
-        .thumbnail-overlay-text,
-        .page-numbers.current,
-        .post-page-numbers.current,
-        a:hover [class^="file-type-"],
-        a:focus-visible [class^="file-type-"],
-        #content .online-link:hover,
-        #content .online-link:focus-visible,
-        .entry-content a:hover,
-        .entry-content a:focus-visible,
-        .entry-content a:active,
-        .promo li a:hover,
-        .smart-panel-wrapper li a:hover,
-        .promo li a:focus-visible,
-        .smart-panel-wrapper li a:focus-visible
-        {
-            color: var(--text);
-        }
-
-
-        /* borders, outlines __________________*/
-        .button.lang-item, button.wcag-btn {
-            border: none;
-            color: var(--text);
-        }
-
-        a:focus-visible,
-        button:focus-visible,
-        input:focus-visible,
-        #wcag-buttons button,
-        #primary a:focus-visible,
-        .entry-content a:focus-visible,
-        #colophon a:focus-visible,
-        .wpcf7-form input:focus-visible
-        {
-            outline-color: var(--gray);
-        }
-
-
-        /* backgrounds __________________*/
-        .main-navigation svg path,
-        .breadcrumb a svg path,
-        #top-tools button:not([aria-pressed="true"]) svg path,
-        #top-tools .button svg path,
-        .search-form svg path,
-        .control-btn[aria-pressed="true"],
-        #niewi-accessibility .wcag-btn[aria-pressed="true"] svg path,
-        .control-btn.button
-        {
-            fill: var(--text);
-        }
-        #primary-menu > li:hover:has(ul.sub-menu) > .menu-item-toggle path,
-        #primary-menu ul li:hover:has(ul.sub-menu) > .menu-item-toggle path,
-        #primary-menu > li.opened:has(ul.sub-menu) > .menu-item-toggle path,
-        #content .online-link:hover,
-        #content .online-link:focus-visible
-        {
-            fill: var(--gray);
-        }
-        .smart-box-image,
-        .bon-widget-list > li:has(.current) > a,
-        .wp-block-categories-list [aria-current="page"],
-        .bon-widget-list > li:has(.current) > a::before
-        {
-            background-color: var(--accent);
-            color: var(--text);
-            fill: var(--text);
-        }
-
-        .main-bgr-overlay,
-        .accent-bgr {
-            background-color: var(--bgr);
-        }
-        #footer-top {
-            background-image: linear-gradient(to top ,
-            var(--bgr),var(--bgr));
-        }
-        .site-footer,
-        .accent-bgr .section-title {
-            background-color: var(--bgr);
-            color:var(--text);
-        }
-        .info {
-            background-color: var(--main);
-        }
-        .error,.wpcf7 form.invalid .wpcf7-response-output, .wpcf7 form.unaccepted .wpcf7-response-output, .wpcf7 form.payment-required .wpcf7-response-output {
-            background-color: #57201a;
-        }
-        .success {
-            background-color: #156415;
-        }
-        .menu-toggle span,
-        .is-style-step1::before,
-        .is-style-step2::before,
-        .is-style-step3::before,
-        .is-style-step4::before,
-        .is-style-info-highlight::before,
-        main#content a .file-size::after,
-        .button-primary::after {
-            background-color: var(--text);
-        }
-        main#content a:not(.online-link)::after {
-            background-color: var(--text) !important;
-        }
-        main#content a:hover::after,
-        main#content a:focus-visible::after {
-            background-color: var(--gray) !important;
-        }
-        main#content a:hover .file-size::after,
-        main#content a:focus-visible .file-size::after {
-            background-color: var(--gray);
-        }
-
-
-        /* other __________________*/
-
-        .tab, & .main-bgr .tab[aria-selected="false"], & .accent-bgr .tab[aria-selected="false"] {
-            border: 1px solid var(--gray);
-            color: var(--gray);
-        }
-        .tab[aria-selected="true"] {
-            background-color: var(--bgr);
-            border-color: var(--text);
-            border-bottom-color: var(--white);
-            color: var(--text);
-        }
-        .post-thumbnail-overlay {
-            color: var(--content);
-        }
-        /*#bonbelki {*/
-        /*    fill: var(--bgr);*/
-        /*}*/
-        a.slide-nav-link, .button {
-            color:var(--text);
-            outline-color: var(--main);
-            border: 1px solid var(--accent);
-        }
-        a.slide-nav-link[aria-current="true"] {
-            color:var(--text);
-        }
-        .search-form .search-field {
-            border-color: var(--text);
-        }
-        .search-form .search-submit {
-            background-color: transparent;
-        }
-        .search-submit:hover, .search-submit:focus-visible {
-            outline: 2px solid var(--gray);
-        }
-        #post-list.grid article:focus-within ,
-        #post-list.grid article:hover {
-            box-shadow: 0 3px 5px 3px var(--accent);
-        }
-        [class^="file-type-"] {
-            border: 1px solid var(--gray);
-            color: var(--text);
-            fill: var(--text);
-        }
-        .online-link {
-            border: 1px solid var(--gray);
-        }
-        .wpcf7-form .wpcf7-submit, .wpcf7-form .file-upload {
-            color: var(--text);
-            border-color: var(--text);
-        }
-        .wpcf7-not-valid-tip {
-            color: darkorange;
-        }
-        .wpcf7-form > fieldset > legend {
-        border-top-color: var(--text);}
-    }
-
-}
-
 /* DARK - just like system dark mode, color contrast softer. Easy for eyes. */
-body.nd-dark {
+body.nd-dark,
+html.system-dark body.nd-auto {
     --accent: #42698c;
     --text: #eee;
     --light: #1b2028;
@@ -263,7 +25,11 @@ body.nd-contrast {
 
 /* Changing Styles that won't look well when colors inverted
 _________________________________________________________________ */
-.nd-contrast, .nd-dark {
+:is(
+	body.nd-dark,
+	body.nd-contrast,
+	html.system-dark body.nd-auto
+) {
     /* text colors __________________*/
     a:not(.online-link),
     .tab,
@@ -277,15 +43,6 @@ _________________________________________________________________ */
     .tabpanel li a:hover,
     .promo li a:focus-visible,
     .tabpanel li a:focus-visible,
-    #primary-menu ul li:hover:has(ul.sub-menu) > a,
-    .main-navigation a:hover, .main-navigation a:focus-visible,
-    #primary-menu > li:has(ul.sub-menu) > a:hover,
-    #primary-menu > li:has(ul.sub-menu) > a:focus-visible,
-    #primary-menu > li:has(ul.sub-menu) > a:hover + .menu-item-toggle,
-    #primary-menu > li:has(ul.sub-menu) > a:focus-visible + .menu-item-toggle,
-    #primary-menu > li.opened:has(ul.sub-menu) > .menu-item-toggle,
-    #primary-menu ul li:hover:has(ul.sub-menu) > a,
-    #primary-menu ul li:focus-within:has(ul.sub-menu) > a,
     #wcag-buttons button.wcag-btn[aria-pressed="true"],
     .button.lang-item:focus-visible,
     button.wcag-btn:focus-visible,
@@ -303,6 +60,7 @@ _________________________________________________________________ */
     }
 
     .main-navigation a,
+    .main-navigation .submenu-toggle,
     #footer-bottom a,
     .button.button-primary,
     .button.button-secondary,
@@ -332,7 +90,12 @@ _________________________________________________________________ */
     .promo li a:hover,
     .smart-panel-wrapper li a:hover,
     .promo li a:focus-visible,
-    .smart-panel-wrapper li a:focus-visible
+    .smart-panel-wrapper li a:focus-visible,
+    .primary-menu-container .sub-menu a:hover,
+    .primary-menu-container .sub-menu a:focus-visible,
+    .primary-menu-container .sub-menu .submenu-toggle:hover,
+    .primary-menu-container .sub-menu .submenu-toggle:focus-visible,
+    .primary-menu-container .sub-menu .menu-item-has-children.is-open > .submenu-toggle
     {
         color: var(--text);
     }
@@ -369,9 +132,6 @@ _________________________________________________________________ */
     {
         fill: var(--text);
     }
-    #primary-menu > li:hover:has(ul.sub-menu) > .menu-item-toggle path,
-    #primary-menu ul li:hover:has(ul.sub-menu) > .menu-item-toggle path,
-    #primary-menu > li.opened:has(ul.sub-menu) > .menu-item-toggle path,
     #content .online-link:hover,
     #content .online-link:focus-visible
     {
@@ -386,9 +146,12 @@ _________________________________________________________________ */
         color: var(--text);
         fill: var(--text);
     }
-
+    .primary-menu-container .sub-menu {
+        background-color: var(--light);
+    }
     .main-bgr-overlay,
-    .accent-bgr {
+    .accent-bgr,
+    #primary-menu > .menu-item-has-children.is-open {
         background-color: var(--bgr);
     }
     #footer-top {
@@ -447,9 +210,11 @@ _________________________________________________________________ */
     .post-thumbnail-overlay {
         color: var(--content);
     }
-    /*#bonbelki {*/
-    /*    fill: var(--bgr);*/
-    /*}*/
+    #header-inner::before {
+        background-color: var(--light);
+        border-bottom: 0.5em solid var(--light);
+        outline: 1px solid var(--accent);
+    }
     a.slide-nav-link, .button {
         color:var(--text);
         outline-color: var(--main);

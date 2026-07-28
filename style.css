@@ -4,7 +4,7 @@ Theme URI: http://bon.uw.edu.pl/
 Author: Krzysztof Busłowicz
 Author URI: https://bon.uw.edu.pl
 Description: Fully Accessible and lightweight, fast theme built for University sites. Supports custom colors and layouts. Supports system color settings (light, dark). Meets WCAG success criteria at top levels. Built with respect of WordPress.org coding standards. Developed and maintained by University of Warsaw, Office for Persons with Disabilities
-Version: 1.3.11
+Version: 1.4.1
 Tested up to: 7.0
 Requires at least: 5.4
 Requires PHP: 7.4
@@ -641,13 +641,13 @@ a > .button {
 }
 
 
-button:hover, .button:hover,
+button:not(.submenu-toggle):hover, .button:not(.submenu-toggle):hover,
 input[type="button"]:hover,
 input[type="reset"]:hover,
 input[type="submit"]:hover,
 a > .button:hover,
-button:active,
-.button:active,
+button:not(.submenu-toggle):active,
+.button:not(.submenu-toggle):active,
 button:focus-visible,
 .button:focus-visible,
 input[type="button"]:active,
@@ -917,332 +917,564 @@ body.mourn:not(.nd-dark, .nd-contrast) ,.mourn img, .mourn .tabpanel-image {
 
 /* Navigation -
 --------------------------------------------- */
-#site-navigation ul {
-	box-sizing: content-box;
+/* Basic navigation structure
+--------------------------------------------- */
+
+#site-navigation {
+	width: 100%;
+	outline: none; /* Safari/iOS */
 }
-.main-navigation ul {
-	display: none;
+
+#site-navigation ul {
 	list-style: none;
 	margin: 0;
-	padding-left: 0;
+	padding: 0;
 }
 
-.main-navigation ul ul {
-	float: left;
-	position: absolute;
-	top: 100%;
-	left: -999em;
-	z-index: 999;
+/*
+ * The main list is hidden by default on small screens.
+ * It is displayed by the mobile toggle or by the desktop media query.
+ */
+.primary-menu-container > ul {
 	display: none;
-	filter: drop-shadow( 0px 6px 3px rgba(0, 0, 0, 0.3));
-	height: 0;
-	transition: height 0.1s linear;
-	border: 2px solid var(--main);
+	width: 100%;
 }
 
-.main-navigation ul ul ul {
-	left: -999em;
-	top: -2px;
-	filter: none;
-	height: 0;
-	overflow: hidden;
+/* Menu items provide a positioning context for their submenus. */
+.main-navigation li {
+	position: relative;
+	min-height: 3.5em;
+}
+#primary-menu li:not(#primary-menu > li) {
+	min-height: 2.5em;
+}
+#primary-menu > li:not(.home-button) {
+	flex: 1 1 auto;
 }
 
-.main-navigation ul ul li:hover > ul,
-.main-navigation ul ul li.opened > ul {
-	display: block;
-	left: 100%;
-}
-.main-navigation ul .expand-me-to-left ul li:hover > ul,
-.main-navigation ul .expand-me-to-left ul li.opened > ul {
-	left:0;
-	transform: translate(calc( -100% + 2px),-1px);
-}
-.main-navigation ul li:hover:last-child li ul,
-.main-navigation ul li.opened:last-child li ul {
-    left: -100%;
-    width: 100%;
-}
-
-
-.main-navigation ul li:hover > ul,
-.main-navigation ul li.opened > ul {
-	left: -2px;
-	min-width:15em;
-	background-color: var(--white);
-}
-
-.main-navigation .sub-menu a {
-	color: var(--text);
-	text-align: left;
-	max-width: 25em;
-	overflow: hidden;
-	text-overflow: ellipsis;
-}
-.main-navigation ul li:hover:last-child > ul,
-.main-navigation ul li.opened:last-child > ul {
-	display:initial;
-}
-
-#site-navigation ul.top-level-sub:not(:has(.opened)) {
-	height: auto !important;
-}
-
-#masthead nav a {
+/* Common appearance of links and submenu buttons. */
+#masthead nav a,
+#masthead nav .submenu-toggle {
 	white-space: nowrap;
 	overflow: hidden;
 }
-.main-navigation li {
-	position: relative;
-	height: 3.5em;
+
+.main-navigation a,
+.main-navigation .submenu-toggle {
+	display: block;
+	height: 100%;
+	border: 0;
+	border-radius: 0;
+	background-color: transparent;
+	color: var(--white);
+	padding: 0.3em 1.2em;
+	line-height: 2.9em;
+	text-align: center;
+	text-decoration: none;
+	font: inherit;
+	letter-spacing: inherit;
+	cursor: pointer;
 }
+#primary-menu > li > a,
+#primary-menu > li > .submenu-toggle {
+	width: 100%;
+}
+/*
+ * Submenus are removed from both the visual layout and keyboard navigation
+ * until their direct parent receives the .is-open class.
+ */
+.primary-menu-container .sub-menu {
+	display: none;
+	position: absolute;
+	z-index: 999;
+	min-width: 15em;
+	background-color: var(--text);
+	border-left: 1px solid var(--gray);
+	/*filter: drop-shadow(0 6px 3px rgba(0, 0, 0, 0.3));*/
+	top: calc(100% + 7px);
+}
+
+/* The first submenu level opens below its top-level button. */
+#primary-menu > .menu-item-has-children > .sub-menu {
+	top: calc(100% + 3px);
+	left: -1px;
+}
+
+/*
+ * Nested submenu buttons use static positioning so that each new submenu
+ * column is aligned with the top of the preceding column.
+ */
+#primary-menu .sub-menu .menu-item-has-children {
+	position: static;
+}
+
+/* Nested submenu levels open as columns to the right. */
+#primary-menu .sub-menu .menu-item-has-children > .sub-menu {
+	top: 0;
+	left: 100%;
+}
+
+/* Right-side branches can be opened towards the left. */
+#primary-menu > .expand-me-to-left > .sub-menu {
+	right: -2px;
+	left: auto;
+}
+
+#primary-menu > .expand-me-to-left
+.sub-menu
+.menu-item-has-children > .sub-menu {
+	right: 100%;
+	left: auto;
+}
+
+/* The only rule that changes submenu visibility. */
+.primary-menu-container
+.menu-item-has-children.is-open > .sub-menu {
+	display: block;
+}
+
+/* Items inside submenu columns. */
+.primary-menu-container .sub-menu a,
+.primary-menu-container .sub-menu .submenu-toggle {
+	width: 100%;
+	max-width: 25em;
+	/*color: var(--text);*/
+	text-align: left;
+	text-overflow: ellipsis;
+	line-height: 2.5em;
+	height: 2.5em;
+}
+
+/* Main menu layout and visual states
+--------------------------------------------- */
+
+#primary-menu {
+	width: 100%;
+	justify-content: space-between;
+}
+
 #primary-menu > li {
 	border-top: 2px solid var(--main);
 }
-.main-navigation li a {
-    background-color: transparent;
-}
-.main-navigation ul ul li.menu-item-has-children {
-	position: unset;
-}
 
-#header-inner::before {
-	content: '';
-	width: 100%;
-	height: 0;
-	display: block;
-	position: absolute;
-	bottom: 0;
-	left: 0;
-	right: 0;
-	z-index: 2;
-	background-image: linear-gradient(to bottom, #000 7em, transparent);
-	background-repeat: no-repeat;
-	border-top: 1px solid var(--gray);
-	opacity: 0;
-}
-#header-inner:has(ul .opened)::before {
-	bottom: -25em;
-	height: 25em;
-	opacity: 0.7;
-}
-#primary-menu > li:hover:has(ul.sub-menu),
-#primary-menu > li.opened {
-	background-color: var(--white);
-	border-bottom: 2px solid var(--main);
-	height: calc(3.5em - 2px);
-}
-#primary-menu > li:hover:has(ul.sub-menu) > a,
-#primary-menu > li.opened > a {
-	color: var(--text);
-	text-decoration: underline;
-}
-#primary-menu ul li:hover:has(ul.sub-menu),
-#primary-menu ul li:hover:has(ul.sub-menu),
-#primary-menu ul li:focus-within:has(ul.sub-menu),
-#primary-menu ul li:focus-within:has(ul.sub-menu) {
-	background-color: var(--accent);
-}
-#primary-menu ul li:hover:has(ul.sub-menu) > a,
-#primary-menu ul li:focus-within:has(ul.sub-menu) > a {
-	color: var(--white);
-}
-#primary-menu ul li:not(.menu-item-has-children) a:hover,
-#primary-menu ul li:not(.menu-item-has-children) a:focus-visible {
-	outline: 2px solid var(--accent);
-	outline-offset: -2px;
-}
-
-.main-navigation a {
-	display: block;
-	text-decoration: none;
-	text-align: center;
-	padding: 0.3em 1.2em;
-	color: var(--white);
-	line-height: 2.9em;
-}
-
-.menu-item-has-children > a::after {
-	content: '❯';
-	margin-left: 0.5em;
-	display: inline-block;
-	font-size: 1.3em;
-	width: 1em;
-	position: absolute;
-	right: 1em;
-	/*bottom: -0.15em;*/
-	transition: transform 0.2s linear
-}
-.expand-me-to-left .menu-item-has-children > a::after {
-	transform: rotate(180deg);
-}
-
-#primary-menu > .menu-item-has-children > a::after {
-	transform: rotate(90deg);
-	right: 0;
-	position: relative;
-	top: 0.15em;
-}
-.main-navigation a:focus-visible {
-	outline: 2px solid var(--white);
-	outline-offset: -4px;
-}
-
-
-.main-navigation a.menu-item-toggle, .main-navigation span.menu-item-toggle {
-	padding: 0;
-	height: 3.5em;
-	width: 2em;
-	position: relative;
-	justify-content: center;
-	align-items: center;
-	display: inline-block;
-}
-
-
-#primary-menu > li::after {
-	display: inline-block;
-	content: '';
-	position: absolute;
-	right: 0;
-	top: calc(0px + 15%);
-	background-color: var(--gray);
-	width: 1px;
-	height: 70%;
-}
-#primary-menu > li.opened::before {
-	content: '';
-	display: block;
-	background-color: var(--white);
-	height: 2px;
-	width: 100%;
-	position: absolute;
-	bottom: -2px;
-	z-index: 200;
-}
-#primary-menu > li.opened::after {
-	display: none;
-}
-.home-button svg {
-	height: 2em;
-	width: auto;
-	transform: translateY(0.5em);
-}
-#primary-menu {
-	justify-content: space-between;
-	width: 100%;
-}
-#primary-menu > li:not(.home-button) > a:first-child {
+/* Keep the main navigation items wide enough for their labels. */
+#primary-menu > li:not(.home-button) > a,
+#primary-menu > li:not(.home-button) > .submenu-toggle {
 	max-width: 100%;
 	min-width: 12em;
 	padding: 0.3em 1em;
 }
 
-/* Small menu. */
-.menu-toggle,
-.main-navigation.toggled ul {
-	display: block;
-}
-.toggled #primary-menu.nav-menu {
-	position: absolute;
-	z-index: 11;
-	background-color: var(--main);
-	width: 100vw;
-}
-.main-navigation.toggled #primary-menu > li::after {
-    display: none;
-}
-.main-navigation.toggled ul li a {
-    font-size: 1.2em;
-}
-.toggled #primary-menu li {
+/* Home icon. */
+.home-button svg {
 	width: auto;
-	height: auto;
+	height: 2em;
+	transform: translateY(0.5em);
 }
 
-.menu-toggle, .menu-toggle:active,
-.menu-toggle:focus-visible,
-.menu-toggle:hover {
-	cursor: pointer;
-	background: transparent;
-	border: none;
-}
-.menu-toggle span {
+/* Separators between the top-level items. */
+#primary-menu > li::after {
+	content: '';
 	display: block;
+	position: absolute;
+	top: 15%;
+	right: 0;
+	width: 1px;
+	height: 70%;
+	background-color: var(--gray);
+}
+
+/*
+ * Visual state of an open top-level item.
+ * Visibility of the submenu is controlled earlier by .is-open > .sub-menu.
+ */
+#primary-menu > .menu-item-has-children.is-open {
+	background-color: var(--text);
+	border-bottom: 2px solid var(--main);
+}
+
+#primary-menu > .menu-item-has-children.is-open > .submenu-toggle {
+	/*color: var(--text);*/
+	text-decoration: underline;
+	outline-offset: 0;
+}
+
+/*
+ * Cover the gap between the open top-level item and its submenu,
+ * so the white area remains visually continuous.
+ */
+#primary-menu > .menu-item-has-children.is-open::before {
+	content: '';
+	display: block;
+	position: absolute;
+	right: 0;
+	bottom: -2px;
+	left: 0;
+	z-index: 200;
+	height: 2px;
+	background-color: var(--white);
+}
+
+/* Hide the separator on an open top-level item. */
+#primary-menu > .menu-item-has-children.is-open::after {
+	display: none;
+}
+
+/* Hover only changes appearance. It never opens a submenu. */
+#primary-menu > li > a:hover,
+#primary-menu > li > .submenu-toggle:hover {
+	text-decoration: underline;
+}
+
+/* Links and buttons inside submenu columns. */
+.primary-menu-container .sub-menu a,
+.primary-menu-container .sub-menu .submenu-toggle {
+	background-color: transparent;
+}
+
+/*
+ * Interactive state inside a submenu.
+ * An open nested button remains highlighted while its submenu is visible.
+ */
+.primary-menu-container .sub-menu a:hover,
+.primary-menu-container .sub-menu a:focus-visible,
+.primary-menu-container .sub-menu .submenu-toggle:hover,
+.primary-menu-container .sub-menu .submenu-toggle:focus-visible,
+.primary-menu-container .sub-menu .menu-item-has-children.is-open > .submenu-toggle {
+	color: var(--white);
+	background-color: var(--main);
+	text-decoration: underline;
+}
+
+/* Focus indicators. */
+.main-navigation a:focus-visible,
+.main-navigation .submenu-toggle:focus-visible {
+	outline: 2px solid var(--white);
+	outline-offset: -4px;
+}
+
+#primary-menu > .menu-item-has-children.is-open > .submenu-toggle:focus-visible {
+	outline-color: var(--accent);
+}
+
+.primary-menu-container .sub-menu a:focus-visible,
+.primary-menu-container .sub-menu .submenu-toggle:focus-visible {
+	outline-color: var(--white);
+	outline-offset: -3px;
+}
+
+/* Submenu direction indicators. */
+.submenu-toggle::after {
+	content: '❯';
+	display: inline-block;
+	width: 1em;
+	margin-left: 0.5em;
+	font-size: 1.3em;
+	vertical-align: center;
+	transition: transform 0.2s linear;
+}
+
+/* Top-level arrows point down. */
+#primary-menu > .menu-item-has-children > .submenu-toggle::after {
+	position: relative;
+	top: 0.15em;
+	transform: rotate(90deg);
+}
+
+/* Arrows in branches opening towards the left point left. */
+.expand-me-to-left .sub-menu .menu-item-has-children > .submenu-toggle::after {
+	transform: rotate(180deg);
+}
+
+/* Backdrop below an open menu branch. */
+#header-inner::before {
+	content: '';
+	display: block;
+	position: absolute;
+	right: 0;
+	left: 0;
+	top: 100%;
+	bottom: auto;
+	z-index: 3;
+	width: 100%;
+	height: var(--menu-backdrop-height, 0px);
+	pointer-events: none;
+	/*border-top: 1px solid var(--gray);*/
+	background-color: var(--text);
+	opacity: 0;
+	border-bottom: 0.5em solid var(--text);
+	box-sizing: content-box;
+	outline: 1px solid var(--gray);
+	outline-offset: -1px;
+	transition: opacity 0.15s linear;
+}
+
+#header-inner:has(#primary-menu .is-open)::before {
+	opacity: 1;
+}
+
+/* Menu fallback when JavaScript is unavailable
+--------------------------------------------- */
+
+.no-js .menu-toggle {
+	display: none;
+}
+
+/* Show the complete navigation in the normal document flow. */
+.no-js .primary-menu-container > #primary-menu {
+	display: block;
+}
+
+.no-js #primary-menu li {
+	min-height: 0;
+}
+
+/* All submenu levels remain visible without JavaScript. */
+.no-js .primary-menu-container .sub-menu {
+	display: block;
+	position: static;
+	width: 100%;
+	min-width: 0;
+	padding-left: 1em;
+	border: 0;
+	background-color: transparent;
+	filter: none;
+}
+
+/* Restore light text because the fallback sits on the dark header. */
+.no-js .primary-menu-container .sub-menu a,
+.no-js .primary-menu-container .sub-menu .submenu-toggle {
+	width: 100%;
+	max-width: none;
+	color: var(--white);
+	white-space: normal;
+}
+
+/* The arrows would suggest an unavailable opening action. */
+.no-js .submenu-toggle::after {
+	display: none;
+}
+
+.no-js #header-inner::before {
+	display: none;
+}
+
+/* Mobile menu toggle
+--------------------------------------------- */
+
+.menu-toggle {
+	position: relative;
+	z-index: 4;
+	margin: 1em;
+	padding: 0;
+	border: 0;
+	background-color: transparent;
+	cursor: pointer;
+}
+
+.menu-toggle:hover,
+.menu-toggle:active {
+	border: 0;
+	background-color: transparent;
+}
+
+.menu-toggle:focus-visible {
+	outline: 2px solid var(--white);
+	outline-offset: 3px;
+}
+
+.menu-toggle span:not(.screen-reader-text) {
+	display: block;
+	position: relative;
+	z-index: 1;
 	width: 2rem;
 	height: 0.3rem;
 	margin-bottom: 0.3rem;
-	position: relative;
-	background: var(--white);
 	border-radius: 0.3rem;
-	z-index: 1;
+	background-color: var(--white);
 	will-change: transform, opacity;
-	transition: transform 0.5s cubic-bezier(0.77, 0.2, 0.05, 1), opacity 0.55s ease;
-}
-button.menu-toggle {
-    background-color: transparent;
-    border-color: transparent;
-	margin: 1em;
-}
-nav#site-navigation { /*dla IOS, Safari */
-    outline: none;
-	width: 100%;
+	transition:
+			transform 0.5s cubic-bezier(0.77, 0.2, 0.05, 1),
+			opacity 0.55s ease;
 }
 
-.toggled .menu-toggle span:first-child {
+.main-navigation.toggled .menu-toggle span:first-child {
 	opacity: 1;
 	transform: rotate(-315deg) translate(0.41rem, 0.41rem);
 }
 
-.toggled .menu-toggle span:nth-child(2) {
+.main-navigation.toggled .menu-toggle span:nth-child(2) {
 	opacity: 0;
-	transform: scale(0.1, 0.1);
+	transform: scale(0.1);
 }
 
-.toggled .menu-toggle span:nth-child(3) {
+.main-navigation.toggled .menu-toggle span:nth-child(3) {
 	transform: rotate(315deg) translate(0.41rem, -0.41rem);
 }
-.toggled .menu-glowne-container {
-    position: absolute;
-    top: 0;
-    left: 0;
-	padding-top:4em;
-    background: var(--accent)e8;
-    z-index: 3;
-    width: 100%;
-    text-align: center;
-    font-size: 1.4em;
-	min-height:10em;
-}
-.toggled.main-navigation ul li.opened > ul {
-	width: 100%;
-	position: relative;
-	height: auto!important;
-}
-.toggled.main-navigation ul ul li.opened > ul {
-	left:0;
-	position:relative;
-	height: auto!important;
-}
-.toggled .home-button .sr-only {
-	clip: unset;
-	clip-path: unset;
-	height: initial;
-	margin: 0 1em;
-	overflow: unset;
-	padding: unset;
-	position: relative !important;
-	width: unset;
-	border: unset;
-}
-.you-can-tap-me-twice {
+
+/* Navigation layout controlled by JavaScript
+--------------------------------------------- */
+
+/* Hide the hamburger in the normal desktop layout. */
+.js .main-navigation:not(.is-compact) .menu-toggle {
 	display: none;
 }
-.toggled .you-can-tap-me-twice {
-	display: block;
-	font-size: 0.8em;
-	font-style: italic;
+
+/* Show the main list horizontally in the normal desktop layout. */
+.js .main-navigation:not(.is-compact)
+.primary-menu-container > #primary-menu {
+	display: flex;
+	width: 100%;
+	flex-wrap: wrap;
+	gap: 0;
+	background-color: transparent;
 }
+
+/* Preserve the optional vertical desktop menu variant. */
+.js .menu-vertical.main-navigation:not(.is-compact)
+.primary-menu-container > #primary-menu {
+	flex-direction: column;
+}
+
+/* Compact navigation
+--------------------------------------------- */
+
+.main-navigation.is-compact.toggled .primary-menu-container {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 3;
+	width: 100%;
+	min-height: 10em;
+	padding-top: 4em;
+	background-color: var(--accent);
+	text-align: center;
+	font-size: 1.4em;
+}
+
+/* The hamburger reveals only the main list. */
+.main-navigation.is-compact.toggled
+.primary-menu-container > #primary-menu {
+	display: block;
+	width: 100%;
+}
+
+.main-navigation.is-compact.toggled #primary-menu > li {
+	width: 100%;
+	min-height: 0;
+	border-top-color: rgba(255, 255, 255, 0.35);
+}
+
+.main-navigation.is-compact.toggled #primary-menu > li::after {
+	display: none;
+}
+
+.main-navigation.is-compact.toggled #primary-menu a,
+.main-navigation.is-compact.toggled #primary-menu .submenu-toggle {
+	width: 100%;
+	max-width: none;
+	min-width: 0;
+	white-space: normal;
+	font-size: 1em;
+}
+
+/*
+ * Submenus remain hidden until their direct parent receives .is-open,
+ * but an open submenu participates in the normal compact layout.
+ */
+.main-navigation.is-compact.toggled .primary-menu-container .sub-menu {
+	position: static;
+	width: 100%;
+	min-width: 0;
+	border-width: 1px 0 0;
+	filter: none;
+}
+
+.main-navigation.is-compact.toggled .primary-menu-container .menu-item-has-children.is-open > .sub-menu {
+	display: block;
+}
+
+/*
+ * Opening direction is irrelevant in the vertical compact layout.
+ */
+.main-navigation.is-compact.toggled .expand-me-to-left .sub-menu {
+	right: auto;
+	left: auto;
+	transform: none;
+}
+
+/* All submenu arrows point down in the vertical layout. */
+.main-navigation.is-compact #primary-menu .menu-item-has-children > .submenu-toggle::after {
+	transform: rotate(90deg);
+}
+
+/* Do not show the desktop backdrop behind the compact panel. */
+#header-inner:has(.main-navigation.is-compact.toggled)::before {
+	display: none;
+}
+
+/* Desktop submenu reveal animation
+--------------------------------------------- */
+
+
+	/*
+	 * Submenu itself must not use clip-path, because it may contain
+	 * another absolutely positioned submenu extending beyond its box.
+	 */
+	.js .main-navigation:not(.is-compact) .primary-menu-container .sub-menu {
+		display: block;
+		visibility: hidden;
+		pointer-events: none;
+		opacity: 0;
+		transition:
+				opacity 140ms linear,
+				visibility 0s linear 220ms;
+	}
+
+	/*
+	 * Animate only the controls inside the submenu.
+	 * This does not clip nested submenu columns.
+	 */
+	.js .main-navigation:not(.is-compact) .primary-menu-container .sub-menu > li > a,
+	.js .main-navigation:not(.is-compact) .primary-menu-container .sub-menu > li > .submenu-toggle {
+		opacity: 0;
+		clip-path: inset(0 0 100% 0);
+		transition:
+				clip-path 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+				opacity 140ms linear;
+		will-change: clip-path, opacity;
+		line-height: 2em;
+	}
+
+	/* Controls in nested columns are revealed from left to right. */
+	.js .main-navigation:not(.is-compact) #primary-menu .sub-menu .sub-menu > li > a,
+	.js .main-navigation:not(.is-compact) #primary-menu .sub-menu .sub-menu > li > .submenu-toggle {
+		clip-path: inset(0 100% 0 0);
+	}
+
+	/* Columns opening towards the left use the opposite direction. */
+	.js .main-navigation:not(.is-compact) #primary-menu > .expand-me-to-left 	.sub-menu 	.sub-menu > li > a,
+	.js .main-navigation:not(.is-compact) #primary-menu > .expand-me-to-left .sub-menu .sub-menu > li > .submenu-toggle {
+		clip-path: inset(0 0 0 100%);
+	}
+
+	/* Make an opened submenu visible. */
+	.js .main-navigation:not(.is-compact) #primary-menu .menu-item-has-children.is-open > .sub-menu {
+		visibility: visible;
+		pointer-events: auto;
+		opacity: 1;
+		transition-delay: 0s;
+	}
+
+	/* Reveal only the direct controls belonging to that submenu. */
+	.js .main-navigation:not(.is-compact) #primary-menu .menu-item-has-children.is-open > .sub-menu > li > 	a,
+	.js .main-navigation:not(.is-compact) #primary-menu .menu-item-has-children.is-open > .sub-menu > li > .submenu-toggle {
+		opacity: 1;
+		clip-path: inset(0);
+		transition-delay: 0s;
+	}
+
+
 /*header */
 .site-top-widgets {
 	padding: 0.5em 1em 0;
@@ -3190,19 +3422,7 @@ div#main-search {
 	#weird-line {
 		display: block;
 	}
-	.menu-toggle {
-		display: none;
-	}
-	.main-navigation ul {
-		display: flex;
-		background-color: transparent;
-		flex-wrap: wrap;
-		width:auto;
-		gap:0;
-	}
-	.menu-vertical.main-navigation ul {
-		flex-direction: column;
-	}
+
 	#crumbs {
 		display: block;
 		margin: 2em auto;

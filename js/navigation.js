@@ -1,295 +1,455 @@
 /**
- * File navigation.js.
+ * Main navigation.
  *
- * Handles toggling the navigation menu for small screens and enables TAB key
- * navigation support for dropdown menus. Accessibility - aria messages
- * when opening/closing
- * Handles dropdown menu closing timeout in case non precise
- * mouse movement - accessibility
+ * Handles:
+ * - the mobile menu toggle;
+ * - opening and closing nested submenus;
+ * - synchronizing aria-expanded;
+ * - closing submenus when focus leaves a branch;
+ * - closing submenus after clicking outside the navigation;
+ * - closing the current submenu with Escape.
  */
 ( function() {
 	const siteNavigation = document.getElementById( 'site-navigation' );
 
-	// Return early if the navigation don't exist.
 	if ( ! siteNavigation ) {
 		return;
 	}
 
-	const button = siteNavigation.getElementsByTagName( 'button' )[ 0 ];
+	const menu = siteNavigation.querySelector( '#primary-menu' );
+	const menuToggle = siteNavigation.querySelector( '.menu-toggle' );
+	const headerInner = document.getElementById( 'header-inner' );
+	const compactMenuMedia = window.matchMedia(
+		'(max-width: 66rem)'
+	);
+	let backdropUpdateFrame = null;
 
-	// Return early if the button don't exist.
-	if ( 'undefined' === typeof button ) {
+	if ( ! menu ) {
+		if ( menuToggle ) {
+			menuToggle.hidden = true;
+		}
+
 		return;
 	}
 
-	const menu = siteNavigation.getElementsByTagName( 'ul' )[ 0 ];
+	menu.classList.add( 'nav-menu' );
 
-	// Hide menu toggle button if menu is empty and return early.
-	if ( 'undefined' === typeof menu ) {
-		button.style.display = 'none';
-		return;
+	const submenuButtons = menu.querySelectorAll( '.submenu-toggle' );
+
+	/**
+	 * Returns the menu item containing a submenu button.
+	 *
+	 * @param {HTMLElement} button Submenu button.
+	 * @return {HTMLElement|null}
+	 */
+	function getMenuItem( button ) {
+		return button.closest( '.menu-item-has-children' );
 	}
 
-	if ( ! menu.classList.contains( 'nav-menu' ) ) {
-		menu.classList.add( 'nav-menu' );
+	/**
+	 * Returns the direct submenu of a menu item.
+	 *
+	 * @param {HTMLElement} menuItem Menu item.
+	 * @return {HTMLElement|null}
+	 */
+	function getSubmenu( menuItem ) {
+		if ( ! menuItem ) {
+			return null;
+		}
+
+		return menuItem.querySelector( ':scope > .sub-menu' );
 	}
 
-	// Toggle the .toggled class and the aria-expanded value each time the button is clicked.
-	button.addEventListener( 'click', function() {
-		siteNavigation.classList.toggle( 'toggled' );
+	/**
+	 * Returns the direct submenu button of a menu item.
+	 *
+	 * @param {HTMLElement} menuItem Menu item.
+	 * @return {HTMLElement|null}
+	 */
+	function getSubmenuButton( menuItem ) {
+		if ( ! menuItem ) {
+			return null;
+		}
 
-		if ( button.getAttribute( 'aria-expanded' ) === 'true' ) {
+		return menuItem.querySelector( ':scope > .submenu-toggle' );
+	}
+
+	/**
+	 * Measures the lowest edge of all currently open submenus
+	 * and stores the required backdrop height in a CSS custom property.
+	 */
+	function updateMenuBackdropHeight() {
+		if ( ! headerInner ) {
+			return;
+		}
+
+		/*
+ 		* The desktop backdrop is not used in the compact layout.
+ 		*/
+		if ( siteNavigation.classList.contains( 'is-compact' ) ) {
+			headerInner.style.setProperty(
+				'--menu-backdrop-height',
+				'0px'
+			);
+
+			return;
+		}
+
+		const headerBottom = headerInner.getBoundingClientRect().bottom;
+		let lowestSubmenuBottom = headerBottom;
+
+		/*
+         * Closed submenus have inert. Only currently open branches
+         * should affect the backdrop height.
+         */
+		const openSubmenus = menu.querySelectorAll(
+			'.sub-menu:not([inert])'
+		);
+
+		for ( const submenu of openSubmenus ) {
+			const submenuRect = submenu.getBoundingClientRect();
+
+			lowestSubmenuBottom = Math.max(
+				lowestSubmenuBottom,
+				submenuRect.bottom
+			);
+		}
+
+		const backdropHeight = Math.max(
+			0,
+			Math.ceil( lowestSubmenuBottom - headerBottom )
+		);
+
+		headerInner.style.setProperty(
+			'--menu-backdrop-height',
+			`${ backdropHeight }px`
+		);
+	}
+	/**
+	 * Schedules one backdrop measurement after the menu state
+	 * and browser layout have been updated.
+	 */
+	function scheduleMenuBackdropUpdate() {
+		if ( ! headerInner ) {
+			return;
+		}
+
+		if ( backdropUpdateFrame !== null ) {
+			cancelAnimationFrame( backdropUpdateFrame );
+		}
+
+		backdropUpdateFrame = requestAnimationFrame( function() {
+			backdropUpdateFrame = null;
+			updateMenuBackdropHeight();
+		} );
+	}
+
+	/**
+	 * Closes a menu item and all nested open menu items.
+	 *
+	 * @param {HTMLElement} menuItem Menu item to close.
+	 */
+	function closeMenuItem( menuItem ) {
+		if ( ! menuItem ) {
+			return;
+		}
+
+		const nestedOpenItems = menuItem.querySelectorAll(
+			'.menu-item-has-children.is-open'
+		);
+
+		for ( const nestedItem of nestedOpenItems ) {
+			const nestedSubmenu = getSubmenu( nestedItem );
+			const nestedButton = getSubmenuButton( nestedItem );
+
+			/*
+             * Disable the submenu immediately for keyboard users
+             * and assistive technologies. CSS may still animate it visually.
+             */
+			if ( nestedSubmenu ) {
+				nestedSubmenu.inert = true;
+			}
+
+			nestedItem.classList.remove( 'is-open' );
+
+			if ( nestedButton ) {
+				nestedButton.setAttribute( 'aria-expanded', 'false' );
+			}
+		}
+
+		const submenu = getSubmenu( menuItem );
+		const button = getSubmenuButton( menuItem );
+
+		if ( submenu ) {
+			submenu.inert = true;
+		}
+
+		menuItem.classList.remove( 'is-open' );
+
+		if ( button ) {
 			button.setAttribute( 'aria-expanded', 'false' );
+		}
+		scheduleMenuBackdropUpdate();
+	}
+
+	/**
+	 * Closes the open siblings of a menu item.
+	 *
+	 * @param {HTMLElement} menuItem Menu item whose siblings should close.
+	 */
+	function closeSiblingItems( menuItem ) {
+		const parentList = menuItem.parentElement;
+
+		if ( ! parentList ) {
+			return;
+		}
+
+		for ( const sibling of parentList.children ) {
+			if (
+				sibling !== menuItem &&
+				sibling.classList.contains( 'is-open' )
+			) {
+				closeMenuItem( sibling );
+			}
+		}
+	}
+
+	/**
+	 * Opens a menu item.
+	 *
+	 * @param {HTMLElement} menuItem Menu item to open.
+	 */
+	function openMenuItem( menuItem ) {
+		const button = getSubmenuButton( menuItem );
+		const submenu = getSubmenu( menuItem );
+
+		if ( ! button || ! submenu ) {
+			return;
+		}
+
+		closeSiblingItems( menuItem );
+
+		/*
+         * Make the submenu available before it becomes visually visible.
+         */
+		submenu.inert = false;
+
+		menuItem.classList.add( 'is-open' );
+		button.setAttribute( 'aria-expanded', 'true' );
+		scheduleMenuBackdropUpdate();
+	}
+
+	/**
+	 * Toggles a menu item.
+	 *
+	 * @param {HTMLElement} menuItem Menu item to toggle.
+	 */
+	function toggleMenuItem( menuItem ) {
+		if ( menuItem.classList.contains( 'is-open' ) ) {
+			closeMenuItem( menuItem );
 		} else {
-			button.setAttribute( 'aria-expanded', 'true' );
+			openMenuItem( menuItem );
+		}
+	}
+
+	/**
+	 * Closes all open submenu branches.
+	 */
+	function closeAllSubmenus() {
+		const openItems = menu.querySelectorAll(
+			'.menu-item-has-children.is-open'
+		);
+
+		for ( const menuItem of openItems ) {
+			closeMenuItem( menuItem );
+		}
+	}
+
+	/**
+	 * Closes the mobile navigation.
+	 */
+	function closeMobileMenu() {
+		siteNavigation.classList.remove( 'toggled' );
+
+		if ( menuToggle ) {
+			menuToggle.setAttribute(
+				'aria-expanded',
+				'false'
+			);
+		}
+	}
+
+	/**
+	 * Returns the current value of the site's own text zoom.
+	 *
+	 * @return {number}
+	 */
+	function getCurrentZoom() {
+		const currentZoom = Number.parseInt(
+			document.body.dataset.currentZoom ?? '0',
+			10
+		);
+
+		return Number.isNaN( currentZoom )
+			? 0
+			: currentZoom;
+	}
+
+	/**
+	 * Switches the navigation between desktop and compact layouts.
+	 */
+	function updateNavigationLayout() {
+		const shouldBeCompact =
+			compactMenuMedia.matches ||
+			getCurrentZoom() >= 4;
+
+		const wasCompact =
+			siteNavigation.classList.contains( 'is-compact' );
+
+		siteNavigation.classList.toggle(
+			'is-compact',
+			shouldBeCompact
+		);
+
+		/*
+         * Close the navigation when switching between layouts.
+         */
+		if ( wasCompact !== shouldBeCompact ) {
+			closeAllSubmenus();
+			closeMobileMenu();
+		}
+
+		scheduleMenuBackdropUpdate();
+	}
+
+	for ( const button of submenuButtons ) {
+		const menuItem = getMenuItem( button );
+		const submenu = getSubmenu( menuItem );
+
+		if ( ! menuItem || ! submenu ) {
+			continue;
+		}
+		submenu.inert = ! menuItem.classList.contains( 'is-open' );
+		/*
+		 * A native button already converts Enter and Space into a click,
+		 * so a separate keydown handler is unnecessary.
+		 */
+		button.addEventListener( 'click', function() {
+			toggleMenuItem( menuItem );
+		} );
+
+		/*
+		 * Close this branch only when focus moves outside the whole li.
+		 * Moving into a nested submenu leaves the parent open.
+		 */
+		menuItem.addEventListener( 'focusout', function( event ) {
+			const nextFocusedElement = event.relatedTarget;
+
+			if (
+				nextFocusedElement &&
+				menuItem.contains( nextFocusedElement )
+			) {
+				return;
+			}
+
+			closeMenuItem( menuItem );
+		} );
+	}
+
+	if ( menuToggle ) {
+		menuToggle.addEventListener( 'click', function() {
+			const isOpen = siteNavigation.classList.toggle( 'toggled' );
+
+			menuToggle.setAttribute(
+				'aria-expanded',
+				isOpen ? 'true' : 'false'
+			);
+
+			if ( ! isOpen ) {
+				closeAllSubmenus();
+			}
+		} );
+	}
+
+	siteNavigation.addEventListener( 'keydown', function( event ) {
+		if ( event.key !== 'Escape' ) {
+			return;
+		}
+
+		const focusedElement = event.target;
+
+		if ( ! ( focusedElement instanceof Element ) ) {
+			return;
+		}
+
+		const currentOpenItem = focusedElement.closest(
+			'.menu-item-has-children.is-open'
+		);
+
+		if ( currentOpenItem ) {
+			event.preventDefault();
+
+			const button = getSubmenuButton( currentOpenItem );
+
+			closeMenuItem( currentOpenItem );
+
+			if ( button ) {
+				button.focus();
+			}
+
+			return;
+		}
+
+		if ( siteNavigation.classList.contains( 'toggled' ) ) {
+			event.preventDefault();
+			closeMobileMenu();
+
+			if ( menuToggle ) {
+				menuToggle.focus();
+			}
 		}
 	} );
 
-	// Remove the .toggled class and set aria-expanded to false when the user clicks outside the navigation.
 	document.addEventListener( 'click', function( event ) {
-		const isClickInside = siteNavigation.contains( event.target );
-
-		if ( ! isClickInside ) {
-			siteNavigation.classList.remove( 'toggled' );
-			button.setAttribute( 'aria-expanded', 'false' );
+		if ( siteNavigation.contains( event.target ) ) {
+			return;
 		}
+
+		closeAllSubmenus();
+		closeMobileMenu();
 	} );
 
-	// Get all the link elements within the menu.
-	const links = menu.getElementsByTagName( 'a' );
+	compactMenuMedia.addEventListener(
+		'change',
+		updateNavigationLayout
+	);
 
-	// Get all the link elements with children within the menu.
-	const linksWithChildren = menu.querySelectorAll( '.menu-item-has-children > a, .page_item_has_children > a' );
-	
-	// Toggle focus each time a menu link is focused or blurred.
-	for ( const link of links ) {
-		link.addEventListener( 'focus', (evt) => {toggleFocus(evt)}, true );
-		link.addEventListener( 'blur', (evt) => {toggleFocus(evt)}, true );
-	}
-	// setting equal height for submenu and its children
-	 const subMenus = document.getElementsByClassName('sub-menu'); //obiekty
-	 for (let i = 0; i < subMenus.length; i++) {
-		 const grandPa = subMenus[i].parentNode.parentNode;
-		 if ( grandPa.id === 'primary-menu' ) {
-			 subMenus[i].classList.add('top-level-sub');
-			 const elemChildren = subMenus[i].querySelectorAll(':scope > li');
-			 let childrenCounter = elemChildren.length;
-			 const elemSubmenus = subMenus[i].querySelectorAll('ul');
-			 for (let j = 0; j < elemSubmenus.length; j++) {
-				 const submenuChildren = elemSubmenus[j].querySelectorAll(':scope > li');
-				 let subChildrenCount = submenuChildren.length;
-				 childrenCounter = (subChildrenCount > childrenCounter) ? subChildrenCount : childrenCounter;
-			 }
-			 const height = childrenCounter * 3.5;
-			 for (let j = 0; j < elemSubmenus.length; j++) {
-				 elemSubmenus[j].dataset.height = height.toString() + 'em';
-			 }
-			 subMenus[i].dataset.height = height.toString() + 'em';
-		 }
-	 }
+	const zoomObserver = new MutationObserver(
+		updateNavigationLayout
+	);
 
-	// Toggle focus each time a menu link with children receive a touch event.
-	// Toggle opened class when menu link with children is activated by keyboard ENTER or SPACE
-	// Add aria-haspopup to links with children
-	for ( const link of linksWithChildren ) {
-		link.addEventListener( 'touchstart', (evt) => { toggleFocus(evt); }, false );
-		link.addEventListener( 'keydown', (evt) => { submenuOpenHandle(evt); }, true);
-		link.addEventListener( 'click', (evt) => { submenuOpenHandle(evt); }, true);
-		link.setAttribute('aria-haspopup', 'true');
-		link.setAttribute('aria-expanded', 'false'); //initial setting
-	}
-	// handle mouseover events for submenus. Subnemu is closed 1sec after mouse leave event.
-	const menuItems = document.querySelectorAll('#primary-menu li.menu-item-has-children');
-	Array.prototype.forEach.call(menuItems, function(elem){
+	zoomObserver.observe( document.body, {
+		attributes: true,
+		attributeFilter: [ 'data-current-zoom' ],
+	} );
 
-		elem.addEventListener("mouseenter", function(event){
-			if ('primary-menu' === this.parentNode.id) return; //top level menu doesn't open on hover
-			let openEl = this;
-			openEl.classList.add("opening");
-			rightOrLeft(openEl);
-			showTheSubmenu(openEl);
-		});
+	window.addEventListener(
+		'resize',
+		scheduleMenuBackdropUpdate
+	);
 
-		elem.addEventListener("mouseleave", function(event){
-			let openEl = event.target;
-			hideTheSubmenu(openEl);
-			setTimeout(function () {
-				if (openEl.classList.contains('opening')) return;
-				openEl.classList.remove("opened");
-			}, 700);
-		});
-	});
+	if ( headerInner && 'ResizeObserver' in window ) {
+		const menuResizeObserver = new ResizeObserver(
+			scheduleMenuBackdropUpdate
+		);
 
-	/**
-	 * Opens dropdown submenu
-	 * @param openEl - list item with children
-	 */
-	function showTheSubmenu( openEl ) {
-		openEl.classList.add("opened");
-		const ulElem = openEl.querySelector('ul');
-		ulElem.style.display = "initial";
-		ulElem.style.overflow = "hidden";
-		setTimeout(function () {
-			ulElem.style.height = ulElem.dataset.height;
-		}, 30);
-		setTimeout(function () {
-			ulElem.style.overflow = "visible";
-			openEl.classList.remove('opening');
-		}, 550);
+		menuResizeObserver.observe( headerInner );
 
-	}
-
-	/**
-	 * Closes submenu with timeout
-	 * Timeout prevents closing if submenu loses hover accidentally for a while
-	 * @param openEl - list item with children
-	 */
-	function hideTheSubmenu( openEl  ) {
-		const ulElem = openEl.querySelector('ul');
-		setTimeout(function () {
-			if ( null === ulElem || openEl.classList.contains('opening') ) return;
-			ulElem.style.overflow = "hidden";
-			ulElem.style.height = "0";
-		}, 300);
-
-		setTimeout(function () {
-			if ( null === ulElem || openEl.classList.contains('opening')) return;
-			ulElem.style.display = "none";
-			ulElem.classList.remove("opened");
-		}, 700);
-	}
-	/**
-	 * Sets or removes .focus class on an element.
-	 */
-	function toggleFocus(evt) {
-		const thisElem = evt.target;
-		let action;
-		if (evt.type === 'focus' || evt.type === 'blur') {
-			let self = thisElem;
-			// Move up through the ancestors of the current link until we hit .nav-menu.
-			while (!self.classList.contains('nav-menu')) {
-				// On li elements toggle the class .focus.
-				if ('li' === self.tagName.toLowerCase()) {
-					let text1 = self.querySelector('a').innerHTML;
-					action = self.classList.toggle('focus');
-					if (self.classList.contains('menu-item-has-children') && action === false) {
-						setTimeout(IsFocusOnExpandedElem, 200);
-					}
-				}
-				self = self.parentNode;
-			}
-		}
-
-		if ( evt.type === 'touchstart' ) {
-			const menuItem = thisElem.parentNode;
-			 evt.preventDefault();
-			for ( const link of menuItem.parentNode.children ) {
-				if ( menuItem !== link ) {
-					link.classList.remove( 'focus' );
-				}
-			}
-			menuItem.classList.toggle( 'focus' );
-			submenuOpenHandle(evt);
-		}
-	}
-	
-	/** Adds or removes "opened" class to list item with children based on key code
-	*  Key selection complies with WAI specification
-	 *
-	 * @param evt - event
-	 */
-	function submenuOpenHandle(evt) {
-		const thisElem = evt.target;
-		const listItem = thisElem.parentNode;
-		const childList = listItem.querySelector('ul');
-
-		if ( evt.type === 'click' && ( thisElem.hash === '' || thisElem.hash === undefined ) ) {
-			if ( thisElem.href  === window.location.href + "#" )	{
-				evt.preventDefault();
-			}
-		}
-		let eventKey = evt.code;
-		let redFlag = false;
-		if (! listItem.classList.contains('opened')) {
-			switch (eventKey) { // handle event when screen reader is off
-				case 'Space':
-				case 'ArrowDown':
-					listItem.classList.add('opening');
-					rightOrLeft(listItem);
-					changeOpenState(thisElem, 'true');
-					redFlag = true;
-					showTheSubmenu(listItem);
-				break;	
-			}
-			if ( (evt.type === 'click' || evt.type === 'touchstart') && evt.code === undefined && redFlag === false) { // handle event when screen reader is on
-				listItem.classList.add('opening');
-				rightOrLeft(listItem);
-				changeOpenState(thisElem, 'true');
-				showTheSubmenu(listItem);
-			}
-
-		} else {
-			switch (eventKey) {// handle event when screen reader is off
-				case 'Space':
-				case 'ArrowUp':
-					changeOpenState(thisElem, 'false');
-					redFlag = true;
-					hideTheSubmenu( listItem );
-					setTimeout(function () {
-						if (listItem.classList.contains('opening')) return;
-						listItem.classList.remove("opened");
-					}, 700);
-				break;
-			}
-			if ((evt.type === 'click' || evt.type === 'touchstart') && evt.code === undefined && redFlag === false) { // handle event when screen reader is on
-				changeOpenState(thisElem, 'false');
-				hideTheSubmenu( listItem );
-				setTimeout(function () {
-					if (listItem.classList.contains('opening')) return;
-					listItem.classList.remove("opened");
-				}, 700);
-			}
-		}
-
-	}
-
-	/**
-	 * Hides submenu when it loses focus
-	 */
-	function IsFocusOnExpandedElem() {
-		const openElements = menu.querySelectorAll( '.opened' );
-		for (const menuItem of openElements) {
-			if (menuItem.classList.contains( 'opened' ) && !menuItem.classList.contains( 'focus' )) {
-				menuItem.classList.remove( 'opened' );
-				changeOpenState( menuItem, false );
-				const childUl = menuItem.querySelector('ul');
-				hideTheSubmenu(childUl);
-			}
+		for ( const submenu of menu.querySelectorAll( '.sub-menu' ) ) {
+			menuResizeObserver.observe( submenu );
 		}
 	}
 
-	/** Just toggles aria-expanded attribute
-	 *
-	 * @param elem
-	 * @param isExpanded
-	 */
-	function changeOpenState(elem, isExpanded) {
-		if (elem.hasAttribute('aria-expanded')) {
-			elem.setAttribute('aria-expanded', isExpanded);
-		}
-	}
+	updateNavigationLayout();
 
-	/**
-	 * Prevents expanding right side menu items offscreen
-	 * @param element - top level menu list item
-	 */
-	function rightOrLeft( element ) {
-		if ( 'primary-menu' === element.parentNode.id ){
-			const viewportWidth = document.documentElement.clientWidth;
-			let elemX = element.getBoundingClientRect().x;
-			if ( viewportWidth / 2 < elemX ) element.classList.add('expand-me-to-left');
-		}
-	}
-
-		
 }() );

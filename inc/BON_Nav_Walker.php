@@ -1,6 +1,30 @@
 <?php
 
 class BON_Nav_Walker extends Walker_Nav_Menu {
+
+	private string $pending_submenu_id = '';
+	private ?array $pending_overview_link = null;
+
+	/**
+	 * Returns the label for the automatic first submenu link.
+	 *
+	 * @param WP_Post $menu_item Menu item object.
+	 * @return string
+	 */
+	private function get_overview_link_label( $menu_item ): string {
+		$label = get_post_meta(
+			(int) $menu_item->ID,
+			'_bon_overview_link_label',
+			true
+		);
+
+		if ( ! is_string( $label ) || '' === trim( $label ) ) {
+			return __( 'General information', 'bon' );
+		}
+
+		return $label;
+	}
+
 	public function start_el( &$output, $data_object, $depth = 0, $args = null, $current_object_id = 0 ) {
 		// function copied from original parent class
 		$menu_item = $data_object;
@@ -13,6 +37,15 @@ class BON_Nav_Walker extends Walker_Nav_Menu {
 		$indent = ( $depth ) ? str_repeat( $t, $depth ) : '';
 
 		$classes   = empty( $menu_item->classes ) ? array() : (array) $menu_item->classes;
+		$has_children = in_array( 'menu-item-has-children', $classes, true );
+		$submenu_id = $has_children
+			? 'submenu-' . $menu_item->ID
+			: '';
+		$menu_item_url = trim( (string) $menu_item->url );
+
+		$has_overview_link = $has_children
+		                     && '' !== $menu_item_url
+		                     && '#' !== $menu_item_url;
 		$classes[] = 'menu-item-' . $menu_item->ID;
 		$args = apply_filters( 'nav_menu_item_args', $args, $menu_item, $depth );
 		$class_names = implode( ' ', apply_filters( 'nav_menu_css_class', array_filter( $classes ), $menu_item, $args, $depth ) );
@@ -46,25 +79,57 @@ class BON_Nav_Walker extends Walker_Nav_Menu {
 		$title = apply_filters( 'the_title', $menu_item->title, $menu_item->ID );
 		$title = apply_filters( 'nav_menu_item_title', $title, $menu_item, $args, $depth );
 
-		$item_output  = $args->before;
-		$item_output .= '<a' . $attributes . '>';
-		$item_output .= $args->link_before . $title . $args->link_after;
-		if (in_array('menu-item-has-children', $data_object->classes) ) {
-			if ( '#' !== $data_object->url ) $item_output .= '<span class="you-can-tap-me-twice" >&nbsp;('. esc_html__( 'double tap to open', 'bon') . ')</span>';
+		$item_output = $args->before;
+
+		if ( $has_children ) {
+			$this->pending_submenu_id = $submenu_id;
+			$this->pending_overview_link = null;
+
+			if ( $has_overview_link ) {
+				$this->pending_overview_link = array(
+					'attributes' => $attributes,
+					'label'      => $this->get_overview_link_label( $menu_item ),
+				);
+			}
+
+			$item_output .= sprintf(
+				'<button type="button" class="submenu-toggle" aria-expanded="false" aria-controls="%s">',
+				esc_attr( $submenu_id )
+			);
+			$item_output .= $args->link_before . $title . $args->link_after;
+			$item_output .= '</button>';
+		} else {
+			$item_output .= '<a' . $attributes . '>';
+			$item_output .= $args->link_before . $title . $args->link_after;
+			$item_output .= '</a>';
 		}
-		$item_output .= '</a>';
+
 		$item_output .= $args->after;
 		$output .= apply_filters( 'walker_nav_menu_start_el', $item_output, $menu_item, $depth, $args );
-		if (in_array('menu-item-has-children', $data_object->classes) ) {
 
-			$button_arrow = '<svg width="100" role="img" aria-label="' . sprintf( esc_html__('Expand %1$s', 'bon' ), $data_object->title ) . '" height="59.17" viewBox="0 0 26.46 15.66" xmlns="http://www.w3.org/2000/svg"><path  d="m12.27 15.26c0.5293 0.5293 1.381 0.5293 1.911 0l11.88-11.88c0.5293-0.5293 0.5293-1.381 0-1.911l-1.075-1.075c-0.5293-0.5293-1.381-0.5293-1.911 0l-9.846 9.846-9.846-9.846c-0.5293-0.5293-1.381-0.5293-1.911-9.1e-7l-1.075 1.075c-0.5293 0.5293-0.5293 1.381 7.6e-7 1.911l10.8 10.8z" /></svg>';
-			if ( '#' === $data_object->url ) {
-				$indicator = '<span class="menu-item-toggle">' . $button_arrow . '</span>';
-				$output .= $indicator;
-			} else {
-				$button = '<a href="#" class="menu-item-toggle">' . $button_arrow . '</a>';
-				$output .= $button;
-			}
+	}
+
+	public function start_lvl( &$output, $depth = 0, $args = null ) {
+		$indent = str_repeat( "\t", $depth );
+
+		$submenu_id = $this->pending_submenu_id;
+		$this->pending_submenu_id = '';
+
+		$id_attribute = $submenu_id !== ''
+			? ' id="' . esc_attr( $submenu_id ) . '"'
+			: '';
+
+		$output .= "\n{$indent}<ul{$id_attribute} class=\"sub-menu\">\n";
+
+		if ( null !== $this->pending_overview_link ) {
+			$overview_link = $this->pending_overview_link;
+			$this->pending_overview_link = null;
+
+			$output .= $indent . "\t<li class=\"menu-item menu-overview-item\">";
+			$output .= '<a' . $overview_link['attributes'] . '>';
+			$output .= esc_html( $overview_link['label'] );
+			$output .= '</a>';
+			$output .= "</li>\n";
 		}
 	}
 }
