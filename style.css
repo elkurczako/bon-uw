@@ -4,7 +4,7 @@ Theme URI: http://bon.uw.edu.pl/
 Author: Krzysztof Busłowicz
 Author URI: https://bon.uw.edu.pl
 Description: Fully Accessible and lightweight, fast theme built for University sites. Supports custom colors and layouts. Supports system color settings (light, dark). Meets WCAG success criteria at top levels. Built with respect of WordPress.org coding standards. Developed and maintained by University of Warsaw, Office for Persons with Disabilities
-Version: 1.4.1
+Version: 1.4.2
 Tested up to: 7.0
 Requires at least: 5.4
 Requires PHP: 7.4
@@ -2791,6 +2791,7 @@ aside .widget {
 	margin-bottom:0.5em;
 }
 .bon-widget-list ul li {
+	position: relative;
 	margin-bottom:0;
 }
 .bon-widget-list li {
@@ -2805,7 +2806,7 @@ aside .widget {
 .bon-widget-list a, .wp-block-categories-list a {
 	display: block;
 	border: 1px solid var(--main);
-	padding: 0.3em 0.5em 0.5em 1em;
+	padding: 0.3em 0.5em 0.5em 1.5em;
 	border-bottom-color: transparent;
 	min-height: 2.5em;
 	line-height: 1.55em;
@@ -2839,6 +2840,7 @@ aside .widget {
 	background-color: var(--accent);
 	color: var(--white);
 	padding-left: 1.5em;
+	position: relative;
 }
 
 .bon-widget-list [aria-current="page"] {

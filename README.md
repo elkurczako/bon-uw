@@ -109,6 +109,9 @@ The theme provides several shortcodes for displaying dynamic content:
 
 ## Changelog
 
+### 1.4.2
+- Fixed minor CSS issues 
+
 ### 1.4.1
 - Fixed issue with submenu items not being accessible when zoomed in browsers or with accessibility tools
 
