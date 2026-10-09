@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: BON-UW\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/bon-uw\n"
-"POT-Creation-Date: 2026-07-28 11:05+0200\n"
-"PO-Revision-Date: 2026-07-28 11:10+0200\n"
+"POT-Creation-Date: 2026-10-09 11:05+0200\n"
+"PO-Revision-Date: 2026-10-09 11:06+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: pl_PL\n"
@@ -893,20 +893,30 @@ msgstr "Zaplanowana osoba"
 msgid "Person updated."
 msgstr "Osoba zaktualizowana."
 
-#: inc/bon_person_post_type.php:124 inc/bon_person_post_type.php:171
+#: inc/bon_person_post_type.php:86
+msgctxt "block title"
+msgid "Person Profile"
+msgstr "Profil Osoby"
+
+#: inc/bon_person_post_type.php:92
+msgctxt "block title"
+msgid "Person"
+msgstr "Osoba"
+
+#: inc/bon_person_post_type.php:130 inc/bon_person_post_type.php:177
 msgid "Team members related to this category"
 msgstr "Członkowie zespołu powiązani z tą kategorią"
 
-#: inc/bon_person_post_type.php:126 inc/bon_theme_functions.php:108
+#: inc/bon_person_post_type.php:132 inc/bon_theme_functions.php:108
 msgid "Sidebar widget title"
 msgstr "Tytuł widżetu w pasku bocznym"
 
-#: inc/bon_person_post_type.php:130 inc/bon_person_post_type.php:175
+#: inc/bon_person_post_type.php:136 inc/bon_person_post_type.php:181
 #: inc/bon_theme_functions.php:126
 msgid "Select Person"
 msgstr "Wybierz osobę"
 
-#: inc/bon_person_post_type.php:163
+#: inc/bon_person_post_type.php:169
 msgid "Team members widget title"
 msgstr "Tytuł widżetu dla członków zespołu"
 
@@ -2150,10 +2160,6 @@ msgstr "https://bon.uw.edu.pl"
 
 #~ msgid "enter Person Email"
 #~ msgstr "wpisz adres e-mail osoby"
-
-#~ msgctxt "block title"
-#~ msgid "Person Profile"
-#~ msgstr "Profil Osoby"
 
 #~ msgctxt "block description"
 #~ msgid "Displays person profile for UW-BON theme"

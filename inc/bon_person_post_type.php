@@ -80,12 +80,18 @@ add_action( 'init', 'register_bon_persons' );
  */
 function bon_person_block_init() {
 	// Person block - available only in Person post type
-	register_block_type( get_template_directory() . '/inc/blocks/person' , array(
-		'api_version' => 3,
-		'render_callback' => 'bon_render_person_content',
+	register_block_type(
+		get_template_directory() . '/inc/blocks/person' , array(
+			'api_version' => 3,
+			'title'           => _x( 'Person Profile', 'block title', 'bon' ),
+			'render_callback' => 'bon_render_person_content',
 	) );
 	// Person inserter block - to select and insert person post type block in posts and pages
-	register_block_type(get_template_directory() . '/inc/blocks/person-inserter');
+	register_block_type(
+		get_template_directory() . '/inc/blocks/person-inserter',array(
+			'title' => _x( 'Person', 'block title', 'bon' ),
+		)
+	);
 
 }
 add_action( 'init', 'bon_person_block_init' );

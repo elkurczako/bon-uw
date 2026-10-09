@@ -109,6 +109,11 @@ The theme provides several shortcodes for displaying dynamic content:
 
 ## Changelog
 
+### 1.4.3
+- Fixed person inserter block compatibility with Gutenberg
+- Fixed blocks translation
+- Compatibility with WordPress 7.1.3
+
 ### 1.4.2
 - Fixed minor CSS issues 
 
