@@ -168,6 +168,7 @@
              */
 			if ( nestedSubmenu ) {
 				nestedSubmenu.inert = true;
+				nestedSubmenu.setAttribute( 'aria-hidden', 'true' );
 			}
 
 			nestedItem.classList.remove( 'is-open' );
@@ -182,6 +183,7 @@
 
 		if ( submenu ) {
 			submenu.inert = true;
+			submenu.setAttribute( 'aria-hidden', 'true' );
 		}
 
 		menuItem.classList.remove( 'is-open' );
@@ -232,6 +234,7 @@
 		/*
          * Make the submenu available before it becomes visually visible.
          */
+		submenu.removeAttribute( 'aria-hidden' );
 		submenu.inert = false;
 
 		menuItem.classList.add( 'is-open' );
@@ -329,7 +332,15 @@
 		if ( ! menuItem || ! submenu ) {
 			continue;
 		}
-		submenu.inert = ! menuItem.classList.contains( 'is-open' );
+		const isOpen = menuItem.classList.contains( 'is-open' );
+
+		submenu.inert = ! isOpen;
+
+		if ( isOpen ) {
+			submenu.removeAttribute( 'aria-hidden' );
+		} else {
+			submenu.setAttribute( 'aria-hidden', 'true' );
+		}
 		/*
 		 * A native button already converts Enter and Space into a click,
 		 * so a separate keydown handler is unnecessary.
@@ -396,6 +407,7 @@
 			if ( button ) {
 				button.focus();
 			}
+			closeMenuItem( currentOpenItem );
 
 			return;
 		}

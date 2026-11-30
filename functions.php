@@ -9,7 +9,7 @@
 
 if ( ! defined( '_S_VERSION' ) ) {
 	// Replace the version number of the theme on each release.
-	define( '_S_VERSION', '1.4.3' );
+	define( '_S_VERSION', '1.4.5' );
 }
 
 
@@ -581,7 +581,7 @@ add_filter( 'excerpt_more', 'bon_excerpt_more' );
  * @return void
  */
 function the_breadcrumb() {
-	$arrow = '<svg style="transform:rotate(-90deg)" width="60" height="60" viewBox="0 0 26.46 15.66" xmlns="http://www.w3.org/2000/svg"><path style="fill:var(--main);" d="m12.27 15.26c0.5293 0.5293 1.381 0.5293 1.911 0l11.88-11.88c0.5293-0.5293 0.5293-1.381 0-1.911l-1.075-1.075c-0.5293-0.5293-1.381-0.5293-1.911 0l-9.846 9.846-9.846-9.846c-0.5293-0.5293-1.381-0.5293-1.911-9.1e-7l-1.075 1.075c-0.5293 0.5293-0.5293 1.381 7.6e-7 1.911l10.8 10.8z" /></svg>';
+	$arrow = '<svg role="image" style="transform:rotate(-90deg)" width="60" height="60" viewBox="0 0 26.46 15.66" xmlns="http://www.w3.org/2000/svg"><path style="fill:var(--main);" d="m12.27 15.26c0.5293 0.5293 1.381 0.5293 1.911 0l11.88-11.88c0.5293-0.5293 0.5293-1.381 0-1.911l-1.075-1.075c-0.5293-0.5293-1.381-0.5293-1.911 0l-9.846 9.846-9.846-9.846c-0.5293-0.5293-1.381-0.5293-1.911-9.1e-7l-1.075 1.075c-0.5293 0.5293-0.5293 1.381 7.6e-7 1.911l10.8 10.8z" /></svg>';
 
 
 	if (!is_front_page()) {
