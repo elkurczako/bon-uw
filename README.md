@@ -109,6 +109,9 @@ The theme provides several shortcodes for displaying dynamic content:
 
 ## Changelog
 
+### 1.4.4
+- Fix for screenreaders when navigating submenus of the main menu with arrows. Previously opened elements were still accessible on closed submenus.
+
 ### 1.4.3
 - Fixed person inserter block compatibility with Gutenberg
 - Fixed blocks translation
