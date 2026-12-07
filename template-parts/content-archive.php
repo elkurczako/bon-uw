@@ -35,7 +35,7 @@ echo'>';
 					$doc = new DOMDocument();
 					@$doc->loadHTML($post->post_content, LIBXML_NOERROR );
 					$tags = $doc->getElementsByTagName('img');
-					echo '<img width="2456" height="1044" src="' . $tags[0]->getAttribute('src') . '" class="attachment-large size-large lazyautosizes lazyloaded" alt="">';
+					echo '<img width="2456" height="1044" src="' . esc_url( $tags[0]->getAttribute('src') ) . '" class="attachment-large size-large lazyautosizes lazyloaded" alt="">';
 				} else {
 					$default_thumbnail_id = get_theme_mod( 'default_thumbnail', 0 );
 					echo wp_get_attachment_image( $default_thumbnail_id, 'large' );

@@ -31,6 +31,8 @@
   function Lightbox(options) {
     this.album = [];
     this.currentImageIndex = void 0;
+    this.isOpen = false;
+    this.preloader = null;
     this.init();
 
     // options
@@ -61,7 +63,7 @@
     If the caption data is user submitted or from some other untrusted source, then set this to true
     to prevent xss and other injection attacks.
      */
-    sanitizeTitle: false
+    sanitizeTitle: true
   };
 
   Lightbox.prototype.option = function(options) {
@@ -208,6 +210,9 @@
   // Show overlay and lightbox. If the image is part of a set, add siblings to album array.
   Lightbox.prototype.start = function($link) {
 
+    if (this.isOpen) {
+      return;
+    }
     var self    = this;
     this.returnNode = $link;
     var $window = $(window);
@@ -255,40 +260,60 @@
     }
 
     // Position Lightbox
-    var top  = $window.scrollTop() + this.options.positionFromTop;
+    this.isOpen = true;
+    var top = $window.scrollTop() + this.options.positionFromTop;
     var left = $window.scrollLeft();
-    this.$lightbox.css({
+
+    this.$lightbox.removeAttr('inert').stop(true, true).css({
       top: top + 'px',
       left: left + 'px'
     }).fadeIn(this.options.fadeDuration);
+
+    this.$lightbox.find('.lb-dataContainer').width(this.$outerContainer.outerWidth());
 
     // Disable scrolling of the page while open
     if (this.options.disableScrolling) {
       $('body').addClass('lb-disable-scrolling');
     }
 
+    this.$background = $('body').children(':not([inert])')
+        .not(this.$lightbox.add(this.$overlay));
+    this.$background.attr('inert', '');
+
+    this.enableKeyboardNav();
     this.changeImage(imageNumber);
+    this.$lightbox[0].focus({ preventScroll: true });
   };
 
   // Hide most UI elements in preparation for the animated resizing of the lightbox.
   Lightbox.prototype.changeImage = function(imageNumber) {
+    if (!this.isOpen || this.preloader) {
+      return;
+    }
+
     var self = this;
-    var filename = this.album[imageNumber].link;
+    var filename = this.album[imageNumber].link || '';
     var filetype = filename.split('.').slice(-1)[0];
-    var $image = this.$lightbox.find('.lb-image');
+    var $image = this.$image;
 
-    // Disable keyboard nav during transitions
-    this.disableKeyboardNav();
+    if (this.$nav[0].contains(document.activeElement)) {
+      this.$lightbox[0].focus({ preventScroll: true });
+    }
 
-    // Show loading state
-    this.$overlay.fadeIn(this.options.fadeDuration);
-    $('.lb-loader').fadeIn('slow');
-    this.$lightbox.find('.lb-image, .lb-nav, .lb-prev, .lb-next, .lb-dataContainer, .lb-numbers, .lb-caption').hide();
+    this.$overlay.stop(true, true).fadeIn(this.options.fadeDuration);
+    this.$lightbox.find('.lb-loader').stop(true, true).fadeIn('slow');
+    this.$lightbox.find('.lb-image, .lb-nav, .lb-prev, .lb-next, .lb-caption')
+        .stop(true, true).hide();
+    this.$lightbox.find('.lb-error, .lb-number').text('');
     this.$outerContainer.addClass('animating');
 
-    // When image to show is preloaded, we send the width and height to sizeContainer()
     var preloader = new Image();
+    this.preloader = preloader;
+    this.currentImageIndex = imageNumber;
     preloader.onload = function() {
+      if (self.preloader !== preloader) {
+        return;
+      }
       var $preloader;
       var imageHeight;
       var imageWidth;
@@ -358,9 +383,23 @@
       self.sizeContainer($image.width(), $image.height());
     };
 
-    // Preload image before showing
-    preloader.src = this.album[imageNumber].link;
-    this.currentImageIndex = imageNumber;
+    preloader.onerror = function() {
+      if (self.preloader !== preloader) {
+        return;
+      }
+
+      self.preloader = null;
+      self.hideLoader();
+      self.$lightbox.find('.lb-error').text('Nie udało się wczytać obrazu.');
+      self.updateNav();
+      self.updateDetails();
+    };
+
+    if (filename) {
+      preloader.src = filename;
+    } else {
+      preloader.onerror();
+    }
   };
 
   // Stretch overlay to fit the viewport
@@ -395,9 +434,6 @@
       self.$lightbox.find('.lb-dataContainer').width(newWidth);
       self.$lightbox.find('.lb-prevLink').height(newHeight);
       self.$lightbox.find('.lb-nextLink').height(newHeight);
-
-      // Set focus on one of the two root nodes so keyboard events are captured.
-      self.$lightbox.focus();
       self.showImage();
     }
 
@@ -413,15 +449,24 @@
     }
   };
 
-  // Display the image and its details and begin preload neighboring images.
+  Lightbox.prototype.hideLoader = function() {
+    var $loader = this.$lightbox.find('.lb-loader');
+
+    if ($loader[0].contains(document.activeElement)) {
+      this.$lightbox[0].focus({ preventScroll: true });
+    }
+
+    $loader.stop(true, true).hide();
+  };
+
   Lightbox.prototype.showImage = function() {
-    this.$lightbox.find('.lb-loader').stop(true).hide();
+    this.preloader = null;
+    this.hideLoader();
     this.$lightbox.find('.lb-image').fadeIn(this.options.imageFadeDuration);
 
     this.updateNav();
     this.updateDetails();
     this.preloadNeighboringImages();
-    this.enableKeyboardNav();
   };
 
   // Display previous and next navigation if appropriate.
@@ -471,17 +516,15 @@
       var $caption = this.$lightbox.find('.lb-caption');
       if (this.options.sanitizeTitle) {
         $caption.text(this.album[this.currentImageIndex].title);
-      } else {
-        $caption.html(this.album[this.currentImageIndex].title);
       }
       $caption.fadeIn('fast');
     }
 
     if (this.album.length > 1 && this.options.showImageNumberLabel) {
       var labelText = this.imageCountLabel(this.currentImageIndex + 1, this.album.length);
-      this.$lightbox.find('.lb-number').text(labelText).fadeIn('fast');
+      this.$lightbox.find('.lb-number').text(labelText);
     } else {
-      this.$lightbox.find('.lb-number').hide();
+      this.$lightbox.find('.lb-number').text('');
     }
 
     this.$outerContainer.removeClass('animating');
@@ -504,32 +547,50 @@
   };
 
   Lightbox.prototype.enableKeyboardNav = function() {
-    this.$lightbox.on('keyup.keyboard', $.proxy(this.keyboardAction, this));
-    this.$overlay.on('keyup.keyboard', $.proxy(this.keyboardAction, this));
+    this.$lightbox.on('keydown.keyboard', $.proxy(this.keyboardAction, this));
   };
 
   Lightbox.prototype.disableKeyboardNav = function() {
     this.$lightbox.off('.keyboard');
-    this.$overlay.off('.keyboard');
   };
 
   Lightbox.prototype.keyboardAction = function(event) {
-    var KEYCODE_ESC        = 27;
-    var KEYCODE_LEFTARROW  = 37;
-    var KEYCODE_RIGHTARROW = 39;
+    if (event.key === 'Tab') {
+      var $controls = this.$lightbox.find('button:enabled:visible, a[href]:visible');
+      var first = $controls[0];
+      var last = $controls[$controls.length - 1];
+      var active = document.activeElement;
 
-    var keycode = event.keyCode;
-    if (keycode === KEYCODE_ESC) {
-      // Prevent bubbling so as to not affect other components on the page.
+      if (!$controls.is(active) || active === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        var target = event.shiftKey ? last : first;
+        if (target) {
+          target.focus();
+        }
+      }
+      return;
+    }
+
+    if (event.key === 'Escape') {
+      event.preventDefault();
       event.stopPropagation();
       this.end();
-    } else if (keycode === KEYCODE_LEFTARROW) {
+      return;
+    }
+
+    if (this.preloader) {
+      return;
+    }
+
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
       if (this.currentImageIndex !== 0) {
         this.changeImage(this.currentImageIndex - 1);
       } else if (this.options.wrapAround && this.album.length > 1) {
         this.changeImage(this.album.length - 1);
       }
-    } else if (keycode === KEYCODE_RIGHTARROW) {
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
       if (this.currentImageIndex !== this.album.length - 1) {
         this.changeImage(this.currentImageIndex + 1);
       } else if (this.options.wrapAround && this.album.length > 1) {
@@ -540,15 +601,30 @@
 
   // Closing time. :-(
   Lightbox.prototype.end = function() {
+    if (!this.isOpen) {
+      return;
+    }
+
+    this.isOpen = false;
     this.disableKeyboardNav();
     $(window).off('resize', this.sizeOverlay);
-    this.$lightbox.fadeOut(this.options.fadeDuration);
-    this.$overlay.fadeOut(this.options.fadeDuration);
+
+    if (this.preloader) {
+      this.preloader.onload = null;
+      this.preloader.onerror = null;
+      this.preloader = null;
+    }
+
+    this.$outerContainer.stop(true).removeClass('animating');
+    this.$lightbox.attr('inert', '').stop(true, true).fadeOut(this.options.fadeDuration);
+    this.$overlay.stop(true, true).fadeOut(this.options.fadeDuration);
 
     if (this.options.disableScrolling) {
       $('body').removeClass('lb-disable-scrolling');
     }
-    this.returnNode.focus();
+
+    this.$background.removeAttr('inert');
+    this.returnNode[0].focus({ preventScroll: true });
   };
 
   return new Lightbox();

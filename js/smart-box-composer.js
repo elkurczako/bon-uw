@@ -51,7 +51,7 @@ function handleBoxLink( tools,boxLink) {
     const cureentBox = currentBoxContainer.querySelector('.smart-box');
     if (boxLink.validity.valid) {
         cureentBox.dataset.boxUrl = boxLink.value;
-        cureentBox.querySelector('.box-link').innerHTML = boxLink.value;
+        cureentBox.querySelector('.box-link').textContent = boxLink.value;
         updateSmartBoxSection();
     }
 }
@@ -228,7 +228,7 @@ async function loadSmartboxSectionPreview() {
             let elemId = insertSmartBox(boxObject.id);
             document.querySelector('#' + elemId + ' .smart-box').dataset.boxId = boxObject.id;
             document.querySelector('#' + elemId + ' .smart-box').dataset.boxUrl = boxObject.link;
-            document.querySelector('#' + elemId + ' .box-link').innerHTML = boxObject.link;
+            document.querySelector('#' + elemId + ' .box-link').textContent = boxObject.link;
             document.querySelector('#' + elemId + ' .smart-box-label').value = boxObject.title;
             getWPAttachmentLinkByID(boxObject.image, elemId );
         }

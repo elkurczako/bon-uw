@@ -56,12 +56,12 @@ echo '<main id="content" tabindex="-1" class="archive-content ' . $content_width
 	    if ( $project_id > 0 ) {
 		    $project = get_post( $project_id );
 	    }
-	    if ( $project ) {
-		    $content_p = $project->post_content;
-		    echo '<div class="project-contents">';
-		    echo $content_p;
-		    echo '</div>';
-	    } // end project logos / info
+	   	if ( $project && 'dodatek' === $project->post_type ) {
+			echo '<div class="project-contents">';
+			echo $project->post_content;;
+			echo '</div>';
+		}
+	     // end project logos / info
 		if ( have_posts() ) :
             the_posts_pagination();
 		endif;

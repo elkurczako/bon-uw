@@ -31,10 +31,9 @@ echo '>';
 		if ( $project_id > 0 ) {
 			$project = get_post( $project_id );
 		}
-		if ( $project ) {
-			$content_p = $project->post_content;
+		if ( $project && 'dodatek' === $project->post_type ) {
 			echo '<div class="project-contents">';
-			echo $content_p;
+			echo $project->post_content;;
 			echo '</div>';
 		} // end Project logotypes / info
 		wp_link_pages(

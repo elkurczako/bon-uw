@@ -79,7 +79,7 @@ $top_items = wp_get_nav_menu_items( 'menu-glowne', $args );
     </script>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="<?php echo $meta_description; ?>">
+    <meta name="description" content="<?php echo esc_html( $meta_description ); ?>">
 	<link rel="profile" href="https://gmpg.org/xfn/11">
 	<?php
 	if (is_singular()) { //Open Graph support for posts and pages

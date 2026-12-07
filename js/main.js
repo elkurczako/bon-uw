@@ -71,7 +71,6 @@ docReady(function(){
     initNews();
     markDocLinks();
     setTimeout(()=>{AddLightboxLinks();},500);
-    lightbox.option({ 'albumLabel': "Obraz %1 z %2" })
 });
 
 /**

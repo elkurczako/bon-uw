@@ -183,6 +183,15 @@ body.lb-disable-scrolling {
   color: #999999;
 }
 
+.lb-data .lb-number:empty {
+  padding-bottom: 0;
+}
+
+.lb-data .lb-error {
+  display: block;
+  color: #fff;
+}
+
 .lb-data .lb-close {
   display: block;
   float: right;

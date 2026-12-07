@@ -10,19 +10,27 @@ function prepare_smart_panel( $atts ) {
 		$atts,
 		"smart_panel"
 	);
-	$smart_panel = $atts['panel_id'];
+	$smart_panel = absint( $atts['panel_id'] );
 	$content_width = '';
-	if (get_theme_mod('home_smart_panel') === $smart_panel) {
-		$layout = bon_section_layout('home_smart_panel_layout');
+	$layout = array( 'content_width' => '' );
 
-		if ( is_front_page() ) $content_width = $layout['content_width'];
+	if ( $smart_panel > 0 && absint( get_theme_mod( 'home_smart_panel' ) ) === $smart_panel ) {
+		$layout = bon_section_layout( 'home_smart_panel_layout' );
+
+		if ( is_front_page() ) {
+			$content_width = $layout['content_width'];
+		}
 	}
 
-	/* Polylang support */
-	if ( get_option('WPLANG') !== get_locale() ) {
-		if ( function_exists( 'pll_get_post' ) ) {
-			$translation = pll_get_post($smart_panel);
-			if ($translation > 0 ) $smart_panel = $translation;
+	if (
+		$smart_panel > 0
+		&& get_option( 'WPLANG' ) !== get_locale()
+		&& function_exists( 'pll_get_post' )
+	) {
+		$translation = absint( pll_get_post( $smart_panel ) );
+
+		if ( $translation > 0 ) {
+			$smart_panel = $translation;
 		}
 	}
 
@@ -31,18 +39,24 @@ function prepare_smart_panel( $atts ) {
 	$panel .= '<p>' . esc_html__('Create at least one Smart Panel section in WordPress Admin, Choose which one to display here in Customize menu. ', 'bon') . '</p>';
 
 	if ( $smart_panel > 0 ) {
-		$configuration = get_the_content(null, false, sanitize_key($smart_panel));
+		$configuration_post = get_post( $smart_panel );
 
-
-		if ( $configuration ) {
-				$configuration = @unserialize( base64_decode($configuration) );
-			if (is_array($configuration)) {
-				$tab_count     = count( $configuration );
-			} else return $panel;
-		} else {
-			$configuration = array( "" => "");
-			$tab_count = 1;
+		if (
+			! $configuration_post
+			|| 'smart_panel' !== $configuration_post->post_type
+			|| 'publish' !== $configuration_post->post_status
+			|| '' !== $configuration_post->post_password
+		) {
+			return $panel;
 		}
+
+		$configuration = bon_get_smart_panel_config( $smart_panel );
+
+		if ( empty( $configuration ) ) {
+			return $panel;
+		}
+
+		$tab_count = count( $configuration );
 		$slider_mode = get_post_meta($smart_panel, 'slider_mode', true);
 		$tab_no = 1;
 
@@ -82,7 +96,7 @@ function prepare_smart_panel( $atts ) {
 			$panel .= '<div class="slides-viewport">';
 			while ( $tab_no <= $tab_count ) {
 				foreach ( $configuration as $tab => $tabpanel ) {
-					$panel_content  = ( isset( $tabpanel['content'] ) ) ? $tabpanel['content'] : "";
+					$panel_content = wp_kses_post( $tabpanel['content'] );
 					$panel_content = wpautop( $panel_content );
 					$panel_content = do_shortcode( $panel_content );
 					$tabpanel_image = ( isset( $tabpanel['image'] ) && $tabpanel['image'] > 0 ) ? wp_get_attachment_image_url( $tabpanel['image'], 'full' ) : "";
@@ -101,7 +115,7 @@ function prepare_smart_panel( $atts ) {
 				while ( $tab_no <= $tab_count ) {
 					foreach ( $configuration as $tab => $tabpanel ) {
 						$current = ( $tab_no <= 1 ) ? 'true' : 'false';
-						$panel   .= '<a href="#slide-' . $tab_no . '-' . $smart_panel . '" id="slide-link-' . $tab_no . '-' . $smart_panel . '" class="slide-nav-link" aria-controls="slide-' . $tab_no . '-' . $smart_panel . '" aria-current="' . $current . '">' . $tab . '</a>';
+						$panel   .= '<a href="#slide-' . $tab_no . '-' . $smart_panel . '" id="slide-link-' . $tab_no . '-' . $smart_panel . '" class="slide-nav-link" aria-controls="slide-' . $tab_no . '-' . $smart_panel . '" aria-current="' . $current . '">' . esc_html( $tab ) . '</a>';
 						$tab_no ++;
 					}
 				}
@@ -115,12 +129,12 @@ function prepare_smart_panel( $atts ) {
 			 */
 			$xcxcx = $layout['content_width'];
 			$panel .= '<div id="tablist-' . $smart_panel . '" class="smart-panel ' . $content_width . ' ' . $xcxcx.'">';
-			$panel .= '<div id="bon-tabs-' . $smart_panel . '" role="tablist" aria-label="' . get_the_title( $smart_panel ) . '" aria-orientation="horizontal">';
+			$panel .= '<div id="bon-tabs-' . $smart_panel . '" role="tablist" aria-label="' . esc_attr( get_the_title( $smart_panel ) ) . '" aria-orientation="horizontal">';
 
 			while ( $tab_no <= $tab_count ) {
 				foreach ( $configuration as $tab => $tabpanel ) {
 					$selected = ( $tab_no <= 1 ) ? 'true' : 'false';
-					$panel    .= '<a href="#tabpanel-' . $tab_no . '-' . $smart_panel . '" id="tab-' . $tab_no . '-' . $smart_panel . '" class="tab" role="tab" aria-controls="tabpanel-' . $tab_no . '-' . $smart_panel . '" aria-selected="' . $selected . '">' . $tab . '</a>';
+					$panel    .= '<a href="#tabpanel-' . $tab_no . '-' . $smart_panel . '" id="tab-' . $tab_no . '-' . $smart_panel . '" class="tab" role="tab" aria-controls="tabpanel-' . $tab_no . '-' . $smart_panel . '" aria-selected="' . $selected . '">' . esc_html ($tab ) . '</a>';
 					$tab_no ++;
 				}
 			}
@@ -128,7 +142,7 @@ function prepare_smart_panel( $atts ) {
 			$tab_no = 1;
 			while ( $tab_no <= $tab_count ) {
 				foreach ( $configuration as $tab => $tabpanel ) {
-					$panel_content  = ( isset( $tabpanel['content'] ) ) ? $tabpanel['content'] : "";
+					$panel_content = wp_kses_post( $tabpanel['content'] );
 					$panel_content = wpautop( $panel_content );
 					$panel_content = do_shortcode( $panel_content );
 					$tabpanel_image = ( isset( $tabpanel['image'] ) && $tabpanel['image'] > 0 ) ? wp_get_attachment_image_url( $tabpanel['image'], 'full' ) : false;

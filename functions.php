@@ -297,8 +297,11 @@ $logo_img = wp_get_attachment_image_url($logo_img_id, 'full');
 	wp_localize_script('accessibility', 'phpStrings', $translation_array);
 	wp_localize_script('schema', 'phpStrings', $translation_array);
 
-	wp_enqueue_style('lightbox2-css', get_template_directory_uri() . '/js/lightbox/css/lightbox.css');
-	wp_enqueue_script('lightbox-js', get_template_directory_uri() . '/js/lightbox/js/lightbox.js');
+	$lightbox_version = '2.11.2-bon.1';
+
+	wp_enqueue_style( 'lightbox2-css',get_template_directory_uri() . '/js/lightbox/css/lightbox.css', array(), $lightbox_version	);
+	wp_enqueue_script( 'lightbox-js', get_template_directory_uri() . '/js/lightbox/js/lightbox.js', array( 'jquery' ), $lightbox_version, true	);
+	wp_add_inline_script( 'lightbox-js', 'window.lightbox.option({ sanitizeTitle: true, albumLabel: "Obraz %1 z %2", fadeDuration: 400, imageFadeDuration: 400 });', 'after' );
 
 }
 add_action( 'wp_enqueue_scripts', 'bon_scripts' );

@@ -113,7 +113,7 @@ function smartbox_composer_html( $post ) {
 				'post_type'         => 'smartbox'
 			));
 			foreach ($found_smartboxes as $smartbox) {
-				echo '<option value="'.$smartboxes[$smartbox->ID].'">' . $smartbox->post_title . '</option>';
+				echo '<option value="'.$found_smartboxes[$smartbox->ID].'">' . $smartbox->post_title . '</option>';
 			}
 			?>
 		</select>
@@ -154,7 +154,7 @@ function smartbox_composer_html( $post ) {
             </span>
         </div>
     </div>
-    <textarea cols="40" rows="5" id="smart_box_section" name="post_content" style="display: none;"><?php echo $json; ?></textarea>
+    <textarea cols="40" rows="5" id="smart_box_section" name="post_content" style="display: none;"><?php echo esc_textarea( $json ); ?></textarea>
 <?php
 }
 

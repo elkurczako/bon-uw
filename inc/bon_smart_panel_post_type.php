@@ -99,17 +99,18 @@ function smartpanel_composer_html( $post ) {
     $moveIco = '<svg width="32.454mm" height="21.573mm" version="1.1" viewBox="0 0 32.454 21.573" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" style="transform: rotate(%ddeg);"><path d="m18.149 21.156c-0.92732-0.72942-0.97603-1.309-0.90938-10.82 0.0607-8.6626 0.0735-8.9107 0.48919-9.4704 0.46688-0.62869 1.5741-1.0123 2.3456-0.81269 0.64926 0.16798 11.359 8.7185 11.942 9.5349 0.54908 0.76804 0.58188 1.5033 0.10076 2.2591-0.30115 0.47309-8.6721 7.3531-11.129 9.147-0.97113 0.70901-2.0643 0.77125-2.8393 0.16165zm6.407-7.1364c2.1152-1.6907 3.8458-3.1485 3.8458-3.2396 0-0.17455-7.6012-6.3136-7.8173-6.3136-0.0691 0-0.12569 2.8411-0.12569 6.3136s0.0566 6.3136 0.12569 6.3136c0.0691 0 1.8563-1.3833 3.9715-3.0741zm-20.126 2.9117c-1.936-0.69317-2.9397-1.5861-3.9453-3.5099-0.38714-0.74059-0.4773-1.2329-0.48377-2.6414-7e-3 -1.5025 0.0658-1.8715 0.5507-2.7936 0.30726-0.58434 0.89443-1.3982 1.3048-1.8086 2.4496-2.4496 6.661-2.4374 9.1249 0.02648 2.4639 2.4639 2.4761 6.6753 0.0265 9.1249-1.7148 1.7148-4.4216 2.3741-6.5778 1.6021zm3.2646-3.1705c2.0926-0.87434 2.6027-3.6177 0.97533-5.2451-1.3211-1.3211-3.2075-1.3211-4.5286 0-2.5186 2.5186 0.26042 6.621 3.5532 5.2451z" fill="#2271b1" stroke-width=".76976"/></svg>';
     $removeIco = '<svg width="32.454mm" height="21.573mm" version="1.1" viewBox="0 0 32.454 21.573" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"><path d="m23.67 3.2691a10.719 10.578 45 0 0-15.047-0.038003 10.719 10.578 45 0 0 0.13666 15.047 10.719 10.578 45 0 0 15.047 0.0877l0.0486-0.04933a10.719 10.578 45 0 0-0.18599-15.048zm-2.2794 2.3028a7.4359 7.3379 45 0 1 0.12862 10.438l-0.03362 0.03435a7.4359 7.3379 45 0 1-10.438-0.061025 7.4359 7.3379 45 0 1-0.095006-10.438 7.4359 7.3379 45 0 1 10.438 0.026675zm-0.81669 0.86784c-0.66006-0.66006-1.8915-0.49097-2.761 0.37856l-1.5855 1.5855-1.5855-1.5855c-0.86953-0.86953-2.1006-1.0383-2.7607-0.3782-0.66006 0.66006-0.4917 1.8915 0.37783 2.761l1.5855 1.5855-1.5855 1.5855c-0.86953 0.86953-1.0383 2.1006-0.3782 2.7607 0.66006 0.66006 1.8915 0.4917 2.761-0.37783l1.5855-1.5855 1.5855 1.5855c0.86953 0.86953 2.101 1.0379 2.761 0.37783 0.66006-0.66006 0.49134-1.8911-0.3782-2.7607l-1.5855-1.5855 1.5855-1.5855c0.86953-0.86953 1.0383-2.1013 0.3782-2.7614z" fill="#b12222" stroke-dashoffset=".37795" stroke-width=".25947"/></svg>';
     $addIco = '<svg width="32.454mm" height="21.573mm" version="1.1" viewBox="0 0 32.454 21.573" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"><path d="m26.805 10.734a10.719 10.578 90 0 0-10.613-10.667 10.719 10.578 90 0 0-10.543 10.736 10.719 10.578 90 0 0 10.578 10.702l0.06925-5.16e-4a10.719 10.578 90 0 0 10.509-10.772zm-3.2401 0.01655a7.3379 7.4359 0 0 1-7.2898 7.4717l-0.04806 5.16e-4a7.3379 7.4359 0 0 1-7.3376-7.4239 7.3379 7.4359 0 0 1 7.3136-7.448 7.3379 7.4359 0 0 1 7.3619 7.3996zm-1.1911 0.03617c0-0.93347-0.99032-1.6847-2.22-1.6846h-2.2422v-2.2422c0-1.2297-0.75116-2.2195-1.6847-2.2195-0.93347 0-1.6852 0.98981-1.6852 2.2195v2.2422h-2.2422c-1.2297 0-2.2195 0.75116-2.2195 1.6847 0 0.93346 0.98981 1.6852 2.2195 1.6852h2.2422v2.2422c0 1.2297 0.75173 2.2195 1.6852 2.2195 0.93347 0 1.6846-0.98978 1.6847-2.2195v-2.2422h2.2422c1.2297 0 2.22-0.75166 2.22-1.6852z" fill="#2271b1" stroke-dashoffset=".37795" stroke-width=".25947"/></svg>';
-	wp_nonce_field( 'bon_security', 'smartpanel_nonce' );
-    $slider_mode = get_post_meta($post->ID, 'slider_mode', true);
-	$configuration = get_the_content($post->ID);
-    if ( $configuration ) {
-        $configuration = unserialize( base64_decode($configuration) );
-//        $configuration = unserialize( $configuration );
-	    $tab_count     = ( is_array($configuration ) ) ? count( $configuration ) : 1;
-    } else {
-        $configuration = array( "" => "");
-	    $tab_count = 1;
-    } ?>
+    wp_nonce_field( 'bon_save_smart_panel_' . $post->ID, 'smartpanel_nonce', false );
+    $slider_mode = get_post_meta( $post->ID, 'slider_mode', true );
+    $configuration = bon_get_smart_panel_config( $post->ID );
+
+    if ( empty( $configuration ) ) {
+        $configuration = array(
+                '' => array( 'content' => '', 'image' => 0 ),
+        );
+    }
+
+    $tab_count = count( $configuration );
+    ?>
         <input type="hidden" name="tab-count" id="tab-count" value="<?php echo $tab_count; ?>">
 	<div id="tab-tool">
         <label for="slider_mode" style="display: inline-flex;flex-direction: column;vertical-align: top;"><?php esc_html_e( 'Slider mode', 'bon' );?>
@@ -142,12 +143,12 @@ function smartpanel_composer_html( $post ) {
     </div>
     <?php
         // standard tab panel only in admin
-        echo '<div id="tablist" role="tablist" class="smart-panel" data-last-tab-no="<?php echo $tab_count; ?>" aria-label="' .  esc_html__( 'Tab List', 'bon' ) . '" aria-orientation="horizontal">';
+        echo '<div id="tablist" role="tablist" class="smart-panel" data-last-tab-no="'. esc_attr( (string) $tab_count ) .'" aria-label="' .  esc_attr__( 'Tab List', 'bon' ) . '" aria-orientation="horizontal">';
             echo '<div id="tab-list">';
             $tab_no = 1;
             while ($tab_no <= $tab_count) {
                 foreach ( $configuration as $tab => $tabpanel ) {
-                    echo '<a href="#" id="tab-'.$tab_no.'" class="tab" role="tab" aria-controls="tabpanel-'.$tab_no.'" aria-selected="false"><input type="text" name="tabtitle-'.$tab_no.'" value="'.$tab.'"></a>';
+                    echo '<a href="#" id="tab-'.$tab_no.'" class="tab" role="tab" aria-controls="tabpanel-'.$tab_no.'" aria-selected="false"><input type="text" name="tabtitle-'.$tab_no.'" value="'.esc_attr( $tab ).'"></a>';
                     $tab_no++;
                 }
             }
@@ -161,7 +162,7 @@ function smartpanel_composer_html( $post ) {
                     $tab_content = (isset($tabpanel['content'])) ? $tabpanel['content'] : '';
                     if (isset($tabpanel['image']) && $tabpanel['image'] !== 0) {
                         $image_ID = $tabpanel['image'];
-                        $image = '<img class="custom_media_image"  alt="'. sprintf(esc_html_x('%1$s image', 'slide or tab image' ,'bon'), $tab_title.' '.$tab_no ).'" src="'.wp_get_attachment_image_url($image_ID, 'full').'" />';
+                        $image = '<img class="custom_media_image"  alt="'. sprintf(esc_html_x('%1$s image', 'slide or tab image' ,'bon'), $tab_title.' '.$tab_no ).'" src="'.esc_url( wp_get_attachment_image_url($image_ID, 'full') ).'" />';
 	                }
                     echo '<div id="tabpanel-'.$tab_no.'" class="tabpanel" role="tabpanel" aria-labelledby="tab-'.$tab_no.'">';
 	                echo '<p class="tabpanel-image-controls">';
@@ -170,7 +171,7 @@ function smartpanel_composer_html( $post ) {
                     echo '<input type="button" class="button button-secondary taxonomy_media_button" id="panel_media_button-'.$tab_no.'" name="taxonomy_media_button-'.$tab_no.'" value="' . esc_html__('Add Image', 'bon') . '">';
                     echo '<input type="button" class="button button-secondary taxonomy_media_remove" id="panel_media_remove-'.$tab_no.'" name="taxonomy_media_remove-'.$tab_no.'" value="' . esc_html__('Remove Image', 'bon') . '">';
 	                echo '</p><p>';
-                    echo '<textarea id="tabeditor-'.$tab_no.'" name="tabeditor-'.$tab_no.'" cols="40" rows="20">'. $tab_content .'</textarea>';
+                    echo '<textarea id="tabeditor-'.$tab_no.'" name="tabeditor-'.$tab_no.'" cols="40" rows="20">'. esc_textarea( $tab_content ) .'</textarea>';
 	                echo '<span class="panel_image_wrapper" id="panel_image_wrapper-'.$tab_no.'">'.$image.'</span></p>';
                     echo '</div>';
                     $tab_no++;
@@ -183,65 +184,81 @@ function smartpanel_composer_html( $post ) {
 /**
  *  Saving post type smart_panel
  */
-add_action('save_post', 'bon_save_smart_panel');
-function bon_save_smart_panel($post_id) {
+add_action( 'save_post_smart_panel', 'bon_save_smart_panel' );
 
+function bon_save_smart_panel( $post_id ) {
+    if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+        return;
+    }
 
-	if (!isset($_POST['smartpanel_nonce'])) {
-		return $post_id;
-	}
-	$nonce = $_POST['smartpanel_nonce'];
-	if (!wp_verify_nonce($nonce, 'bon_security')) {
-		return $post_id;
-	}
-	/* Nothing to do when autosave occurs      */
-	if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) {
-		return $post_id;
-	}
-	// Checking user priviledges
-	if ('page' == $_POST['post_type']) {
-		if (!current_user_can('edit_page', $post_id)) {
-			return $post_id;
-		}
-	} else {
-		if (!current_user_can('edit_post', $post_id)) {
-			return $post_id;
-		}
-	}
-	/* Sanitizing and saving*/
+    $nonce = $_POST['smartpanel_nonce'] ?? '';
 
-	if (isset ($_POST['tab-count'])) {
-        $tab_list = array();
-        //$tab_count = sanitize_text_field(($_POST['tab-count']));
+    if (
+            ! is_string( $nonce )
+            || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $nonce ) ), 'bon_save_smart_panel_' . $post_id )
+            || ! current_user_can( 'edit_post', $post_id )
+            || ! isset( $_POST['tab-count'] )
+    ) {
+        return;
+    }
 
-	        foreach ( $_POST as $field => $value ) {
-		        if ( strpos( $field, 'tabtitle-' ) === 0 ) {
-			        $tabId = substr( $field , 9 );
-			        if ( isset( $_POST[ 'tabeditor-' . $tabId ] ) ) {
-				        $tab_list[ sanitize_text_field( $value ) ]['content'] = wp_kses_post( $_POST[ 'tabeditor-' . $tabId ] );
-			        }
-                    if ( isset( $_POST[ 'panel_image_id-' . $tabId ] ) ) {
-				        $tab_list[ sanitize_text_field( $value ) ]['image'] = sanitize_key( $_POST[ 'panel_image_id-' . $tabId ] );
-			        } else {
-	                    $tab_list[ sanitize_text_field( $value ) ]['image'] = 0;
-                    }
-		        }
-	        }
+    $tab_list = array();
 
-        $post_content = base64_encode(serialize($tab_list));
-		remove_action('save_post', 'bon_save_smart_panel');
-
-        wp_update_post(array(
-                'ID'            => $post_id,
-                'post_content'  => $post_content,
-        ));
-		add_action('save_post', 'bon_save_smart_panel');
-        if (isset( $_POST['slider_mode'])) {
-            update_post_meta($post_id, 'slider_mode', true);
-        } else {
-	        update_post_meta($post_id, 'slider_mode', false);
+    foreach ( $_POST as $field => $raw_title ) {
+        if ( 0 !== strpos( (string) $field, 'tabtitle-' ) ) {
+            continue;
         }
-	}
+
+        $tab_no = substr( $field, 9 );
+        $raw_html = $_POST[ 'tabeditor-' . $tab_no ] ?? null;
+        $raw_image = $_POST[ 'panel_image_id-' . $tab_no ] ?? '0';
+
+        if ( ! is_string( $raw_title ) || ! is_string( $raw_html ) || ! is_string( $raw_image ) ) {
+            return;
+        }
+
+        $title = sanitize_text_field( wp_unslash( $raw_title ) );
+        $tab_list[ $title ] = array(
+                'content' => wp_kses_post( wp_unslash( $raw_html ) ),
+                'image'   => absint( $raw_image ),
+        );
+    }
+
+    if ( empty( $tab_list ) ) {
+        return;
+    }
+
+    $json = wp_json_encode( $tab_list );
+
+    if ( false === $json ) {
+        return;
+    }
+
+    update_post_meta( $post_id, '_bon_smart_panel_config', wp_slash( $json ) );
+    update_post_meta( $post_id, 'slider_mode', isset( $_POST['slider_mode'] ) );
+}
+
+function bon_get_smart_panel_config( $post_id ) {
+    $json = get_post_meta( $post_id, '_bon_smart_panel_config', true );
+    $tabs = is_string( $json ) ? json_decode( $json, true ) : null;
+
+    if ( ! is_array( $tabs ) ) {
+        return array();
+    }
+
+    foreach ( $tabs as $tab ) {
+        if (
+                ! is_array( $tab )
+                || ! isset( $tab['content'], $tab['image'] )
+                || ! is_string( $tab['content'] )
+                || ! is_int( $tab['image'] )
+                || $tab['image'] < 0
+        ) {
+            return array();
+        }
+    }
+
+    return $tabs;
 }
 
 /**

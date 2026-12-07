@@ -72,7 +72,7 @@ function prepare_latest_posts( $atts = array(), $content = null ) {
 		if (is_front_page() || $latest_args['count'] > 0) {
 			$link        = get_category_link( $cats_arr[0] );
 			$name        = get_category( $cats_arr[0] )->name;
-			$latest_html .= '<a class="button button-primary section-button news-section-button" href="' . $link . '">' . sprintf( esc_html_x( 'All %s', 'Category name from News section - like All News', 'bon' ), $name ) . '</a>';
+			$latest_html .= '<a class="button button-primary section-button news-section-button" href="' . esc_url( $link ) . '">' . sprintf( esc_html_x( 'All %s', 'Category name from News section - like All News', 'bon' ), $name ) . '</a>';
 		}
 		if (count($cats_arr) > 1 ) {
 			$latest_html .= '<div class="slider-nav news-nav" role="navigation" aria-label="' . esc_html__( 'Choose Category', 'bon' ) . '">';
@@ -81,7 +81,7 @@ function prepare_latest_posts( $atts = array(), $content = null ) {
 				$current     = ( $cat === $cats_arr[0] ) ? "true" : "false";
 				$link        = '#cat-' . get_category( $cat )->slug;
 				$name        = get_category( $cat )->name;
-				$latest_html .= '<a class="slide-nav-link" href="' . $link . '" aria-current="' . $current . '" data-category="' . $cat . '">' . sprintf( esc_html_x( '%s', 'Category name for News section categories selector', 'bon' ), $name ) . '</a>';
+				$latest_html .= '<a class="slide-nav-link" href="' . esc_url( $link ) . '" aria-current="' . $current . '" data-category="' . $cat . '">' . sprintf( esc_html_x( '%s', 'Category name for News section categories selector', 'bon' ), $name ) . '</a>';
 			}
 			$latest_html .= '<div><!-- slider/news nav -->';
 		}

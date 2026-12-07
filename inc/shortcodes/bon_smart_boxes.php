@@ -24,27 +24,26 @@ function prepare_smart_boxes( $atts ) {
 		}
 		$section_config = get_post( intval( $box_id ) );
 		if ( $section_config !== null ) {
-			$smart_boxes_section = '<div class="smart-box-section ' . $atts['width'] . '"><h2 class="section-title">' . $section_config->post_title . '</h2>';
+			$smart_boxes_section = '<div class="smart-box-section ' . $atts['width'] . '"><h2 class="section-title">' . esc_html( $section_config->post_title ) . '</h2>';
 			$smart_box_array     = json_decode( $section_config->post_content );
 			if ( 0 < count( $smart_box_array ) ) {
 				$counter = 0;
 				foreach ( $smart_box_array as $box ) {
 					$counter++;
-					$mimeType = mime_content_type( get_attached_file( $box->image ) );
-					if ( preg_match("/SVG/i", $mimeType) ) {
-						$svg_file = file_get_contents(get_attached_file( $box->image ));
-						$find_string = '<svg';
-						$position = strpos($svg_file, $find_string);
+					$image_id = absint( $box->image ?? 0 );
+					$is_svg = $image_id > 0 && 'image/svg+xml' === get_post_mime_type( $image_id );
 
-						$box_image = substr($svg_file, $position);
-						$box_image = substr_replace($box_image, '<svg role="presentation"', 0, 5);
-					} else {
-						$box_image = wp_get_attachment_image( $box->image, 'medium' );
-					}
+					$image_attrs = $is_svg
+						? array( 'class' => 'attachment-medium size-medium style-svg', 'alt' => '' )
+						: array();
 
-					$smart_boxes_section .= '<a class="smart-box" href="' . $box->link . '">';
+					$box_image = $image_id > 0
+						? wp_get_attachment_image( $image_id, 'medium', false, $image_attrs )
+						: '';
+
+					$smart_boxes_section .= '<a class="smart-box" href="' . esc_url( $box->link ?? '' ) . '">';
 					$smart_boxes_section .= '<div class="smart-box-image">' . $box_image . '</div>';
-					$smart_boxes_section .= '<div class="smart-box-title"><span id="box-title-' . $counter . '">' . $box->title . '</span></div>';
+					$smart_boxes_section .= '<div class="smart-box-title"><span id="box-title-' . $counter . '">' . esc_html( $box->title ) . '</span></div>';
 					$smart_boxes_section .= '</a>';
 				}
 			}

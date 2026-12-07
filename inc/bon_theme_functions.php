@@ -160,6 +160,7 @@ function bon_post_event_metabox_html($post) {
         }
         $e_start = get_post_meta($post->ID, 'e_start', true);
     }
+    wp_nonce_field( 'bon_save_event_' . $post->ID, 'bon_event_nonce', false );
     echo '<details><summary style="font-size: 1.2em;"><strong>' . esc_html__( 'Information about Events functionality', 'bon') . '</strong> – ' . esc_html__( 'Click to learn more', 'bon') . '</summary>';
 	echo '<p>' . esc_html__( 'Events are just normal WordPress posts, but their behavior differs from other posts. They are displayed for a chosen number of days and then automatically trashed at the end of the day set as the "Event Date".', 'bon');
     echo '<p>' . sprintf(esc_html__( 'To set up an Event properly, one must set the "Event\' Date". It has to be today, or in the future. The post will be displayed like other "normal" posts until that date. If the "Event\' Date" is set further from now than the number of displaying days (which is now %s) the post will be scheduled and published on the calculated date, so it will be visible in your site only for chosen number of days. You can change %s, or you can set the start date for selected post. Just remember, that changing global setting doesn\'t affect already saved posts. To change their display dates, you have to edit and save them again (even without changing anything).' , 'bon') ,  $e_days , $option_link);
@@ -225,6 +226,15 @@ function bon_save_post( $post_id , $post ) {
     }
 
     if ( 'post' === $post->post_type ) {
+        $nonce = sanitize_text_field( wp_unslash( $_POST['bon_event_nonce'] ?? '' ) );
+
+        if (
+                ! wp_verify_nonce( $nonce, 'bon_save_event_' . $post_id )
+                || ! current_user_can( 'edit_post', $post_id )
+                || ! current_user_can( 'publish_posts' )
+        ) {
+            return;
+        }
         if ( isset( $_POST['bon_event_enabled'] ) ) {
 	        $global_start_time = true;
             update_post_meta( $post_id, 'event_post', sanitize_text_field( $_POST['bon_event_enabled'] ) ) ;
