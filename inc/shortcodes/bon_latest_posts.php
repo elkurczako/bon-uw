@@ -81,7 +81,7 @@ function prepare_latest_posts( $atts = array(), $content = null ) {
 				$current     = ( $cat === $cats_arr[0] ) ? "true" : "false";
 				$link        = '#cat-' . get_category( $cat )->slug;
 				$name        = get_category( $cat )->name;
-				$latest_html .= '<a class="slide-nav-link" href="' . esc_url( $link ) . '" aria-current="' . $current . '" data-category="' . $cat . '">' . sprintf( esc_html_x( '%s', 'Category name for News section categories selector', 'bon' ), $name ) . '</a>';
+				$latest_html .= '<a class="slide-nav-link" href="' . esc_url( $link ) . '" aria-current="' . $current . '" data-category="' . esc_attr( $cat ) . '">' . sprintf( esc_html_x( '%s', 'Category name for News section categories selector', 'bon' ), $name ) . '</a>';
 			}
 			$latest_html .= '<div><!-- slider/news nav -->';
 		}

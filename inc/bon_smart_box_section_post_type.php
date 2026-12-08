@@ -60,7 +60,7 @@ function register_bon_smart_box_section() {
 		"show_in_nav_menus" => false,
 		"delete_with_user" => false,
 		"exclude_from_search" => true,
-		"capability_type" => "post",
+		"capability_type" => "page",
 		"map_meta_cap" => true,
 		"hierarchical" => false,
 		"can_export" => true,
@@ -104,23 +104,23 @@ function smartbox_composer_html( $post ) {
 		<button type="button" id="add-new-smartbox" class="button action">
 			<?php esc_html_e('Add new Smart-Box', 'bon'); ?>
 		</button>
-        <!-- Not implemented yet -->
-		<select id="smartbox-selector" style="display: none;" >
-			<option value="">--<?php esc_html_e('Choose existing Smart-Box', 'bon'); ?>--</option>
-			<?php
-			$found_smartboxes = get_posts(array(
-				'posts_per_page'    => -1,
-				'post_type'         => 'smartbox'
-			));
-			foreach ($found_smartboxes as $smartbox) {
-				echo '<option value="'.$found_smartboxes[$smartbox->ID].'">' . $smartbox->post_title . '</option>';
-			}
-			?>
-		</select>
-		<button type="button" id="add-existing-smartbox" class="button action" style="display: none"; disabled>
-			<?php esc_html_e('Add selected Smart-Box', 'bon'); ?>
-		</button>
-        <!-- End Not implemented yet -->
+<!--        <!-- Not implemented yet -->-->
+<!--		<select id="smartbox-selector" style="display: none;" >-->
+<!--			<option value="">----><?php //esc_html_e('Choose existing Smart-Box', 'bon'); ?><!----</option>-->
+<!--			--><?php
+//			$found_smartboxes = get_posts(array(
+//				'posts_per_page'    => -1,
+//				'post_type'         => 'smartbox'
+//			));
+//			foreach ($found_smartboxes as $smartbox) {
+//				echo '<option value="'.$found_smartboxes[$smartbox->ID].'">' . $smartbox->post_title . '</option>';
+//			}
+//			?>
+<!--		</select>-->
+<!--		<button type="button" id="add-existing-smartbox" class="button action" style="display: none"; disabled>-->
+<!--			--><?php //esc_html_e('Add selected Smart-Box', 'bon'); ?>
+<!--		</button>-->
+<!--        <!-- End Not implemented yet -->-->
         <span class="tabpanel-info"><?php esc_html_e( 'Shortcode for this Smart Boxes (click to copy to clipboard)', 'bon' );?>:
             <button type="button" style="width: unset;" onclick="(() => {
                     const button = this;

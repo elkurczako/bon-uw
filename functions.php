@@ -9,7 +9,7 @@
 
 if ( ! defined( '_S_VERSION' ) ) {
 	// Replace the version number of the theme on each release.
-	define( '_S_VERSION', '1.4.5' );
+	define( '_S_VERSION', '1.4.6' );
 }
 
 
@@ -279,6 +279,7 @@ $logo_img = wp_get_attachment_image_url($logo_img_id, 'full');
             'homeUrl'       => home_url(),
             'organization'  => $organization,
 			'siteLogo'      => $logo_img,
+            'smartBoxMediaNonce' => wp_create_nonce( 'bon_smartbox_media' ),
     );
 
 	wp_enqueue_style( 'bon-style', get_stylesheet_uri(), array(), _S_VERSION );
@@ -297,7 +298,7 @@ $logo_img = wp_get_attachment_image_url($logo_img_id, 'full');
 	wp_localize_script('accessibility', 'phpStrings', $translation_array);
 	wp_localize_script('schema', 'phpStrings', $translation_array);
 
-	$lightbox_version = '2.11.2-bon.1';
+	$lightbox_version = '2.11.2-bon.2';
 
 	wp_enqueue_style( 'lightbox2-css',get_template_directory_uri() . '/js/lightbox/css/lightbox.css', array(), $lightbox_version	);
 	wp_enqueue_script( 'lightbox-js', get_template_directory_uri() . '/js/lightbox/js/lightbox.js', array( 'jquery' ), $lightbox_version, true	);
@@ -529,10 +530,10 @@ require get_template_directory() . '/inc/shortcodes/bon_smart_panels.php'; // sm
  */
 if ( is_admin() ) require get_template_directory() . '/inc/bon_theme_functions.php';
 
-/**
- *  Contact Form 7 fix for enum validation in CF7 version over 5.9
- */
-remove_action( 'wpcf7_swv_create_schema', 'wpcf7_swv_add_select_enum_rules', 20, 2 );
+///**
+// *  Contact Form 7 fix for enum validation in CF7 version over 5.9
+// */
+//remove_action( 'wpcf7_swv_create_schema', 'wpcf7_swv_add_select_enum_rules', 20, 2 );
 
 /**
  * Polylang - enabling translations for non-public Custom Post Types
@@ -791,12 +792,33 @@ function bon_trim_words($string, $maxword, $more = '...' ,  $maxchar = -1)
  * @return void
  */
 function bon_get_attachment_link() {
-	if ( isset( $_POST['attachmentID']) ) {
-		$data = array();
-		$attachment_link = wp_get_attachment_image_url( intval(sanitize_text_field( $_POST['attachmentID'] )), 'full'  );
-		$data['link'] = $attachment_link;
-		wp_send_json_success( $data , 200 );
+	$nonce = $_POST['nonce'] ?? '';
+
+	if (
+		! current_user_can( 'edit_pages' )
+		|| ! is_string( $nonce )
+		|| ! wp_verify_nonce( sanitize_text_field( wp_unslash( $nonce ) ), 'bon_smartbox_media' )
+	) {
+		wp_send_json_error( null, 403 );
 	}
+
+	$raw_id = $_POST['attachmentID'] ?? '';
+	$attachment_id = is_string( $raw_id ) ? absint( $raw_id ) : 0;
+
+	if ( $attachment_id < 1 || 'attachment' !== get_post_type( $attachment_id ) ) {
+		wp_send_json_error( null, 404 );
+	}
+
+	if ( ! current_user_can( 'read_post', $attachment_id ) ) {
+		wp_send_json_error( null, 403 );
+	}
+
+	$link = wp_get_attachment_image_url( $attachment_id, 'full' );
+	if ( ! $link ) {
+		wp_send_json_error( null, 404 );
+	}
+
+	wp_send_json_success( array( 'link' => $link ) );
 }
 
 /** Replaces canonical URL with the one stored in post meta if applicable
@@ -894,9 +916,11 @@ function bon_events_cleanup() {
 		'posts_per_page' => -1,
 		'post_status' => 'publish',
 		'meta_query' => array(
+			array(
 			'key' => 'event_post',
 			'value' => '1',
 			'compare' => '='
+			),
 		),
 	);
 
@@ -905,6 +929,9 @@ function bon_events_cleanup() {
 		$draft_expired = ( get_option( 'event_expiring', '0' ) === '1' );
 		while ( $events->have_posts() ) {
 			$events->the_post();
+			if ( 1 !== get_post_meta( $post->ID, 'event_post', true ) ) {
+				continue;
+			}
 			$e_date = new DateTimeImmutable(get_post_meta( $post->ID, 'e_date', true));
 			if ( $e_date < $now ) {
 				if ( $draft_expired ) {

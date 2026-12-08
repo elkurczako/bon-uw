@@ -102,18 +102,35 @@
 
     var self = this;
 
-    // The two root notes generated, #lightboxOverlay and #lightbox are given
-    // tabindex attrs so they are focusable. We attach our keyboard event
-    // listeners to these two elements, and not the document. Clicking anywhere
-    // while Lightbox is opened will keep the focus on or inside one of these
-    // two elements.
-    //
-    // We do this so we can prevent propogation of the Esc keypress when
-    // Lightbox is open. This prevents it from intefering with other components
-    // on the page below.
-    //
-    // Github issue: https://github.com/lokesh/lightbox2/issues/663
-    $('<div id="lightboxOverlay" tabindex="-1" class="lightboxOverlay"></div><div id="lightbox" tabindex="-1" class="lightbox"><div class="lb-outerContainer"><div class="lb-container"><img class="lb-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" alt=""/><div class="lb-nav"><button type="button" class="lb-prev" aria-label="Poprzedni obraz"></button><button type="button" class="lb-next" aria-label="Następny obraz"></button></div><div class="lb-loader"><button type="button" class="lb-cancel"></button></div></div></div><div class="lb-dataContainer"><div class="lb-data"><div class="lb-details"><span class="lb-caption"></span><span class="lb-number"></span></div><div class="lb-closeContainer"><button type="button" class="lb-close"><span class="screen-reader-text">Zamknij podgląd obrazu</span></button></div></div></div></div>').appendTo($('body'));
+    $(`
+      <div id="lightboxOverlay" class="lightboxOverlay" aria-hidden="true"></div>
+      <div id="lightbox" tabindex="-1" class="lightbox" role="dialog" aria-modal="true" aria-label="Podgląd obrazu">
+        <div class="lb-outerContainer">
+          <div class="lb-container">
+            <img class="lb-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" alt="">
+            <div class="lb-nav">
+              <button type="button" class="lb-prev" aria-label="Poprzedni obraz"></button>
+              <button type="button" class="lb-next" aria-label="Następny obraz"></button>
+            </div>
+            <div class="lb-loader">
+              <button type="button" class="lb-cancel" aria-label="Anuluj wczytywanie obrazu"></button>
+            </div>
+          </div>
+        </div>
+        <div class="lb-dataContainer">
+          <div class="lb-data">
+            <div class="lb-details">
+              <span class="lb-error" role="status" aria-atomic="true"></span>
+              <span class="lb-caption"></span>
+              <span class="lb-number" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <div class="lb-closeContainer">
+              <button type="button" class="lb-close"><span class="screen-reader-text">Zamknij podgląd obrazu</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `).appendTo($('body'));
 
     // Cache jQuery objects
     this.$lightbox       = $('#lightbox');
@@ -231,33 +248,27 @@
       });
     }
 
-    // Support both data-lightbox attribute and rel attribute implementations
+    // Compare group names as attribute values.
     var dataLightboxValue = $link.attr('data-lightbox');
-    var $links;
+    var relValue = $link.attr('rel');
+    var $links = $link;
 
     if (dataLightboxValue) {
-      $links = $($link.prop('tagName') + '[data-lightbox="' + dataLightboxValue + '"]');
-      for (var i = 0; i < $links.length; i = ++i) {
-        addToAlbum($($links[i]));
-        if ($links[i] === $link[0]) {
-          imageNumber = i;
-        }
-      }
-    } else {
-      if ($link.attr('rel') === 'lightbox') {
-        // If image is not part of a set
-        addToAlbum($link);
-      } else {
-        // If image is part of a set
-        $links = $($link.prop('tagName') + '[rel="' + $link.attr('rel') + '"]');
-        for (var j = 0; j < $links.length; j = ++j) {
-          addToAlbum($($links[j]));
-          if ($links[j] === $link[0]) {
-            imageNumber = j;
-          }
-        }
-      }
+      $links = $($link.prop('tagName')).filter(function() {
+        return $(this).attr('data-lightbox') === dataLightboxValue;
+      });
+    } else if (relValue && relValue.indexOf('lightbox') === 0 && relValue !== 'lightbox') {
+      $links = $($link.prop('tagName')).filter(function() {
+        return $(this).attr('rel') === relValue;
+      });
     }
+
+    $links.each(function(index) {
+      addToAlbum($(this));
+      if (this === $link[0]) {
+        imageNumber = index;
+      }
+    });
 
     // Position Lightbox
     this.isOpen = true;

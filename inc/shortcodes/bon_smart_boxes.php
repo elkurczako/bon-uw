@@ -23,10 +23,23 @@ function prepare_smart_boxes( $atts ) {
 			}
 		}
 		$section_config = get_post( intval( $box_id ) );
-		if ( $section_config !== null ) {
-			$smart_boxes_section = '<div class="smart-box-section ' . $atts['width'] . '"><h2 class="section-title">' . esc_html( $section_config->post_title ) . '</h2>';
-			$smart_box_array     = json_decode( $section_config->post_content );
-			if ( 0 < count( $smart_box_array ) ) {
+
+		if (
+			$section_config
+			&& 'smartbox_section' === $section_config->post_type
+			&& 'publish' === $section_config->post_status
+			&& '' === $section_config->post_password
+		) {
+			$smart_box_array = json_decode( $section_config->post_content );
+
+			if ( ! is_array( $smart_box_array ) ) {
+				return $smart_boxes_section;
+			}
+
+			$smart_boxes_section = '<div class="smart-box-section ' . esc_attr( $atts['width'] ) . '">'
+			                       . '<h2 class="section-title">' . esc_html( $section_config->post_title ) . '</h2>';
+
+			if ( ! empty( $smart_box_array ) ) {
 				$counter = 0;
 				foreach ( $smart_box_array as $box ) {
 					$counter++;

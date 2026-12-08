@@ -23,11 +23,11 @@ function smartBoxesEditorInit() {
         tempnode.remove();
 
         const addNewButton = document.getElementById('add-new-smartbox');
-        const addExistingButton = document.getElementById('add-existing-smartbox');
-        const smartBoxSelector = document.getElementById('smartbox-selector');
+        // const addExistingButton = document.getElementById('add-existing-smartbox');
+        // const smartBoxSelector = document.getElementById('smartbox-selector');
         addNewButton.addEventListener('click', () => {insertSmartBox(0); }) ;
-        addExistingButton.addEventListener('click', addSelectedSmartBox);
-        smartBoxSelector.addEventListener('change', enableAddExisting);
+        // addExistingButton.addEventListener('click', addSelectedSmartBox);
+        // smartBoxSelector.addEventListener('change', enableAddExisting);
 
         //loading existing smartboxes
         loadSmartboxSectionPreview();
@@ -69,19 +69,19 @@ function incrementBoxNum() {
     let boxNum = parseInt(composer.dataset.nextBoxNum);
     composer.dataset.nextBoxNum = String(boxNum + 1);
 }
-function  addSelectedSmartBox() {
-        const selectedSmartBox = document.getElementById('smartbox-selector').value;
-        insertSmartBox(selectedSmartBox);
-}
+// function  addSelectedSmartBox() {
+//         const selectedSmartBox = document.getElementById('smartbox-selector').value;
+//         insertSmartBox(selectedSmartBox);
+// }
 
-function enableAddExisting() {
-    const addExistingButton = smartBoxEditor.getElementById('add-existing-smartbox');
-    if (this.value !== '') {
-        addExistingButton.removeAttribute('disabled');
-    } else {
-        addExistingButton.setAttribute('disabled');
-    }
-}
+// function enableAddExisting() {
+//     const addExistingButton = smartBoxEditor.getElementById('add-existing-smartbox');
+//     if (this.value !== '') {
+//         addExistingButton.removeAttribute('disabled');
+//     } else {
+//         addExistingButton.setAttribute('disabled');
+//     }
+// }
 
 function insertSmartBox( smartBoxID = 0 ) {
     const   composer = document.getElementById('smart-boxes-composer'),
@@ -169,6 +169,14 @@ function startBoxEdition(boxNode) {
 
 }
 
+function setSmartBoxImage(imageContainer, url, attachmentID) {
+    const image = document.createElement('img');
+    image.src = url;
+    image.alt = '';
+    imageContainer.dataset.attachmentId = String(attachmentID);
+    imageContainer.replaceChildren(image);
+}
+
 function manageBoxMedia(evt) {
     const   tools = document.getElementById('composer-tools'),
             imageContainer = tools.parentNode.querySelector('.smart-box-image');
@@ -183,14 +191,13 @@ function manageBoxMedia(evt) {
         });
         frame.on( 'select', function() {
             let attachment = frame.state().get('selection').first().toJSON();
-            imageContainer.innerHTML = '';
-            imageContainer.innerHTML = '<img src="'+attachment.url+'" alt="" data-attachment-id="' + attachment.id + '"/>';
+            setSmartBoxImage(imageContainer, attachment.url, attachment.id);
             updateSmartBoxSection();
         });
         frame.open();
     } else if ('box_media_remove' === evt.target.id) {
         const imageIcon = '<svg width="52.917mm" height="52.917mm" version="1.1" viewBox="0 0 52.917 52.917" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-85.565 -71.572)"><path d="m88.48 124.07c-1.1116-0.47858-2.2596-1.8506-2.6192-3.1304-0.39516-1.4063-0.39516-44.4 0-45.806 0.36865-1.312 1.5217-2.6635 2.6807-3.1422 1.403-0.5794 45.994-0.55335 47.13 0.02753 1.0909 0.55756 2.1706 1.8958 2.5131 3.1146 0.39516 1.4063 0.39516 44.4 0 45.806-0.36865 1.312-1.5217 2.6635-2.6807 3.1422-1.3233 0.54649-45.753 0.53542-47.024-0.0117zm42.997-8.2376c0.24075-0.28673-0.74387-1.7335-4.4485-6.5364-2.6167-3.3925-4.902-6.2592-5.0784-6.3704-0.17637-0.11121-0.72207-0.20409-1.2127-0.20641-0.68876-3e-3 -1.1676 0.27214-2.1018 1.2087-1.63 1.6342-3.0922 2.0403-4.7449 1.3177-1.0704-0.46798-1.5456-1.0581-4.7742-5.9286-2.4848-3.7485-3.7411-5.4089-4.0922-5.4089-0.67382 0-0.65432-0.03162-7.1095 11.539-4.1161 7.3776-5.5381 10.157-5.3261 10.409 0.44033 0.5244 38.447 0.50125 38.888-0.0237zm-5.6708-23.147c4.0556-1.6746 5.3505-7.188 2.4369-10.376-2.6567-2.9065-6.5659-3.1929-9.4409-0.69155-1.6372 1.4244-2.3101 2.8696-2.318 4.9787-0.0178 4.7422 4.8626 7.9297 9.3219 6.0884z" fill="#e6e6e6" stroke-width="1.0463"/></g></svg>\n';
-        imageContainer.innerHTML = imageIcon;
+        delete imageContainer.dataset.attachmentId;
         updateSmartBoxSection();
     }
 }
@@ -205,7 +212,7 @@ function updateSmartBoxSection() {
             let title = smartBoxes[i].querySelector('.smart-box-label').value;
             let boxId = smartBoxes[i].dataset.boxId;
             let link = smartBoxes[i].dataset.boxUrl;
-            let image = ( smartBoxes[i].querySelector('img') !== null) ? smartBoxes[i].querySelector('img').dataset.attachmentId : 0;
+            const image = smartBoxes[i].querySelector('.smart-box-image').dataset.attachmentId || 0;
             jsonResult.push(
                 {
                     "id" : boxId,
@@ -218,6 +225,7 @@ function updateSmartBoxSection() {
         sectionData.value = JSON.stringify(jsonResult);
     }
 }
+
 
 async function loadSmartboxSectionPreview() {
     let sectionData = document.getElementById('smart_box_section').value;
@@ -235,30 +243,46 @@ async function loadSmartboxSectionPreview() {
     }
 }
 
-function getWPAttachmentLinkByID( attachmentID, elemId) {
+function getWPAttachmentLinkByID(attachmentID, elemId) {
+    const imageContainer = document.getElementById(elemId)?.querySelector('.smart-box-image');
+    const id = String(attachmentID ?? '');
+
+    if (!imageContainer || !/^[1-9]\d*$/.test(id)) {
+        return;
+    }
+
+    imageContainer.dataset.attachmentId = id;
+
+    const showError = () => {
+        if (imageContainer.dataset.attachmentId !== id || imageContainer.querySelector('img')) {
+            return;
+        }
+
+        const message = document.createElement('p');
+        message.className = 'image-error';
+        message.textContent = phpStrings.imageNotFound;
+        imageContainer.replaceChildren(message);
+    };
+
     jQuery.ajax({
         url: phpStrings.ajaxUrl,
         type: 'post',
         dataType: 'json',
         data: {
             action: 'bon_get_attachment_link',
-            attachmentID: attachmentID
+            attachmentID: id,
+            nonce: phpStrings.smartBoxMediaNonce
         }
-    })
-        .done((response) => {
-            let link = (response.data['link']);
-            let imageHTML ='';
-            if ( link ) {
-                imageHTML = '<img src="' + link + '"  data-attachment-id="' + attachmentID + '">';
-            } else {
-                imageHTML = '<p class="image-error">' + phpStrings.imageNotFound + '</p>';
-            }
-            document.querySelector('#' + elemId + ' .smart-box-image').innerHTML = imageHTML;
+    }).done((response) => {
+        if (imageContainer.dataset.attachmentId !== id) {
+            return;
+        }
 
-        })
-        .fail( (err) => {
-            console.log(`There was an AJAX error - ${JSON.stringify(err)} - while getting box image link.`); // the only action when ajax call fails
-        })
-
-    return false;
+        const link = response?.data?.link;
+        if (response?.success && typeof link === 'string' && link) {
+            setSmartBoxImage(imageContainer, link, id);
+        } else {
+            showError();
+        }
+    }).fail(showError);
 }

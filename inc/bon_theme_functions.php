@@ -69,8 +69,11 @@ function bon_add_meta_boxes() {
  */
 
 function child_pages_html( $post ) {
+    wp_nonce_field( 'bon_save_child_pages_' . $post->ID, 'bon_child_pages_nonce', false );
+
 	$show = get_post_meta($post->ID, 'display_children', true);
 	$checked = ($show === '1') ? ' checked' : '';
+
 	?>
 	<label for="display_children"><?php _e('Display the list of child pages under the page header?','bon'); ?>
 	<input type="checkbox" name="display_children" id="display_children" value="1" <?php echo $checked;?> >
@@ -78,12 +81,16 @@ function child_pages_html( $post ) {
 	<?php
 }
 function canonical_box_html($post) {
+    wp_nonce_field( 'bon_save_canonical_' . $post->ID, 'bon_canonical_nonce', false );
+
 	$current_canonical = get_post_meta($post->ID, 'custom_canonical_url', true);
 	echo '<p><input type="url" id="custom_canonical_url" name="custom_canonical_url" value="'.$current_canonical.'" aria-describedby="custom_canonical_url_help" style="width: 100%;"><br>';
 	echo '<label for="custom_canonical_url"><strong>'.esc_html__('Custom canonical URL', 'bon').'</strong></label></p>';
 	echo '<p id="custom_canonical_url_help">'.esc_html__('You can set this URL to tell search engines that the remote version of the content should be indexed. If this is the original version of your content, leave this field empty.', 'bon').'</p>';
 }
 function nocache_box_html($post) {
+    wp_nonce_field( 'bon_save_no_cache_' . $post->ID, 'bon_no_cache_nonce', false );
+
 	$current_cache = get_post_meta($post->ID, 'bon_no_cache', true);
 	$checked = ($current_cache === '1') ? 'checked' : '';
 	echo '<p><label for="bon_no_cache">';
@@ -92,6 +99,8 @@ function nocache_box_html($post) {
 	echo '<p id="bon_no_cache_help">'.esc_html__('Adds no cache headers for this post', 'bon').'</p>';
 }
 function people_box_html($post) {
+    wp_nonce_field( 'bon_save_people_' . $post->ID, 'bon_people_nonce', false );
+
 	$current_people = get_post_meta($post->ID, 'bon_people', true);
 
 	$config =  ( is_array($current_people) ) ? $current_people : array( 'title' => '', 'people' => array() );
@@ -181,6 +190,23 @@ function bon_post_event_metabox_html($post) {
     echo "<script>document.getElementById('bon_event_enabled').addEventListener('click', (e)=>{const sub = document.getElementById('bon-sub-options'); const eDate= document.getElementById('bon_event_end'); sub.open = (e.target.checked); eDate.required = (e.target.checked); if ('' === eDate.value) eDate.valueAsDate = new Date();})</script>";
 }
 
+/**
+ * Checks if bon specific  metabox was submitted.
+ *
+ * @param string $box
+ * @param int    $post_id
+ *
+ * @return bool
+ */
+function bon_metabox_submitted( $box, $post_id ) {
+    $nonce = $_POST[ 'bon_' . $box . '_nonce' ] ?? '';
+
+    return is_string( $nonce )
+           && false !== wp_verify_nonce(
+                    sanitize_text_field( wp_unslash( $nonce ) ),
+                    'bon_save_' . $box . '_' . $post_id
+            );
+}
 
 add_action( 'save_post', 'bon_save_post', 10, 2 );
 
@@ -195,34 +221,44 @@ function bon_save_post( $post_id , $post ) {
 	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
 		return;
 	}
-	if ('page' === $post->post_type) {
-        if (isset( $_POST['display_children'])) {
-            update_post_meta( $post_id, 'display_children', sanitize_text_field( $_POST['display_children'] ));
-        } else {
-	        update_post_meta( $post_id, 'display_children', '');
-        }
+    if (
+            ! in_array( $post->post_type, array( 'post', 'page' ), true )
+            || ! current_user_can( 'edit_post', $post_id )
+    ) {
+        return;
     }
 
-	if (array_key_exists('custom_canonical_url', $_POST)) {
-		update_post_meta( $post_id, 'custom_canonical_url', sanitize_url( $_POST['custom_canonical_url'] ));
-	} else {
-		update_post_meta( $post_id,'custom_canonical_url','' );
-	}
-	if (array_key_exists('bon_no_cache', $_POST)) {
-		update_post_meta( $post_id,'bon_no_cache', sanitize_text_field( $_POST['bon_no_cache'] ));
-	} else {
-		update_post_meta( $post_id, 'bon_no_cache', '' );
-	}
-    if (array_key_exists('people_list', $_POST)) {
-        $people_title = (array_key_exists('people_widget_title', $_POST)) ? sanitize_text_field( $_POST['people_widget_title']) : '';
-        $people_ids = $_POST['people_list'];
+    if ( 'page' === $post->post_type && bon_metabox_submitted( 'child_pages', $post_id ) ) {
+        $show_children = '1' === ( $_POST['display_children'] ?? '' );
+        update_post_meta( $post_id, 'display_children', $show_children ? '1' : '' );
+    }
+
+    $canonical_url = $_POST['custom_canonical_url'] ?? null;
+    if ( bon_metabox_submitted( 'canonical', $post_id ) && is_string( $canonical_url ) ) {
+        update_post_meta( $post_id, 'custom_canonical_url', sanitize_url( wp_unslash( $canonical_url ) ) );
+    }
+
+    if ( bon_metabox_submitted( 'no_cache', $post_id ) ) {
+        $no_cache = '1' === ( $_POST['bon_no_cache'] ?? '' );
+        update_post_meta( $post_id, 'bon_no_cache', $no_cache ? '1' : '' );
+    }
+
+    $raw_ids = $_POST['people_list'] ?? array();
+    if ( bon_metabox_submitted( 'people', $post_id ) && is_array( $raw_ids ) ) {
+        $people_ids = array_map( 'absint', array_filter( $raw_ids, 'is_string' ) );
+        $people_ids = array_values( array_filter( $people_ids ) );
+
+        $raw_title = $_POST['people_widget_title'] ?? '';
+        $people_title = is_string( $raw_title )
+                ? sanitize_text_field( wp_unslash( $raw_title ) )
+                : '';
+
         $people = array(
-                'title' => $people_title,
-                'people' => $people_ids
+                'title'  => $people_title,
+                'people' => $people_ids,
         );
-        update_post_meta( $post_id, 'bon_people', $people);
-    } else {
-	    update_post_meta( $post_id, 'bon_people', '' );
+
+        update_post_meta( $post_id, 'bon_people', $people_ids ? wp_slash( $people ) : '' );
     }
 
     if ( 'post' === $post->post_type ) {

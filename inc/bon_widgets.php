@@ -251,8 +251,13 @@ class Team_Members_Widget extends WP_Widget {
 
 			foreach ($people_array['people'] as $person_id) {
 				$person_post = get_post($person_id);
-				if ($person_post) {
-					echo apply_filters('the_content', $person_post->post_content);
+				if (
+					$person_post
+					&& 'person' === $person_post->post_type
+					&& 'publish' === $person_post->post_status
+					&& '' === $person_post->post_password
+				) {
+					echo apply_filters( 'the_content', $person_post->post_content );
 				}
 			}
 			echo '</section>';
