@@ -279,7 +279,6 @@ $logo_img = wp_get_attachment_image_url($logo_img_id, 'full');
             'homeUrl'       => home_url(),
             'organization'  => $organization,
 			'siteLogo'      => $logo_img,
-            'smartBoxMediaNonce' => wp_create_nonce( 'bon_smartbox_media' ),
     );
 
 	wp_enqueue_style( 'bon-style', get_stylesheet_uri(), array(), _S_VERSION );
@@ -370,6 +369,7 @@ function bon_admin_scripts( $hook ) {
 		'addText'       => esc_html__( 'Add text here', 'bon' ),
 		'colorStyles'   => bon_get_theme_colors_css(),
 		'ajaxUrl'       => admin_url( 'admin-ajax.php' ),
+		'smartBoxMediaNonce' => wp_create_nonce( 'bon_smartbox_media' ),
 		'imageNotFound' => esc_html__( 'Image not found', 'bon' ),
 		'menuWithChildrenInfo' => $menu_help,
 		'menuWithChildrenLabel' => esc_html__( "Has children! Read instructions.", 'bon' ),
@@ -530,10 +530,6 @@ require get_template_directory() . '/inc/shortcodes/bon_smart_panels.php'; // sm
  */
 if ( is_admin() ) require get_template_directory() . '/inc/bon_theme_functions.php';
 
-///**
-// *  Contact Form 7 fix for enum validation in CF7 version over 5.9
-// */
-//remove_action( 'wpcf7_swv_create_schema', 'wpcf7_swv_add_select_enum_rules', 20, 2 );
 
 /**
  * Polylang - enabling translations for non-public Custom Post Types
@@ -929,7 +925,7 @@ function bon_events_cleanup() {
 		$draft_expired = ( get_option( 'event_expiring', '0' ) === '1' );
 		while ( $events->have_posts() ) {
 			$events->the_post();
-			if ( 1 !== get_post_meta( $post->ID, 'event_post', true ) ) {
+			if ( '1' !== get_post_meta( $post->ID, 'event_post', true ) ) {
 				continue;
 			}
 			$e_date = new DateTimeImmutable(get_post_meta( $post->ID, 'e_date', true));

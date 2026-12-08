@@ -84,7 +84,7 @@ $top_items = wp_get_nav_menu_items( 'menu-glowne', $args );
 	<?php
 	if (is_singular()) { //Open Graph support for posts and pages
 		echo '<meta property="og:title" content="' . the_title_attribute( array( 'echo'=>false ) ) .'" />';
-        echo '<meta property="og:description" content="'. bon_trim_words( esc_html( get_the_excerpt() ), 12, "...", 140 ) .'" />';
+        echo '<meta property="og:description" content="'. esc_attr( bon_trim_words( get_the_excerpt() , 12, "...", 140 ) ) .'" />';
         echo '<meta property="og:url" content="'.  get_permalink() .'" />';
         echo '<meta property="og:type" content="article" />';
         echo '<meta property="og:image" content="'.  get_the_post_thumbnail_url() .'" />';

@@ -84,7 +84,7 @@ function canonical_box_html($post) {
     wp_nonce_field( 'bon_save_canonical_' . $post->ID, 'bon_canonical_nonce', false );
 
 	$current_canonical = get_post_meta($post->ID, 'custom_canonical_url', true);
-	echo '<p><input type="url" id="custom_canonical_url" name="custom_canonical_url" value="'.$current_canonical.'" aria-describedby="custom_canonical_url_help" style="width: 100%;"><br>';
+	echo '<p><input type="url" id="custom_canonical_url" name="custom_canonical_url" value="'. esc_attr( $current_canonical ).'" aria-describedby="custom_canonical_url_help" style="width: 100%;"><br>';
 	echo '<label for="custom_canonical_url"><strong>'.esc_html__('Custom canonical URL', 'bon').'</strong></label></p>';
 	echo '<p id="custom_canonical_url_help">'.esc_html__('You can set this URL to tell search engines that the remote version of the content should be indexed. If this is the original version of your content, leave this field empty.', 'bon').'</p>';
 }
